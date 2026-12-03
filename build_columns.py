@@ -125,6 +125,51 @@ def replace_block(path: pathlib.Path, start: str, end: str, body: str, check: bo
     return True
 
 
+def verify_static(check: bool) -> bool:
+    """마커 안에 정적 <a> 카드가 실제로 들어갔는지 확인한다.
+
+    검색엔진 크롤러는 JS를 실행하지 않으므로, 원본 HTML 소스 안에
+    칼럼 링크(<a href=...>)가 직접 있어야 한다.
+    """
+    ok = True
+    for name, start, end, marker in (
+        ("index.html", LATEST_START, LATEST_END, "news-card"),
+        ("columns.html", POSTS_START, POSTS_END, "col-card"),
+    ):
+        text = (ROOT / name).read_text(encoding="utf-8")
+        m = re.search(re.escape(start) + r"(.*?)" + re.escape(end), text, re.S)
+        if not m:
+            print(f"  ✗ {name}: 마커 없음")
+            ok = False
+            continue
+        block = m.group(1)
+        cards = block.count(marker)
+        links = len(re.findall(r"<a\s[^>]*href=\"[^\"]*columns/[^\"]+\.html\"", block))
+        label = "확인" if check else "✓"
+        print(f"  {label} {name}: 정적 카드 {cards}개 · 정적 칼럼 링크 {links}개")
+        if cards == 0 or links < cards:
+            print(f"  ✗ {name}: 정적 링크가 부족합니다 (카드 {cards} / 링크 {links})")
+            ok = False
+    return ok
+
+
+def update_count(total: int, check: bool) -> None:
+    """칼럼 수 문구를 정적 HTML에도 박아 둔다 (JS 없이 보는 크롤러 대응)."""
+    target = ROOT / "columns.html"
+    text = target.read_text(encoding="utf-8")
+    pattern = re.compile(r'(<p id="colCount">전체 <b>)(\d+)(</b>편 · 최신순</p>)')
+    m = pattern.search(text)
+    if not m:
+        print("  ! columns.html: colCount 문구를 찾지 못했습니다.")
+        return
+    if int(m.group(2)) == total:
+        print(f"  = columns.html: 전체 {total}편 표기 유지")
+        return
+    if not check:
+        target.write_text(pattern.sub(lambda mm: f"{mm.group(1)}{total}{mm.group(3)}", text, count=1), encoding="utf-8")
+    print(f"  ✓ columns.html: 전체 {total}편 표기" if not check else f"  확인 columns.html: 전체 {m.group(2)}편 → {total}편")
+
+
 def build_sitemap(posts: list[dict], updated: str, check: bool) -> None:
     rows = [
         (SITE, updated, "weekly", "1.0"),
@@ -171,6 +216,8 @@ def main() -> None:
     ok &= replace_block(ROOT / "index.html", LATEST_START, LATEST_END, index_body, args.check)
     ok &= replace_block(ROOT / "columns.html", POSTS_START, POSTS_END, list_body, args.check)
     build_sitemap(posts, updated, args.check)
+    update_count(len(posts), args.check)
+    ok &= verify_static(args.check)
 
     if not ok:
         sys.exit(1)

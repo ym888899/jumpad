@@ -1205,6 +1205,36 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .done .done-tel{ display:inline-block; margin-top:12px; font-size:12px; font-weight:700; color:var(--muted); }
 .done .done-tel a{ color:var(--blue); font-weight:800; }
 
+/* 문의 완료: 자동 복사 안내 + 카톡/메일 버튼 강조 */
+.done .done-copy-msg{
+  display:flex; align-items:flex-start; gap:9px; text-align:left;
+  margin-top:16px; padding:12px 14px; border-radius:12px;
+  background:#EAF4FF; border:1px solid #CEE2FB; color:#15498F;
+  font-size:12.5px; font-weight:800; line-height:1.65; letter-spacing:-.01em;
+}
+.done .done-copy-msg .done-copy-ico{ flex:0 0 auto; display:inline-flex; margin-top:1px; }
+.done .done-copy-msg .ico{ width:16px; height:16px; stroke:#1D6FE8; }
+.done .done-copy-msg .ico-ok{ display:none; }
+.done .done-copy-msg.ok{ background:#EAF8F0; border-color:#C2E8D1; color:#0F6B3C; }
+.done .done-copy-msg.ok .ico{ stroke:#17914F; }
+.done .done-copy-msg.ok .ico-neutral{ display:none; }
+.done .done-copy-msg.ok .ico-ok{ display:inline-block; }
+.done .done-copy-msg.warn{ background:#FFF6E6; border-color:#F5DDA9; color:#8A5A00; }
+.done .done-copy-msg.warn .ico{ stroke:#B7791F; }
+.done-actions .btn-send{ min-height:56px; font-size:15.5px; font-weight:800; }
+.done .done-copy-btn{
+  margin-top:10px; min-height:44px; font-size:12.5px; font-weight:700;
+  color:var(--muted); border-style:dashed; box-shadow:none;
+}
+.done .done-copy-btn:hover{ color:var(--blue); }
+@media(max-width:519px){
+  .done-actions{ gap:10px; margin-top:18px; }
+  .done-actions .btn-send{ min-height:60px; font-size:16.5px; border-radius:14px; }
+  .done-actions .btn-send .ico{ width:21px; height:21px; }
+  .done-actions .btn-kakao{ box-shadow:0 14px 28px -14px rgba(0,0,0,.5); }
+  .done .done-copy-msg{ font-size:12px; padding:11px 13px; }
+}
+
 /* ===== 21. 모바일 하단 고정 상담 바 ===== */
 .quickbar{
   position:fixed; left:0; right:0; bottom:0; z-index:95;
@@ -1524,7 +1554,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </article>
       <article class="diff-item reveal d2">
         <div class="diff-ico"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></div>
-        <h3>하나의 창구, 8개 채널</h3>
+        <h3>하나의 창구, 9개 채널</h3>
         <p>플레이스부터 영상까지. 담당자 한 명과 이야기하면 나머지는 팀이 맞춰서 진행합니다.</p>
       </article>
       <article class="diff-item reveal d3">
@@ -2057,11 +2087,18 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <h3>문의 요약이 준비되었습니다</h3>
         <p>이 페이지는 입력 내용을 <b>서버로 전송하지 않습니다</b>.<br>아래 요약을 <b>메일이나 카카오톡</b>으로 보내주시면 접수됩니다.</p>
         <div class="done-summary" id="doneSummary"></div>
-        <div class="done-actions">
-          <a class="btn btn-primary" id="doneMail" href="mailto:lym7234@jmgroup.kr">메일로 보내기</a>
-          <a class="btn btn-kakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener">카톡으로 보내기</a>
+        <p class="done-copy-msg" id="doneCopyMsg" role="status" aria-live="polite">
+          <span class="done-copy-ico" aria-hidden="true">
+            <svg class="ico ico-neutral"><use href="#i-doc"/></svg>
+            <svg class="ico ico-ok"><use href="#i-check-c"/></svg>
+          </span>
+          <span id="doneCopyMsgText">요약을 복사하는 중입니다…</span>
+        </p>
+        <div class="done-actions" aria-label="문의 요약 보내기">
+          <a class="btn btn-kakao btn-send" id="doneKakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카톡으로 보내기</a>
+          <a class="btn btn-primary btn-send" id="doneMail" href="mailto:lym7234@jmgroup.kr"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>메일로 보내기</a>
         </div>
-        <button class="btn btn-outline btn-block" type="button" id="doneCopy" style="margin-top:8px">요약 복사하기</button>
+        <button class="btn btn-outline btn-block done-copy-btn" type="button" id="doneCopy">요약 복사하기 (자동 복사가 안 될 때)</button>
         <p class="done-tel">또는 <a href="tel:01098567234">010-9856-7234</a>로 바로 전화하세요.</p>
         <div class="done-actions">
           <button class="btn btn-outline" type="button" id="againBtn">다시 작성하기</button>
@@ -2833,42 +2870,81 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       card.classList.add('flash');
       card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
     }
-    toast('문의 요약이 준비되었습니다. 메일·카톡으로 보내주세요.');
+    setCopyMsg('', '요약을 복사하는 중입니다…');
+    copySummary(
+      function(){ toast('요약이 복사되었습니다. 카톡·메일 버튼을 눌러 붙여넣어 주세요.'); },
+      function(){ toast('요약을 자동으로 복사하지 못했습니다. 아래 복사 버튼을 눌러 주세요.'); }
+    );
   }
 
-  var doneCopy = $('#doneCopy');
-  if(doneCopy){
-    doneCopy.addEventListener('click', function(){
-      if(!lastSummaryText) return;
-      function ok(){ toast('요약을 복사했습니다. 카톡에 붙여넣어 주세요.'); }
-      function selectText(){
-        var box = $('#doneSummary');
-        if(box && window.getSelection && document.createRange){
-          var range = document.createRange();
-          range.selectNodeContents(box);
-          var sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-          toast('요약을 선택했습니다. 길게 눌러 복사해 주세요.');
-        } else {
-          toast('요약을 길게 눌러 복사해 주세요.');
-        }
+  var doneCopyMsg = $('#doneCopyMsg');
+  var doneCopyMsgText = $('#doneCopyMsgText');
+  var doneCopyBtn = $('#doneCopy');
+
+  function setCopyMsg(kind, text){
+    if(!doneCopyMsg) return;
+    doneCopyMsg.classList.remove('ok', 'warn');
+    if(kind) doneCopyMsg.classList.add(kind);
+    if(doneCopyMsgText) doneCopyMsgText.textContent = text;
+  }
+
+  function selectSummary(){
+    var box = $('#doneSummary');
+    if(box && window.getSelection && document.createRange){
+      var range = document.createRange();
+      range.selectNodeContents(box);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  }
+
+  function copySummary(onOk, onFail){
+    if(!lastSummaryText){ if(onFail) onFail(); return; }
+    var settled = false;
+    function done(ok){
+      if(settled) return;
+      settled = true;
+      if(ok){
+        setCopyMsg('ok', '요약이 복사되었습니다 — 아래 카톡 또는 메일 버튼을 눌러 바로 붙여넣어 주세요.');
+        if(doneCopyBtn) doneCopyBtn.textContent = '요약 다시 복사하기';
+        if(onOk) onOk();
+      } else {
+        setCopyMsg('warn', '요약을 자동으로 복사하지 못했습니다. 아래 ‘요약 복사하기’ 버튼을 눌러 복사한 뒤, 카톡이나 메일에서 붙여넣어 주세요.');
+        if(onFail) onFail();
       }
-      function fallback(){
-        var ta = document.createElement('textarea');
-        ta.value = lastSummaryText;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
+    }
+    function legacy(){
+      var ta = document.createElement('textarea');
+      ta.value = lastSummaryText;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
         ta.select();
-        var copied = false;
-        try { copied = document.execCommand('copy'); } catch(e) { copied = false; }
-        document.body.removeChild(ta);
-        if(copied){ ok(); } else { selectText(); }
-      }
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(lastSummaryText).then(ok, fallback);
-      } else { fallback(); }
+        ta.setSelectionRange(0, lastSummaryText.length);
+        ok = document.execCommand('copy');
+      } catch(e) { ok = false; }
+      document.body.removeChild(ta);
+      if(ok){ done(true); } else { selectSummary(); done(false); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try {
+        navigator.clipboard.writeText(lastSummaryText).then(function(){ done(true); }, legacy);
+      } catch(e) { legacy(); }
+    } else { legacy(); }
+  }
+
+  if(doneCopyBtn){
+    doneCopyBtn.addEventListener('click', function(){
+      copySummary(
+        function(){ toast('요약을 복사했습니다. 카톡·메일에서 붙여넣어 주세요.'); },
+        function(){ toast('요약을 길게 눌러 직접 복사해 주세요.'); }
+      );
     });
   }
 
