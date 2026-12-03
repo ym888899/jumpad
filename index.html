@@ -1776,7 +1776,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
     <div class="news-grid">
       <!-- LATEST:START -->
-        <a class="news-card reveal" href="columns/place-save-review.html">
+        <a class="news-card reveal" href="https://ym888899.github.io/jumpad/columns/place-save-review.html">
           <span class="news-thumb">
             <span class="news-cat">플레이스</span>
             <span class="news-hook">저장 · 길찾기<br>최신성 · 답글</span>
@@ -1787,7 +1787,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <span class="news-meta">2026.12.03<i></i>7분</span>
           </span>
         </a>
-        <a class="news-card reveal" href="columns/commerce-review-experience.html">
+        <a class="news-card reveal" href="https://ym888899.github.io/jumpad/columns/commerce-review-experience.html">
           <span class="news-thumb v2">
             <span class="news-cat">스마트스토어</span>
             <span class="news-hook">채널별 리뷰<br>첫 30일</span>
@@ -1798,7 +1798,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <span class="news-meta">2026.12.02<i></i>8분</span>
           </span>
         </a>
-        <a class="news-card reveal" href="columns/b2b-press-release.html">
+        <a class="news-card reveal" href="https://ym888899.github.io/jumpad/columns/b2b-press-release.html">
           <span class="news-thumb v4">
             <span class="news-cat">언론홍보</span>
             <span class="news-hook">숫자 · 맥락<br>기사 이후</span>
@@ -1809,7 +1809,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <span class="news-meta">2026.12.01<i></i>6분</span>
           </span>
         </a>
-        <a class="news-card reveal" href="columns/momcafe-word-of-mouth.html">
+        <a class="news-card reveal" href="https://ym888899.github.io/jumpad/columns/momcafe-word-of-mouth.html">
           <span class="news-thumb v3">
             <span class="news-cat">바이럴·영상</span>
             <span class="news-hook">상황 · 경험<br>정보 · 응대</span>
@@ -1824,7 +1824,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     </div>
 
     <div class="news-more">
-      <a class="news-all" href="columns.html">전체 칼럼 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+      <a class="news-all" href="https://ym888899.github.io/jumpad/columns.html">전체 칼럼 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
       <a href="#contact">칼럼 주제 제안하기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
     </div>
   </div>
@@ -2104,7 +2104,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <div class="f-col">
           <h4>COMPANY</h4>
           <a href="#reviews">고객 후기</a>
-          <a href="columns.html">칼럼 전체 보기</a>
+          <a href="https://ym888899.github.io/jumpad/columns.html">칼럼 전체 보기</a>
           <a href="#diagnosis">30초 무료 진단</a>
           <a href="#contact">광고 문의</a>
           <button type="button" data-policy>개인정보처리방침</button>
@@ -2841,6 +2841,19 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     doneCopy.addEventListener('click', function(){
       if(!lastSummaryText) return;
       function ok(){ toast('요약을 복사했습니다. 카톡에 붙여넣어 주세요.'); }
+      function selectText(){
+        var box = $('#doneSummary');
+        if(box && window.getSelection && document.createRange){
+          var range = document.createRange();
+          range.selectNodeContents(box);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          toast('요약을 선택했습니다. 길게 눌러 복사해 주세요.');
+        } else {
+          toast('요약을 길게 눌러 복사해 주세요.');
+        }
+      }
       function fallback(){
         var ta = document.createElement('textarea');
         ta.value = lastSummaryText;
@@ -2848,8 +2861,10 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); ok(); } catch(e) { toast('복사가 안 되면 메일로 보내주세요.'); }
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch(e) { copied = false; }
         document.body.removeChild(ta);
+        if(copied){ ok(); } else { selectText(); }
       }
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(lastSummaryText).then(ok, fallback);
