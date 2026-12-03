@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- =====================================================================
+  새 칼럼 템플릿 (매일 1편 발행용)
+  1) 이 파일을 columns/<slug>.html 로 복사합니다. (slug 예: place-photo-guide)
+  2) 아래 [교체] 표시를 모두 바꿉니다: 제목, 설명, slug, 카테고리, 날짜, 본문.
+  3) columns/posts.json 에 항목을 추가합니다.
+  4) python3 build_columns.py 실행 → 목록·메인·사이트맵 자동 갱신
+  5) git add -A && git commit -m "칼럼: <제목>" && git push
+  · 본문은 1,500자 이상, H2 4개 이상, 실제 사례·체크리스트를 넣으면 검색 유입에 유리합니다.
+  · canonical / og:url 의 slug, 날짜(article:published_time)를 반드시 함께 바꾸세요.
+===================================================================== -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[교체] 칼럼 제목 | 점프애드 칼럼</title>
+<meta name="description" content="[교체] 80~155자 요약. 검색 결과에 노출됩니다.">
+<meta name="keywords" content="[교체] 핵심 키워드 5개, 점프애드">
+<link rel="canonical" href="https://ym888899.github.io/jumpad/columns/[교체-slug].html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../logo-512.png">
+<link rel="stylesheet" href="column.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="점프애드">
+<meta property="og:title" content="[교체] 칼럼 제목">
+<meta property="og:description" content="[교체] 요약">
+<meta property="og:url" content="https://ym888899.github.io/jumpad/columns/[교체-slug].html">
+<meta property="og:image" content="https://ym888899.github.io/jumpad/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="[교체 YYYY-MM-DD]">
+<meta property="article:section" content="[교체 카테고리]">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="[교체] 칼럼 제목">
+<meta name="twitter:description" content="[교체] 요약">
+<meta name="twitter:image" content="https://ym888899.github.io/jumpad/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://ym888899.github.io/jumpad/columns/[교체-slug].html#article",
+      "headline": "[교체] 칼럼 제목",
+      "description": "[교체] 요약",
+      "inLanguage": "ko-KR",
+      "datePublished": "[교체 YYYY-MM-DD]",
+      "dateModified": "[교체 YYYY-MM-DD]",
+      "articleSection": "[교체 카테고리]",
+      "author": { "@type": "Person", "name": "이영민", "jobTitle": "대표" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "점프애드",
+        "legalName": "(주)더제이엠그룹",
+        "logo": { "@type": "ImageObject", "url": "https://ym888899.github.io/jumpad/logo-512.png" }
+      },
+      "image": "https://ym888899.github.io/jumpad/og-image.png",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://ym888899.github.io/jumpad/columns/[교체-slug].html" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://ym888899.github.io/jumpad/" },
+        { "@type": "ListItem", "position": 2, "name": "칼럼", "item": "https://ym888899.github.io/jumpad/columns.html" },
+        { "@type": "ListItem", "position": 3, "name": "[교체] 짧은 제목", "item": "https://ym888899.github.io/jumpad/columns/[교체-slug].html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="c-header">
+  <div class="c-header-in">
+    <a class="c-brand" href="../index.html" aria-label="점프애드 홈">
+      <span class="c-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M13 35C16.5 34.5 15.5 16 24.8 15.6c4.7-.3 5.7 1.5 6.4 2.6" fill="none" stroke="#7FE0FF" stroke-opacity=".75" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M12.4 34.4L36.6 10.6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M26.9 10.5h9.8v9.8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span><strong>점프애드</strong><em>JUMPAD</em></span>
+    </a>
+    <nav class="c-nav" aria-label="주요 메뉴">
+      <a href="../index.html#services">서비스</a>
+      <a href="../columns.html" class="on">칼럼</a>
+      <a href="../index.html#diagnosis">무료 진단</a>
+      <a class="c-nav-cta" href="tel:01098567234"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.7-2.2 1.1a11.4 11.4 0 0 0 5.3 5.3l1.1-2.2 4.7 1.9v3a2 2 0 0 1-2.1 2A16.3 16.3 0 0 1 4.2 5.6a2 2 0 0 1 2-2.1Z"/></svg>010-9856-7234</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <div class="c-article-head">
+    <div class="c-read">
+      <nav class="c-crumb" aria-label="현재 위치">
+        <a href="../index.html">홈</a><span>/</span><a href="../columns.html">칼럼</a><span>/</span><span>[교체 카테고리]</span>
+      </nav>
+      <span class="c-cat">[교체 카테고리]</span>
+      <h1>[교체] 칼럼 제목</h1>
+      <p class="c-lead">[교체] 2~3문장 리드. 독자가 이 글에서 무엇을 얻는지 먼저 말합니다.</p>
+      <div class="c-byline">
+        <span class="c-ava" aria-hidden="true">이</span>
+        <span><b>이영민</b> · 점프애드 대표</span>
+        <span>[교체 YYYY.MM.DD]</span>
+        <span>약 N분</span>
+      </div>
+
+      <nav class="c-toc" aria-label="목차">
+        <strong>이 글의 목차</strong>
+        <ol>
+          <li><a href="#h1">소제목 1</a></li>
+          <li><a href="#h2">소제목 2</a></li>
+          <li><a href="#h3">소제목 3</a></li>
+          <li><a href="#h4">소제목 4</a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="c-read">
+    <div class="article">
+
+      <h2 id="h1"><span class="h2no">1</span>[교체] 소제목 1</h2>
+      <p>[교체] 본문. 실제 사례, 숫자, 매장에서 쓰는 문구를 넣으면 좋습니다.</p>
+      <ul>
+        <li>항목 1</li>
+        <li>항목 2</li>
+        <li>항목 3</li>
+      </ul>
+
+      <div class="article-cta">
+        <p><b>우리 매장은 어떨까요?</b><br>30초 진단 후 필요한 채널만 정리해 드립니다.</p>
+        <a class="c-btn c-btn-primary" href="../index.html?service=place#contact">무료 진단 받기</a>
+      </div>
+
+      <h2 id="h2"><span class="h2no">2</span>[교체] 소제목 2</h2>
+      <p>[교체] 본문.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>내용</th></tr></thead>
+          <tbody><tr><td>예시</td><td>예시</td></tr></tbody>
+        </table>
+      </div>
+
+      <h2 id="h3"><span class="h2no">3</span>[교체] 소제목 3</h2>
+      <p>[교체] 본문.</p>
+      <blockquote>[교체] 핵심 문장 한 줄.</blockquote>
+
+      <h2 id="h4"><span class="h2no">4</span>이번 주 체크리스트</h2>
+      <ul class="check">
+        <li>할 일 1</li>
+        <li>할 일 2</li>
+        <li>할 일 3</li>
+      </ul>
+
+      <h2><span class="h2no">5</span>점프애드의 [교체] 운영</h2>
+      <p>[교체] 서비스 소개 2~3문장 + <a href="../index.html#diagnosis">30초 무료 진단</a> 안내.</p>
+
+      <div class="article-cta">
+        <p><b>[교체] CTA 문구</b><br>업종·목표·예산을 고르면 추천 구성을 보여드립니다.</p>
+        <a class="c-btn c-btn-primary" href="../index.html?service=place#contact">이 분야 무료 진단 받기</a>
+      </div>
+    </div>
+
+    <div class="c-author">
+      <span class="c-ava" aria-hidden="true">이</span>
+      <div>
+        <strong>이영민 · 점프애드 대표</strong>
+        <p>[교체] 작성자 소개 한 줄.</p>
+      </div>
+    </div>
+
+    <section class="c-related" aria-label="관련 칼럼">
+      <h2>함께 읽으면 좋은 글</h2>
+      <ul>
+        <li><a href="place-save-review.html"><span>플레이스</span><strong>플레이스 저장수와 리뷰, 상위노출을 바꾸는 두 가지 신호</strong></a></li>
+        <li><a href="commerce-review-experience.html"><span>스마트스토어 · 리뷰·체험단</span><strong>스마트스토어·쿠팡·오늘의집·에이블리, 채널별 리뷰·체험단 전략</strong></a></li>
+      </ul>
+    </section>
+
+    <div class="c-back"><a href="../columns.html">← 칼럼 전체 보기</a></div>
+  </div>
+</article>
+</main>
+
+<footer class="c-footer">
+  <div class="c-wrap">
+    <p class="c-fbrand">점프애드<span>JUMPAD</span></p>
+    <p class="c-fdesc">브랜드의 체급을 키우는 온라인 마케팅. 플레이스·스마트스토어부터 언론홍보·영상까지 한 팀이 실행합니다.</p>
+    <div class="c-flinks">
+      <a href="../index.html">홈</a>
+      <a href="../columns.html">칼럼 전체</a>
+      <a href="../index.html#services">서비스</a>
+      <a href="../index.html#contact">광고 문의</a>
+      <a href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
+    </div>
+    <p class="c-fbiz">상호 점프애드 · 사업자명 (주)더제이엠그룹 · 대표 이영민 · 사업자등록번호 352-87-00902 · 통신판매업신고 제2026-서울서초-2319호<br>서울특별시 서초구 방배천로2안길 27, 3층(방배동, 현성) · <a href="tel:01098567234">010-9856-7234</a> · <a href="mailto:lym7234@jmgroup.kr">lym7234@jmgroup.kr</a></p>
+    <p class="c-copy">© 2026 JUMPAD. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="c-fixedcta" role="complementary" aria-label="무료 진단 안내">
+  <div class="c-fixedcta-in">
+    <div class="c-fixedcta-txt">
+      <strong>[교체] 하단 CTA 문구</strong>
+      <span>30초 진단 후 필요한 채널만 정리해 드립니다.</span>
+    </div>
+    <div class="c-fixedcta-btns">
+      <a class="c-btn c-btn-primary" href="../index.html?service=place#contact">무료 진단 받기</a>
+      <a class="c-btn c-btn-line c-btn-tel" href="tel:01098567234" aria-label="전화 상담 010-9856-7234"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.7-2.2 1.1a11.4 11.4 0 0 0 5.3 5.3l1.1-2.2 4.7 1.9v3a2 2 0 0 1-2.1 2A16.3 16.3 0 0 1 4.2 5.6a2 2 0 0 1 2-2.1Z"/></svg>전화</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
