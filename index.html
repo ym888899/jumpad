@@ -2098,7 +2098,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           <a class="btn btn-kakao btn-send" id="doneKakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카톡으로 보내기</a>
           <a class="btn btn-primary btn-send" id="doneMail" href="mailto:lym7234@jmgroup.kr"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>메일로 보내기</a>
         </div>
-        <button class="btn btn-outline btn-block done-copy-btn" type="button" id="doneCopy">요약 복사하기 (자동 복사가 안 될 때)</button>
+        <button class="btn btn-outline btn-block done-copy-btn" type="button" id="doneCopy">요약 복사하기</button>
         <p class="done-tel">또는 <a href="tel:01098567234">010-9856-7234</a>로 바로 전화하세요.</p>
         <div class="done-actions">
           <button class="btn btn-outline" type="button" id="againBtn">다시 작성하기</button>
@@ -2910,7 +2910,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         if(doneCopyBtn) doneCopyBtn.textContent = '요약 다시 복사하기';
         if(onOk) onOk();
       } else {
-        setCopyMsg('warn', '요약을 자동으로 복사하지 못했습니다. 아래 ‘요약 복사하기’ 버튼을 눌러 복사한 뒤, 카톡이나 메일에서 붙여넣어 주세요.');
+        setCopyMsg('warn', '요약을 자동으로 복사하지 못했습니다. 아래 요약을 길게 눌러 복사한 뒤, 카톡이나 메일에서 붙여넣어 주세요.');
+        if(doneCopyBtn) doneCopyBtn.textContent = '요약 전체 선택하기';
         if(onFail) onFail();
       }
     }
