@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ym888899.github.io/jumpad/sitemap.xml
