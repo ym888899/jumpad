@@ -676,6 +676,16 @@ html.js .reveal.in{ opacity:1; transform:none; }
 @media(prefers-reduced-motion:reduce){
   html.js .reveal{ opacity:1; transform:none; transition:none; }
 }
+
+/* ===== 19. 모바일 여백 보정 ===== */
+@media(max-width:639px){
+  .section{ padding-block:60px; }
+  .section-head{ margin-bottom:32px; }
+  .svc-grid{ gap:32px; }
+  .svc-media img{ aspect-ratio:16/9; }
+  .svc-title{ margin-top:14px; }
+  .hero{ padding:36px 0 44px; }
+}
 </style>
 </head>
 <body>
