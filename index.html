@@ -150,6 +150,19 @@
           }
         }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://jumpad.kr/#intro-video",
+      "name": "점프애드 15초 소개 영상",
+      "description": "플레이스·쇼핑몰·리뷰부터 언론홍보·영상 제작까지, 점프애드가 하는 일을 15초로 정리한 소개 영상입니다.",
+      "thumbnailUrl": "https://jumpad.kr/assets/jumpad-intro-poster.jpg",
+      "contentUrl": "https://jumpad.kr/assets/jumpad-intro.mp4",
+      "uploadDate": "2026-12-05",
+      "duration": "PT15S",
+      "inLanguage": "ko-KR",
+      "isFamilyFriendly": true,
+      "publisher": { "@id": "https://jumpad.kr/#organization" }
     }
   ]
 }
@@ -378,7 +391,14 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 @media(max-width:599px){ .hero-watermark{ display:none; } }
 .hero-inner{ position:relative; z-index:2; }
 @media(min-width:980px){
-  .hero-inner{ display:grid; grid-template-columns:1.06fr .94fr; gap:48px; align-items:center; min-height:520px; }
+  .hero-inner{
+    display:grid; grid-template-columns:1.06fr .94fr;
+    grid-template-areas:"text media" "ctrl media";
+    column-gap:48px; row-gap:0; align-items:center; min-height:520px;
+  }
+  .hero-left{ grid-area:text; align-self:end; }
+  .hero-controls{ grid-area:ctrl; align-self:start; }
+  .hero-media{ grid-area:media; }
 }
 .hero-slides{ position:relative; }
 .slide{ display:none; }
@@ -446,6 +466,56 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 /* 히어로 비주얼 */
 .hero-visual{ display:none; position:relative; min-height:460px; }
 @media(min-width:980px){ .hero-visual{ display:block; } }
+
+/* 히어로 소개 영상 */
+.hero-media{ position:relative; width:100%; margin-top:26px; }
+@media(min-width:980px){ .hero-media{ margin-top:0; } }
+.hero-video{
+  position:relative; width:100%; overflow:hidden;
+  border-radius:22px; background:#07182C;
+  border:1px solid rgba(140,196,255,.22);
+  box-shadow:0 42px 84px -46px rgba(0,0,0,.9), 0 0 64px -34px rgba(76,195,255,.5);
+}
+@media(min-width:980px){ .hero-video{ border-radius:26px; } }
+.hero-video[data-ratio="16x9"]{ aspect-ratio:16 / 9; }
+.hero-video[data-ratio="4x5"]{ aspect-ratio:4 / 5; max-width:440px; margin-inline:auto; }
+.hero-video video{
+  display:block; width:100%; height:100%; object-fit:cover;
+  background:#07182C; cursor:pointer;
+}
+.video-badge{
+  position:absolute; left:12px; top:12px; z-index:2;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:6px 11px; border-radius:999px;
+  background:rgba(6,18,34,.55); border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  color:rgba(255,255,255,.92); font-size:11px; font-weight:800; letter-spacing:.02em;
+  pointer-events:none;
+}
+.video-badge i{
+  width:6px; height:6px; border-radius:50%; background:#4CC3FF;
+  box-shadow:0 0 0 4px rgba(76,195,255,.18); animation:vbPulse 2.4s ease-in-out infinite;
+}
+@keyframes vbPulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+@media(prefers-reduced-motion:reduce){ .video-badge i{ animation:none; } }
+.video-ctrls{ position:absolute; right:12px; bottom:12px; z-index:2; display:flex; gap:8px; }
+.video-btn{
+  width:36px; height:36px; border-radius:50%; padding:0;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:rgba(6,18,34,.55); border:1px solid rgba(255,255,255,.22); color:#fff;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  cursor:pointer; transition:background .2s, border-color .2s, transform .2s;
+}
+.video-btn:hover{ background:rgba(9,30,54,.82); border-color:rgba(255,255,255,.45); }
+.video-btn:active{ transform:scale(.94); }
+.video-btn:focus-visible{ outline:2px solid #8FD8FF; outline-offset:2px; }
+.video-btn .ico{ width:16px; height:16px; }
+.video-btn .vi-on, .video-btn .vi-play{ display:none; }
+#videoSound[aria-pressed="true"] .vi-off{ display:none; }
+#videoSound[aria-pressed="true"] .vi-on{ display:block; }
+.hero-video.is-paused #videoPlay .vi-pause{ display:none; }
+.hero-video.is-paused #videoPlay .vi-play{ display:block; }
+@media(max-width:400px){ .video-btn{ width:32px; height:32px; } .video-btn .ico{ width:14px; height:14px; } }
 .hv{
   position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
   opacity:0; visibility:hidden; transform:translateY(14px) scale(.985);
@@ -1402,6 +1472,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.6v5.5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9V6.1l7-2.6Z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
     <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6M12 16.8V20"/></symbol>
     <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.8v12.4L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+    <symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.8v12.4L7.5 14.5H4z"/><path d="M15.8 9.9l4.4 4.2M20.2 9.9l-4.4 4.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.6l9.2 6.4-9.2 6.4z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9.2 5.6v12.8M14.8 5.6v12.8"/></symbol>
     <symbol id="i-jump" viewBox="0 0 568 538"><path fill="currentColor" d="M70 368H156V538H0V448Z"/><path fill="currentColor" d="M261 248H342V538H186V328Z"/><path fill="currentColor" d="M568 0V228H521V538H372V236L440 159H344Z"/></symbol>
   </defs>
 </svg>
@@ -1505,86 +1578,50 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           </div>
         </article>
       </div>
+    </div>
 
-      <div class="hero-controls">
-        <button class="hero-arrow" type="button" id="heroPrev" aria-label="이전 배너"><svg class="ico" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
-        <div class="hero-dots" id="heroDots" aria-label="배너 선택">
-          <button class="hero-dot is-active" type="button" data-go="0" aria-label="1번 배너">01</button>
-          <button class="hero-dot" type="button" data-go="1" aria-label="2번 배너">02</button>
-          <button class="hero-dot" type="button" data-go="2" aria-label="3번 배너">03</button>
+    <!-- 히어로 소개 영상 -->
+    <div class="hero-media">
+      <div class="hero-video" id="heroVideoBox" data-ratio="16x9">
+        <video id="heroVideo" muted loop playsinline autoplay preload="metadata"
+               poster="assets/jumpad-intro-poster.jpg"
+               aria-label="점프애드 15초 소개 영상(내레이션)" disablepictureinpicture></video>
+        <script>
+        (function(){
+          var v = document.getElementById('heroVideo'), box = document.getElementById('heroVideoBox');
+          if(!v || !box) return;
+          var wide = window.matchMedia('(min-width:980px)').matches;
+          if(!wide){ box.setAttribute('data-ratio', '4x5'); v.setAttribute('poster', 'assets/jumpad-intro-poster-4x5.jpg'); }
+          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          if(conn && (conn.saveData || /^[23]g$/.test(conn.effectiveType || ''))){
+            v.removeAttribute('autoplay');
+            v.setAttribute('preload', 'none');
+          }
+          v.src = wide ? 'assets/jumpad-intro.mp4' : 'assets/jumpad-intro-4x5.mp4';
+        })();
+        </script>
+        <span class="video-badge"><i></i>소개 영상 · 15초</span>
+        <div class="video-ctrls">
+          <button class="video-btn" id="videoPlay" type="button" aria-label="영상 일시정지" title="일시정지">
+            <svg class="ico vi-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+            <svg class="ico vi-play" aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+          <button class="video-btn" id="videoSound" type="button" aria-pressed="false" aria-label="영상 소리 켜기" title="소리 켜기">
+            <svg class="ico vi-off" aria-hidden="true"><use href="#i-speaker-off"/></svg>
+            <svg class="ico vi-on" aria-hidden="true"><use href="#i-speaker"/></svg>
+          </button>
         </div>
-        <button class="hero-arrow" type="button" id="heroNext" aria-label="다음 배너"><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
       </div>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <!-- 배너 1: 성과 대시보드 -->
-      <div class="hv is-active" data-hv="0">
-        <div class="glass">
-          <div class="glass-top">
-            <span class="dotrow"><i></i><i></i><i></i></span>
-            <span class="glass-tag">LIVE REPORT</span>
-          </div>
-          <div class="dash">
-            <div class="dash-head">
-              <div>
-                <div class="dash-label">플레이스 · 대표 키워드</div>
-                <div class="dash-rank">92<span>지수</span></div>
-              </div>
-              <span class="chip-up">▲ 12.4pt</span>
-            </div>
-            <div class="bars">
-              <i style="height:22%"></i><i style="height:30%"></i><i style="height:26%"></i><i style="height:38%"></i>
-              <i style="height:44%"></i><i style="height:37%"></i><i style="height:55%"></i><i style="height:49%"></i>
-              <i style="height:66%"></i><i style="height:74%"></i><i style="height:88%"></i><i class="hi" style="height:100%"></i>
-            </div>
-            <div class="bars-x"><span>10월</span><span>11월</span><span>12월</span></div>
-            <div class="dash-foot"><span>방문 유입</span><strong>+184%</strong></div>
-          </div>
-        </div>
-        <div class="float-card fc-a"><span>저장</span><strong>+312</strong></div>
-        <div class="float-card fc-b"><span>전화 문의</span><strong>+68</strong></div>
+    <div class="hero-controls">
+      <button class="hero-arrow" type="button" id="heroPrev" aria-label="이전 배너"><svg class="ico" aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+      <div class="hero-dots" id="heroDots" aria-label="배너 선택">
+        <button class="hero-dot is-active" type="button" data-go="0" aria-label="1번 배너">01</button>
+        <button class="hero-dot" type="button" data-go="1" aria-label="2번 배너">02</button>
+        <button class="hero-dot" type="button" data-go="2" aria-label="3번 배너">03</button>
       </div>
-
-      <!-- 배너 2: 서비스 오비트 -->
-      <div class="hv" data-hv="1">
-        <div class="orbit-grid">
-          <span class="o-chip">플레이스</span>
-          <span class="o-chip">쇼핑몰</span>
-          <span class="o-chip">리뷰</span>
-          <span class="o-chip">당근 마케팅</span>
-          <div class="orbit-core"><svg viewBox="0 0 568 538" style="color:#fff" aria-hidden="true"><use href="#i-jump"/></svg></div>
-          <span class="o-chip">언론홍보</span>
-          <span class="o-chip">블로그</span>
-          <span class="o-chip">맘카페 바이럴</span>
-          <span class="o-chip">영상·숏폼</span>
-          <span class="orbit-cap">ONE TEAM · ONE GOAL</span>
-        </div>
-      </div>
-
-      <!-- 배너 3: 보도 카드 -->
-      <div class="hv" data-hv="2">
-        <div class="press-wrap">
-          <div class="press-badge"><strong>157+</strong><span>PARTNER MEDIA</span></div>
-          <div class="press-stack">
-            <div class="press-card">
-              <div class="press-out">주요 종합지</div>
-              <div class="press-tit">“○○기업, 친환경 패키징 신기술 공개… 업계 주목”</div>
-              <div class="press-meta">2026.11.18 · 포털 뉴스 노출</div>
-            </div>
-            <div class="press-card">
-              <div class="press-out">경제 전문지</div>
-              <div class="press-tit">“수출 중소기업, 온라인 채널로 돌파구 찾는다”</div>
-              <div class="press-meta">2026.11.09 · 포털 뉴스 노출</div>
-            </div>
-            <div class="press-card">
-              <div class="press-out">지역 종합지</div>
-              <div class="press-tit">“지역 카페, 리뷰 마케팅으로 단골 3배 늘어”</div>
-              <div class="press-meta">2026.10.27 · 다음뉴스 노출</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <button class="hero-arrow" type="button" id="heroNext" aria-label="다음 배너"><svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
     </div>
   </div>
 </section>
@@ -2458,6 +2495,110 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       }, { passive: true });
     }
   }
+
+  /* ---------- 히어로 소개 영상 ---------- */
+  (function(){
+    var box = $('#heroVideoBox'), video = $('#heroVideo');
+    if(!box || !video) return;
+    var btnSound = $('#videoSound'), btnPlay = $('#videoPlay');
+    var mq = window.matchMedia('(min-width:980px)');
+    var VARIANTS = {
+      wide: { src:'assets/jumpad-intro.mp4', poster:'assets/jumpad-intro-poster.jpg', ratio:'16x9' },
+      tall: { src:'assets/jumpad-intro-4x5.mp4', poster:'assets/jumpad-intro-poster-4x5.jpg', ratio:'4x5' }
+    };
+    var current = mq.matches ? VARIANTS.wide : VARIANTS.tall;
+    var userPaused = false;
+    var soundOn = false;
+    var inView = true;
+    var autoPaused = false;
+
+    function play(){
+      var p = video.play();
+      if(p && p.catch) p.catch(function(){});
+    }
+    function syncPlayBtn(){
+      var paused = video.paused;
+      box.classList.toggle('is-paused', paused);
+      if(btnPlay){
+        btnPlay.setAttribute('aria-label', paused ? '영상 재생' : '영상 일시정지');
+        btnPlay.setAttribute('title', paused ? '재생' : '일시정지');
+      }
+    }
+    function syncSoundBtn(){
+      if(!btnSound) return;
+      btnSound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+      btnSound.setAttribute('aria-label', soundOn ? '영상 소리 끄기' : '영상 소리 켜기');
+      btnSound.setAttribute('title', soundOn ? '소리 끄기' : '소리 켜기');
+    }
+    function applyVariant(){
+      var next = mq.matches ? VARIANTS.wide : VARIANTS.tall;
+      if(next === current) return;
+      current = next;
+      var t = video.currentTime || 0;
+      var wasPlaying = !video.paused && !userPaused;
+      box.setAttribute('data-ratio', next.ratio);
+      video.setAttribute('poster', next.poster);
+      video.src = next.src;
+      video.load();
+      if(t > 0.5){
+        var onMeta = function(){
+          video.removeEventListener('loadedmetadata', onMeta);
+          try { video.currentTime = Math.min(t, (video.duration || t + 1) - 0.1); } catch(err){}
+        };
+        video.addEventListener('loadedmetadata', onMeta);
+      }
+      if(wasPlaying) play();
+    }
+
+    if(btnPlay){
+      btnPlay.addEventListener('click', function(e){
+        e.stopPropagation();
+        if(video.paused){ userPaused = false; play(); }
+        else { userPaused = true; video.pause(); }
+      });
+    }
+    video.addEventListener('click', function(){
+      if(video.paused){ userPaused = false; play(); }
+      else { userPaused = true; video.pause(); }
+    });
+    if(btnSound){
+      btnSound.addEventListener('click', function(e){
+        e.stopPropagation();
+        soundOn = !soundOn;
+        video.muted = !soundOn;
+        if(soundOn && video.paused && !userPaused) play();
+        syncSoundBtn();
+      });
+    }
+    video.muted = !soundOn;
+    video.addEventListener('play', syncPlayBtn);
+    video.addEventListener('pause', syncPlayBtn);
+    video.addEventListener('ended', syncPlayBtn);
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          inView = en.isIntersecting;
+          if(!inView){
+            if(!video.paused){ autoPaused = true; video.pause(); }
+          } else if(autoPaused && !userPaused){
+            autoPaused = false;
+            play();
+          }
+        });
+      }, { threshold: 0.15 }).observe(box);
+    }
+
+    if(mq.addEventListener) mq.addEventListener('change', applyVariant);
+    else if(mq.addListener) mq.addListener(applyVariant);
+
+    if(reduced){
+      userPaused = true;
+      video.pause();
+    }
+    syncPlayBtn();
+    syncSoundBtn();
+  })();
 
   /* ---------- 스크롤 등장 ---------- */
   var revealEls = $$('.reveal');
