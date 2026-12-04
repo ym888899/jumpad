@@ -79,12 +79,9 @@ def date_dot(date: str) -> str:
 
 def index_card(p: dict, idx: int) -> str:
     return f"""        <a class="news-card reveal" href="{SITE}columns/{esc(p['slug'])}.html">
-          <span class="{thumb_class('news-thumb', p.get('thumb'))}">
-            <span class="news-cat">{esc(p['primary'])}</span>
-            <span class="news-hook">{hook_html(p['hook'])}</span>
-            <span class="news-num">{idx:02d}</span>
-          </span>
+          <span class="news-no">{idx:02d}</span>
           <span class="news-body">
+            <span class="news-cat">{esc(p['primary'])}</span>
             <span class="news-title">{esc(p['title'])}</span>
             <span class="news-meta">{date_dot(p['date'])}<i></i>{esc(p['read'])}</span>
           </span>
