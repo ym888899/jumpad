@@ -61,6 +61,8 @@
       "logo": "https://jumpad.kr/logo-512.png",
       "image": "https://jumpad.kr/og-image.png",
       "description": "네이버 플레이스, 스마트스토어, 리뷰, 최적화 운영, 언론홍보, 브랜드 블로그, 맘카페 바이럴, 당근 마케팅, 홍보영상·숏폼 제작을 수행하는 온라인 마케팅 대행사입니다.",
+      "slogan": "누적 송출 15만 건, 함께한 고객사 1만 8천 곳, 파트너 매체 157곳",
+      "foundingDate": "2017-10-10",
       "telephone": "+82-10-9856-7234",
       "email": "lym7234@jmgroup.kr",
       "taxID": "352-87-00902",
@@ -948,6 +950,18 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .field.invalid .agree{ border-color:var(--red); background:#FFF8F8; }
 .form-note{ font-size:10.5px; line-height:1.65; color:var(--muted-2); }
 .submit-btn{ height:54px; font-size:15px; border-radius:12px; }
+.submit-btn.is-loading{ pointer-events:none; opacity:.8; }
+.submit-btn.is-loading::after{
+  content:''; display:inline-block; width:14px; height:14px; margin-left:9px; vertical-align:-2px;
+  border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%;
+  animation:btnSpin .8s linear infinite;
+}
+@keyframes btnSpin{ to{ transform:rotate(360deg); } }
+.form-status{ min-height:0; margin:8px 0 0; font-size:11.5px; font-weight:700; line-height:1.6; color:var(--muted); text-align:center; }
+.form-status:empty{ display:none; }
+.form-status.on-sending{ color:var(--blue); }
+.form-status.on-error{ color:var(--red); }
+.honey{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
 .submit-note{
   display:flex; align-items:center; gap:8px; justify-content:flex-start;
   margin:4px 0 10px; padding:11px 13px; border-radius:11px;
@@ -1485,7 +1499,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           </div>
           <div class="hero-note">
             <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>주간 성과 리포트</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>재계약률 92%</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>파트너 매체 157곳</span>
             <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>담당자 1:1 응대</span>
           </div>
         </article>
@@ -1550,7 +1564,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       <!-- 배너 3: 보도 카드 -->
       <div class="hv" data-hv="2">
         <div class="press-wrap">
-          <div class="press-badge"><strong>180+</strong><span>PARTNER MEDIA</span></div>
+          <div class="press-badge"><strong>157+</strong><span>PARTNER MEDIA</span></div>
           <div class="press-stack">
             <div class="press-card">
               <div class="press-out">경제일보</div>
@@ -1579,22 +1593,22 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   <div class="wrap">
     <div class="trust-card reveal">
       <div class="trust-item">
-        <div class="t-label">누적 캠페인</div>
-        <div class="t-num"><strong data-count="3200">3,200</strong><em>+</em></div>
+        <div class="t-label">누적 송출</div>
+        <div class="t-num"><strong data-count="150000">150,000</strong><em>+</em></div>
       </div>
       <div class="trust-item">
         <div class="t-label">함께한 고객사</div>
-        <div class="t-num"><strong data-count="1150">1,150</strong><em>+</em></div>
+        <div class="t-num"><strong data-count="18000">18,000</strong><em>+</em></div>
       </div>
       <div class="trust-item">
         <div class="t-label">파트너 매체</div>
-        <div class="t-num"><strong data-count="180">180</strong><em>+</em></div>
+        <div class="t-num"><strong data-count="157">157</strong><em>+</em></div>
       </div>
       <div class="trust-item">
-        <div class="t-label">재계약률</div>
-        <div class="t-num"><strong data-count="92">92</strong><em>%</em></div>
+        <div class="t-label">누적 거래액</div>
+        <div class="t-num"><strong data-count="140">140</strong><em>억+</em></div>
       </div>
-      <div class="trust-note">2026년 12월 기준</div>
+      <div class="trust-note">㈜더제이엠그룹·뉴스옥션 공식 실적 · 2026년 12월 기준</div>
     </div>
   </div>
 </section>
@@ -1860,16 +1874,16 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <h2 class="h2" id="rvTitle">먼저 맡기신 사장님들의<br>이야기</h2>
       </div>
       <div class="rv-score reveal d1">
-        <strong>4.9</strong>
+        <strong>5.0</strong>
         <div>
-          <div class="stars" aria-label="별점 5점 만점에 4.9점">
+          <div class="stars" aria-label="별점 5점 만점에 5.0점">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
           </div>
-          <small>최근 6개월 후기 480건</small>
+          <small>㈜더제이엠그룹 서비스 리뷰 10,190건</small>
         </div>
       </div>
     </div>
@@ -2158,7 +2172,12 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <p class="form-sub">30초면 충분합니다. 남기신 내용으로 먼저 진단한 뒤 연락드립니다.</p>
         <div class="form-diag" id="formDiag" aria-live="polite"></div>
 
-        <form class="form-body" id="inquiryForm" novalidate>
+        <form class="form-body" id="inquiryForm" action="https://formsubmit.co/lym7234@jmgroup.kr" method="POST" novalidate>
+          <!-- FormSubmit: 정적 페이지에서 수신 메일로 바로 전송 -->
+          <input type="hidden" name="_subject" value="[점프애드] 홈페이지 상담 신청">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" id="fHoney" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="f-row">
             <div class="field" data-field="name">
               <label for="fName">성명<span class="req">*</span></label>
@@ -2175,6 +2194,12 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <label for="fPhone">연락처<span class="req">*</span></label>
             <input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678">
             <p class="err" id="errPhone">연락 가능한 번호를 정확히 입력해 주세요.</p>
+          </div>
+
+          <div class="field" data-field="email">
+            <label for="fEmail">이메일<span class="opt">선택</span></label>
+            <input id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="reply@company.com">
+            <p class="err" id="errEmail">이메일 형식을 확인해 주세요.</p>
           </div>
 
           <div class="field" data-field="storeurl">
@@ -2217,16 +2242,17 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <p class="err" id="errAgree">개인정보 수집·이용 동의가 필요합니다.</p>
           </div>
 
-          <p class="submit-note"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>제출 시 상담 요약이 자동 복사되며, 바로 카톡·메일로 전달하실 수 있습니다.</p>
+          <p class="submit-note"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>제출하면 담당자 메일로 바로 접수되고, 상담 요약이 자동 복사됩니다.</p>
           <button class="btn btn-primary btn-block submit-btn" type="submit">무료 상담 신청하기</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           <div class="form-foot"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>입력하신 정보는 상담 목적으로만 사용됩니다.</div>
         </form>
       </div>
 
       <div class="done" id="formDone" role="status" aria-live="polite">
         <div class="done-ico"><svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg></div>
-        <h3>상담 요약이 준비되었습니다</h3>
-        <p>입력 내용은 <b>서버로 전송되지 않습니다</b>.<br>아래 <b>카카오톡 버튼</b>을 누르고 대화창에 붙여넣기만 하시면 접수됩니다.</p>
+        <h3 id="doneTitle">상담 요약이 준비되었습니다</h3>
+        <p id="doneText">입력 내용은 <b>서버로 전송되지 않습니다</b>.<br>아래 <b>카카오톡 버튼</b>을 누르고 대화창에 붙여넣기만 하시면 접수됩니다.</p>
         <p class="done-copy-msg" id="doneCopyMsg" role="status" aria-live="polite">
           <span class="done-copy-ico" aria-hidden="true">
             <svg class="ico ico-neutral"><use href="#i-doc"/></svg>
@@ -2904,11 +2930,12 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   var POLICY = '<div class="policy">'
     + '<h2 class="m-title" id="modalTitle">개인정보처리방침</h2>'
     + '<p class="m-lead">점프애드는 상담 과정에서 아래와 같이 개인정보를 수집·이용합니다.</p>'
-    + '<h4>1. 수집하는 항목</h4><p>성명, 업체명(선택), 연락처, 관심 분야, 문의 내용</p>'
+    + '<h4>1. 수집하는 항목</h4><p>성명, 업체명(선택), 연락처, 이메일(선택), 매장·스토어 URL(선택), 관심 분야, 문의 내용</p>'
     + '<h4>2. 수집·이용 목적</h4><p>상담 응대, 견적 안내, 서비스 제안 및 진행 커뮤니케이션</p>'
     + '<h4>3. 보유 및 이용 기간</h4><p>상담 완료 후 1년 또는 정보주체의 삭제 요청 시까지. 관계 법령에 따라 보존이 필요한 경우 해당 기간 동안 보관합니다.</p>'
     + '<h4>4. 동의를 거부할 권리</h4><p>동의를 거부할 수 있으나, 이 경우 상담 접수가 제한됩니다.</p>'
-    + '<h4>5. 문의처</h4><p>개인정보 관리책임자 이영민 · lym7234@jmgroup.kr · 010-9856-7234</p>'
+    + '<h4>5. 문의 폼 전송 대행</h4><p>홈페이지 문의 폼은 FormSubmit(formsubmit.co)을 통해 담당자 이메일(lym7234@jmgroup.kr)로 전달됩니다. 입력 내용은 전송 과정에서 해당 서비스의 해외 서버를 거치며, 이메일 전달 목적 외에는 사용되지 않습니다.</p>'
+    + '<h4>6. 문의처</h4><p>개인정보 관리책임자 이영민 · lym7234@jmgroup.kr · 010-9856-7234</p>'
     + '<p class="m-note">본 방침은 홈페이지 운영을 위한 초안입니다. 실제 게시 전 사업자 정보 확정과 법률 검토를 권장합니다.</p>'
     + '</div>';
 
@@ -3040,7 +3067,15 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   var fMessage = $('#fMessage');
   var fAgree = $('#fAgree');
   var fStoreUrl = $('#fStoreUrl');
+  var fEmail = $('#fEmail');
   var DIAG = null;
+
+  /* ---------- 문의 메일 자동 접수 (FormSubmit) ---------- */
+  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/lym7234@jmgroup.kr';
+  var MAIL_TO = 'lym7234@jmgroup.kr';
+  var submitBtn = form ? form.querySelector('.submit-btn') : null;
+  var formStatus = $('#formStatus');
+  var formSending = false;
 
   function markField(key, bad){
     var wrap = document.querySelector('.field[data-field="' + key + '"]');
@@ -3055,7 +3090,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       fService.classList.toggle('filled', !!fService.value);
     });
   }
-  [fName, fPhone, fService, fAgree, fCompany, fMessage].forEach(function(el){
+  [fName, fPhone, fService, fAgree, fCompany, fMessage, fEmail, fStoreUrl].forEach(function(el){
     if(!el) return;
     var ev = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
     el.addEventListener(ev, function(){
@@ -3072,6 +3107,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     rows.push(['성명', fName.value.trim()]);
     if(fCompany && fCompany.value.trim()) rows.push(['업체명', fCompany.value.trim()]);
     rows.push(['연락처', fPhone.value.trim()]);
+    if(fEmail && fEmail.value.trim()) rows.push(['이메일', fEmail.value.trim()]);
     if(fStoreUrl && fStoreUrl.value.trim()) rows.push(['매장·스토어 URL', fStoreUrl.value.trim()]);
     if(fService && fService.selectedIndex >= 0 && fService.value) rows.push(['관심 분야', fService.options[fService.selectedIndex].text]);
     if(DIAG) rows.push(['진단 결과', DIAG.text.replace('[무료 진단] ', '')]);
@@ -3081,7 +3117,24 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     return rows;
   }
 
-  function showDone(){
+  /* mode: 'mail' = 메일 자동 접수 성공, 'fail' = 클립보드·카톡·mailto 폴백 */
+  var DONE_COPY = {
+    mail: {
+      title: '상담 신청이 메일로 정상 접수되었습니다',
+      body: '입력하신 내용이 담당자 메일로 바로 전달되었습니다. 영업일 2시간 내로 연락드립니다.<br>원하시면 아래 <b>카카오톡 버튼</b>으로 같은 내용을 붙여넣어 바로 상담하실 수도 있습니다.'
+    },
+    fail: {
+      title: '상담 요약이 준비되었습니다',
+      body: '메일 자동 전송이 지금은 되지 않았습니다.<br>아래 <b>카카오톡 버튼</b>을 누르고 대화창에 붙여넣기만 하시면 접수됩니다.'
+    }
+  };
+
+  function showDone(mode){
+    var copy = DONE_COPY[mode === 'mail' ? 'mail' : 'fail'];
+    var doneTitle = $('#doneTitle');
+    var doneText = $('#doneText');
+    if(doneTitle) doneTitle.textContent = copy.title;
+    if(doneText) doneText.innerHTML = copy.body;
     var rows = buildSummaryRows();
     var box = $('#doneSummary');
     var wrap = $('#formWrap');
@@ -3097,8 +3150,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     var svcName = fService && fService.value ? fService.options[fService.selectedIndex].text : '상담';
     lastSummaryText = '점프애드 상담 문의\n\n' + rows.map(function(r){ return r[0] + ': ' + r[1]; }).join('\n') + '\n\n— 점프애드 홈페이지 문의 폼에서 작성';
     if(mail){
-      mail.href = 'mailto:lym7234@jmgroup.kr?subject=' + encodeURIComponent('[점프애드 상담] ' + fName.value.trim() + ' / ' + svcName)
+      mail.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent('[점프애드 상담] ' + fName.value.trim() + ' / ' + svcName)
         + '&body=' + encodeURIComponent(lastSummaryText);
+      mail.style.display = (mode === 'mail') ? 'none' : '';
     }
 
     if(wrap) wrap.style.display = 'none';
@@ -3112,7 +3166,11 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     }
     setCopyMsg('', '요약을 복사하는 중입니다…');
     copySummary(
-      function(){ toast('자동 복사 완료! 카카오톡 버튼을 누르고 붙여넣기만 하세요.'); },
+      function(){
+        toast(mode === 'mail'
+          ? '메일로 정상 접수되었습니다. 카카오톡으로도 바로 상담하실 수 있습니다.'
+          : '자동 복사 완료! 카카오톡 버튼을 누르고 붙여넣기만 하세요.');
+      },
       function(){ toast('요약을 자동으로 복사하지 못했습니다. 아래 복사 버튼을 눌러 주세요.'); }
     );
   }
@@ -3189,13 +3247,105 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     });
   }
 
+  function setFormStatus(kind, text){
+    if(!formStatus) return;
+    formStatus.className = 'form-status' + (kind ? ' on-' + kind : '');
+    formStatus.textContent = text || '';
+  }
+
+  function setFormLoading(on){
+    if(submitBtn){
+      submitBtn.classList.toggle('is-loading', !!on);
+      submitBtn.disabled = !!on;
+      submitBtn.textContent = on ? '상담 신청 전송 중' : '무료 상담 신청하기';
+    }
+  }
+
+  function buildPayload(){
+    var svcName = fService && fService.value ? fService.options[fService.selectedIndex].text : '상담';
+    var emailVal = fEmail ? fEmail.value.trim() : '';
+    var payload = {
+      _subject: '[점프애드 상담] ' + fName.value.trim() + ' / ' + svcName,
+      _template: 'table',
+      _captcha: 'false',
+      '성명': fName.value.trim(),
+      '연락처': fPhone.value.trim(),
+      '관심 분야': svcName,
+      '접수 페이지': 'https://jumpad.kr/#contact'
+    };
+    if(fCompany && fCompany.value.trim()) payload['업체명'] = fCompany.value.trim();
+    if(emailVal){ payload.email = emailVal; payload._replyto = emailVal; }
+    if(fStoreUrl && fStoreUrl.value.trim()) payload['매장·스토어 URL'] = fStoreUrl.value.trim();
+    if(DIAG) payload['진단 결과'] = DIAG.text.replace('[무료 진단] ', '');
+    var msg = fMessage && fMessage.value.trim() ? fMessage.value.trim() : '';
+    if(DIAG && msg.indexOf(DIAG.text) === 0) msg = msg.slice(DIAG.text.length).trim();
+    if(msg) payload['문의 내용'] = msg;
+    return payload;
+  }
+
+  function sendInquiry(){
+    if(formSending) return;
+    var honey = $('#fHoney');
+    if(honey && honey.value){
+      /* 스팸 봇: 전송하지 않고 성공 화면만 보여줍니다 */
+      showDone('mail');
+      return;
+    }
+    formSending = true;
+    setFormLoading(true);
+    setFormStatus('sending', '상담 신청을 담당자 메일로 전송하고 있습니다…');
+
+    var timer = null;
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    if(ctrl) timer = setTimeout(function(){ ctrl.abort(); }, 15000);
+
+    function finish(ok){
+      if(timer) clearTimeout(timer);
+      formSending = false;
+      setFormLoading(false);
+      if(ok){
+        setFormStatus('', '');
+        showDone('mail');
+      } else {
+        setFormStatus('error', '메일 자동 전송이 지금은 되지 않았습니다. 아래 카톡·메일로 보내주세요.');
+        showDone('fail');
+      }
+    }
+
+    try{
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new URLSearchParams(buildPayload()).toString(),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function(res){
+        return res.text().then(function(t){
+          var okJson = false;
+          try {
+            var j = JSON.parse(t);
+            okJson = !!(j && (j.success === true || j.success === 'true'));
+          } catch(err) { okJson = false; }
+          if(!res.ok || !okJson) throw new Error('formsubmit ' + res.status);
+          return true;
+        });
+      }).then(function(){ finish(true); })['catch'](function(){ finish(false); });
+    } catch(err) {
+      finish(false);
+    }
+  }
+
   if(form){
     form.addEventListener('submit', function(e){
       e.preventDefault();
+      if(formSending) return;
       var firstBad = null;
       if(markField('name', fName.value.trim().length < 2)) firstBad = firstBad || fName;
       var digits = fPhone.value.replace(/[^0-9]/g, '');
       if(markField('phone', !/^0\d{8,10}$/.test(digits))) firstBad = firstBad || fPhone;
+      var emailVal = fEmail ? fEmail.value.trim() : '';
+      var emailBad = !!emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
+      if(emailBad) firstBad = firstBad || fEmail;
+      if(fEmail) markField('email', emailBad);
       var urlVal = fStoreUrl ? fStoreUrl.value.trim() : '';
       var urlBad = !!urlVal && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(urlVal);
       if(markField('storeurl', urlBad)) firstBad = firstBad || fStoreUrl;
@@ -3206,7 +3356,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         toast('입력하지 않았거나 형식이 맞지 않은 항목이 있습니다.');
         return;
       }
-      showDone();
+      sendInquiry();
     });
   }
 
@@ -3222,6 +3372,10 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         fService.classList.remove('filled');
         $$('.field', form).forEach(function(f){ f.classList.remove('invalid'); });
       }
+      setFormStatus('', '');
+      setFormLoading(false);
+      var mailBtn = $('#doneMail');
+      if(mailBtn) mailBtn.style.display = '';
       DIAG = null;
       diagSvc = [];
       diagBudget = null;
