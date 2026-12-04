@@ -61,9 +61,9 @@ GitHub Pages가 1~2분 안에 자동 반영합니다.
 
 ## 확인
 
-- 목록: https://ym888899.github.io/jumpad/columns.html
-- 새 글: https://ym888899.github.io/jumpad/columns/`<slug>`.html
-- 사이트맵: https://ym888899.github.io/jumpad/sitemap.xml
+- 목록: https://jumpad.kr/columns.html
+- 새 글: https://jumpad.kr/columns/`<slug>`.html
+- 사이트맵: https://jumpad.kr/sitemap.xml
 
 네이버 서치어드바이저에 사이트맵을 제출해 두면 새 URL이 자동으로 수집 요청됩니다.
 

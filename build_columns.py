@@ -30,7 +30,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 POSTS_JSON = ROOT / "columns" / "posts.json"
-SITE = "https://ym888899.github.io/jumpad/"
+SITE = "https://jumpad.kr/"
 
 POSTS_START = "<!-- POSTS:START -->"
 POSTS_END = "<!-- POSTS:END -->"
