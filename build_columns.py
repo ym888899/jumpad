@@ -128,7 +128,7 @@ def replace_block(path: pathlib.Path, start: str, end: str, body: str, check: bo
 def verify_static(check: bool) -> bool:
     """마커 안에 정적 <a> 카드가 실제로 들어갔는지 확인한다.
 
-    검색엔진 크롤러는 JS를 실행하지 않으므로, 원본 HTML 소스 안에
+    포털 크롤러는 JS를 실행하지 않으므로, 원본 HTML 소스 안에
     칼럼 링크(<a href=...>)가 직접 있어야 한다.
     """
     ok = True

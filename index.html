@@ -9,7 +9,7 @@
   점프애드 (JUMPAD) — 온라인 마케팅 대행사 공식 홈페이지
   · 단일 HTML 파일 / 외부 리소스 없음 (폰트는 Pretendard 이름 지정)
   · 사업자 정보
-      상호 점프애드 / 사업자명 (주)더제이엠그룹 / 대표 이영민
+      상호 점프애드 / 사업자명 (주)더제이엠그룹 / 대표 이정목
       사업자등록번호 352-87-00902
       통신판매업신고 제2026-서울서초-2319호
       서울특별시 서초구 방배천로2안길 27, 3층(방배동, 현성)
@@ -60,7 +60,7 @@
       "url": "https://jumpad.kr/",
       "logo": "https://jumpad.kr/logo-512.png",
       "image": "https://jumpad.kr/og-image.png",
-      "description": "네이버 플레이스, 스마트스토어, 리뷰, 트래픽, 언론홍보, 브랜드 블로그, 맘카페 바이럴, 홍보영상·숏폼 제작을 수행하는 온라인 마케팅 대행사입니다.",
+      "description": "네이버 플레이스, 스마트스토어, 리뷰, 최적화 운영, 언론홍보, 브랜드 블로그, 맘카페 바이럴, 당근 마케팅, 홍보영상·숏폼 제작을 수행하는 온라인 마케팅 대행사입니다.",
       "telephone": "+82-10-9856-7234",
       "email": "lym7234@jmgroup.kr",
       "taxID": "352-87-00902",
@@ -91,10 +91,11 @@
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "네이버 플레이스 관리" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "스마트스토어 마케팅" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "리뷰 마케팅" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "트래픽 솔루션" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "최적화 솔루션" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "언론홍보 보도대행" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "브랜드 블로그 운영" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "맘카페 바이럴" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "당근 마케팅" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "홍보영상·숏폼 제작" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "네이버·구글·유튜브 자동완성어" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "웹사이트 제작" } }
@@ -125,7 +126,7 @@
           "name": "계약 기간이 정해져 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "플레이스·블로그 운영은 보통 1개월부터 시작해 3개월 단위로 진행하고, 언론홍보와 영상 제작은 건별로 진행합니다. 광고비는 대행비와 별도로 집행됩니다."
+            "text": "계약 기간은 1일부터 30일 내외로 진행하며, 상품과 캠페인에 따라 기간은 상담으로 조정합니다. 언론홍보와 영상 제작은 건별로 진행하고, 광고비는 대행비와 별도로 집행됩니다."
           }
         },
         {
@@ -133,7 +134,7 @@
           "name": "효과는 언제부터 볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "플레이스 순위는 보통 2~4주, 블로그 상위노출은 4~8주, 스마트스토어는 광고 세팅 후 1~2주 안에 지표가 움직입니다. 업종과 경쟁 상황에 따라 차이가 있습니다."
+            "text": "마케팅 상품에 따라 다르지만 대부분 7일 이내에 효과를 확인할 수 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직이며, 업종과 경쟁 상황에 따라 차이가 있습니다."
           }
         },
         {
@@ -146,10 +147,10 @@
         },
         {
           "@type": "Question",
-          "name": "여러 서비스를 함께 맡기면 비용이 줄어드나요?",
+          "name": "당근 마케팅도 진행할 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "두 개 이상 결합하면 패키지 견적을 제공합니다. 담당자와 콘텐츠가 겹치는 작업을 조정해 비용을 줄이는 방식이라, 단순 할인보다 실제 절감 폭이 큽니다."
+            "text": "네. 당근 로컬 리뷰 관리와 동네생활 글 발행까지 진행합니다. 동네 키워드로 우리 가게를 알리고, 이웃이 남긴 리뷰를 관리하는 방식입니다."
           }
         }
       ]
@@ -635,30 +636,64 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .svc-ico{ margin-bottom:2px; }
 }
 
-/* ===== 8. 프로세스 ===== */
-.process{ background:#fff; }
-.steps{ display:grid; gap:12px; counter-reset:step; }
-@media(min-width:640px){ .steps{ grid-template-columns:1fr 1fr; gap:14px; } }
-@media(min-width:900px){ .steps{ grid-template-columns:repeat(4,1fr); gap:16px; } }
-.step{
-  position:relative; background:#fff; border:1px solid var(--line); border-radius:18px;
-  padding:22px 20px 24px; overflow:hidden;
+/* ===== 8. 성과 지표 시각화 ===== */
+.perf{ background:var(--soft); }
+.perf-head{ display:grid; gap:16px; margin-bottom:32px; }
+@media(min-width:900px){ .perf-head{ grid-template-columns:1fr 1fr; align-items:end; gap:40px; margin-bottom:40px; } }
+.perf-panel{
+  position:relative; overflow:hidden; border-radius:22px; padding:22px 20px 24px;
+  background:linear-gradient(160deg,#0F2B50 0%,#0B1F3A 55%,#071322 100%);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 30px 70px -40px rgba(11,31,58,.7); color:#fff;
 }
-.step::before{
-  content:""; position:absolute; left:0; right:0; top:0; height:3px;
-  background:linear-gradient(90deg,#BFD9FF,#1D6FE8); opacity:.4;
+.perf-panel::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(620px 260px at 86% -12%, rgba(76,195,255,.18), transparent 70%);
 }
-.step-no{
-  display:inline-flex; align-items:center; justify-content:center;
-  min-width:34px; height:26px; padding:0 8px; border-radius:8px;
-  background:var(--sky); color:var(--blue); font-size:11.5px; font-weight:800; letter-spacing:.08em;
+@media(min-width:700px){ .perf-panel{ padding:28px 28px 26px; } }
+.perf-top{ position:relative; display:grid; gap:18px; }
+@media(min-width:760px){ .perf-top{ grid-template-columns:1fr auto; align-items:start; gap:24px; } }
+.perf-live{
+  display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:999px;
+  border:1px solid rgba(127,190,255,.3); background:rgba(127,190,255,.08);
+  font-size:9.5px; font-weight:800; letter-spacing:.16em; color:#7FBEFF;
 }
-.step h3{ margin-top:14px; font-size:16px; font-weight:800; color:var(--navy); letter-spacing:-.025em; }
-.step p{ margin-top:8px; font-size:12.8px; line-height:1.72; color:var(--muted); }
-.step .step-time{
-  display:inline-block; margin-top:14px; font-size:11px; font-weight:700; color:var(--blue);
-  background:#F1F6FF; border-radius:6px; padding:3px 8px;
-}
+.perf-live i{ width:5px; height:5px; border-radius:50%; background:#4CC3FF; box-shadow:0 0 0 3px rgba(76,195,255,.18); animation:perfPulse 2s infinite; }
+@keyframes perfPulse{ 50%{ opacity:.35; box-shadow:0 0 0 6px rgba(76,195,255,.06); } }
+.perf-title strong{ display:block; margin-top:9px; font-size:17px; font-weight:800; letter-spacing:-.03em; }
+.perf-title small{ display:block; margin-top:5px; font-size:11.5px; color:rgba(255,255,255,.5); }
+.perf-kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+@media(min-width:760px){ .perf-kpis{ grid-template-columns:repeat(3,auto); } }
+.kpi{ padding:11px 13px; border-radius:13px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); }
+.kpi span{ display:block; font-size:10.5px; font-weight:700; color:rgba(255,255,255,.55); white-space:nowrap; }
+.kpi strong{ display:block; margin-top:4px; font-size:19px; font-weight:800; letter-spacing:-.035em; }
+.kpi strong em{ font-style:normal; font-size:11px; margin-left:1px; color:#7FBEFF; }
+.kpi i{ display:block; margin-top:3px; font-style:normal; font-size:10px; font-weight:700; color:#4CC3FF; }
+.perf-body{ position:relative; display:grid; gap:18px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.1); }
+@media(min-width:900px){ .perf-body{ grid-template-columns:1.55fr .85fr; gap:24px; } }
+.chart-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.chart-head strong{ font-size:11.5px; font-weight:800; color:rgba(255,255,255,.8); }
+.legend{ display:flex; gap:10px; font-size:10px; font-weight:700; color:rgba(255,255,255,.5); }
+.legend span{ display:inline-flex; align-items:center; gap:4px; }
+.legend i{ width:7px; height:7px; border-radius:50%; }
+.lg-a{ background:#4CC3FF; }
+.lg-b{ background:#FFB020; }
+.chart svg{ display:block; width:100%; height:auto; margin-top:6px; }
+.chart .gl{ stroke:rgba(255,255,255,.1); stroke-width:1; }
+.chart .ax{ fill:rgba(255,255,255,.36); font-size:10px; font-weight:700; }
+.chart .ln-a{ fill:none; stroke:#4CC3FF; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+.chart .ln-b{ fill:none; stroke:#FFB020; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:5 4; }
+.chart .dt-a{ fill:#0B1F3A; stroke:#4CC3FF; stroke-width:2; }
+.chart .dt-b{ fill:#0B1F3A; stroke:#FFB020; stroke-width:2; }
+.chart .tag-a{ fill:#fff; font-size:11px; font-weight:800; }
+.chan strong{ display:block; font-size:11.5px; font-weight:800; color:rgba(255,255,255,.8); }
+.chan-row{ margin-top:11px; }
+.chan-top{ display:flex; align-items:baseline; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.62); }
+.chan-top b{ font-size:11.5px; font-weight:800; color:#fff; }
+.chan-bar{ margin-top:5px; height:6px; border-radius:999px; background:rgba(255,255,255,.09); overflow:hidden; }
+.chan-bar i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#4CC3FF,#1D6FE8); }
+.chan-bar i.gold{ background:linear-gradient(90deg,#FFD27A,#FFB020); }
+.perf-note{ position:relative; margin-top:16px; font-size:10px; line-height:1.65; color:rgba(255,255,255,.36); }
 
 /* ===== 9. 후기 ===== */
 .reviews{ background:var(--soft); }
@@ -858,6 +893,12 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 }
 .form-title{ font-size:19px; font-weight:800; color:var(--navy); letter-spacing:-.03em; }
 .form-sub{ margin-top:5px; font-size:12.5px; color:var(--muted); }
+.form-diag{
+  display:none; margin-top:14px; padding:11px 13px; border-radius:12px;
+  background:#EAF2FE; border:1px solid #C9DCF8; font-size:11.5px; line-height:1.6; color:#1558BE;
+}
+.form-diag.show{ display:block; }
+.form-diag b{ color:var(--navy); font-weight:800; }
 .form-body{ margin-top:22px; display:grid; gap:14px; }
 .f-row{ display:grid; gap:14px; }
 @media(min-width:520px){ .f-row{ grid-template-columns:1fr 1fr; } }
@@ -1154,6 +1195,19 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 }
 .diag-opt:hover{ border-color:#BFD5F5; }
 .diag-opt[aria-pressed="true"]{ border-color:var(--blue); background:#EAF2FE; color:#1558BE; box-shadow:0 0 0 2px rgba(29,111,232,.12); }
+.diag-hint{ margin-top:10px; font-size:11.5px; font-weight:700; color:var(--muted-2); }
+.diag-hint b{ color:var(--blue); }
+.diag-lock{
+  display:flex; align-items:center; gap:7px; margin:18px 0 0; padding:11px 13px;
+  border:1px dashed #D6E3F5; border-radius:12px; background:#F8FBFF;
+  font-size:11.5px; font-weight:700; color:var(--muted-2);
+}
+.diag-lock b{ color:var(--blue); }
+.diag-step.is-locked{ display:none; }
+.diag-step.is-open{ animation:diagStep .36s var(--ease) both; }
+@keyframes diagStep{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+.diag-opts[data-diag="svc"]{ grid-template-columns:1fr 1fr; }
+.diag-ph .diag-chips{ margin-top:12px; }
 .diag-side{ position:relative; }
 .diag-result{
   background:#0B1F3A; color:#fff; border-radius:22px; padding:22px 20px;
@@ -1382,7 +1436,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           </div>
           <div class="hero-note">
             <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>상담·견적 무료</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1개월 단위 시작</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1일부터 30일 내외 진행</span>
             <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>계약 강요 없음</span>
           </div>
         </article>
@@ -1390,9 +1444,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <article class="slide" data-slide="1">
           <span class="hero-eyebrow"><i></i>ONE-STOP EXECUTION</span>
           <h1>플레이스부터 영상까지 <br><em>한 팀이 원스톱 실행</em></h1>
-          <p>플레이스·스마트스토어·리뷰·언론홍보·영상까지. 채널마다 다른 대행사를 쓸 필요 없이 아홉 가지 서비스를 한 팀이 같은 목표로 움직입니다.</p>
+          <p>플레이스·스마트스토어·리뷰·언론홍보·영상까지. 채널마다 다른 대행사를 쓸 필요 없이 열 가지 서비스를 한 팀이 같은 목표로 움직입니다.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#services">9개 서비스 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+            <a class="btn btn-primary" href="#services">10개 서비스 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
             <a class="btn btn-ghost" href="#contact">무료 진단 신청</a>
           </div>
           <div class="hero-note">
@@ -1464,7 +1518,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           <span class="o-chip">네이버 플레이스</span>
           <span class="o-chip">스마트스토어</span>
           <span class="o-chip">리뷰 마케팅</span>
-          <span class="o-chip">트래픽</span>
+          <span class="o-chip">최적화</span>
           <div class="orbit-core"><svg viewBox="0 0 48 48" style="color:#fff" aria-hidden="true"><use href="#i-jump"/></svg></div>
           <span class="o-chip">언론홍보</span>
           <span class="o-chip">브랜드 블로그</span>
@@ -1487,7 +1541,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <div class="press-card">
               <div class="press-out">산업신문</div>
               <div class="press-tit">“수출 중소기업, 온라인 채널로 돌파구 찾는다”</div>
-              <div class="press-meta">2026.11.09 · 네이버 검색 노출</div>
+              <div class="press-meta">2026.11.09 · 포털 뉴스 노출</div>
             </div>
             <div class="press-card">
               <div class="press-out">지역일보</div>
@@ -1535,7 +1589,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <h2 class="h2" id="diffTitle">대행사를 바꿔도<br>결과가 그대로였다면</h2>
       </div>
       <div class="reveal d1">
-        <p class="lead">점프애드는 보고서를 만드는 곳이 아니라, 채널을 직접 만지고 숫자를 바꾸는 곳입니다. 아홉 개 채널을 한 팀이 맡아 같은 목표를 향해 움직입니다.</p>
+        <p class="lead">점프애드는 보고서를 만드는 곳이 아니라, 채널을 직접 만지고 숫자를 바꾸는 곳입니다. 열 개 채널을 한 팀이 맡아 같은 목표를 향해 움직입니다.</p>
       </div>
     </div>
 
@@ -1552,7 +1606,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </article>
       <article class="diff-item reveal d2">
         <div class="diff-ico"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></div>
-        <h3>하나의 창구, 9개 채널</h3>
+        <h3>하나의 창구, 10개 채널</h3>
         <p>플레이스부터 영상까지. 담당자 한 명과 이야기하면 나머지는 팀이 맞춰서 진행합니다.</p>
       </article>
       <article class="diff-item reveal d3">
@@ -1585,7 +1639,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
         <span class="svc-body">
           <span class="svc-title">네이버 플레이스 관리</span>
-          <span class="svc-desc">플레이스 트래픽·저장수 관리, 영수증·예약자 리뷰로 방문을 만듭니다.</span>
+          <span class="svc-desc">플레이스 최적화·저장수 관리, 영수증·예약자 리뷰로 방문을 만듭니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
@@ -1594,7 +1648,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg></span>
         <span class="svc-body">
           <span class="svc-title">스마트스토어·커머스 마케팅</span>
-          <span class="svc-desc">스마트스토어·쿠팡·오늘의집·에이블리 리뷰·체험단·트래픽을 채널별로 운영합니다.</span>
+          <span class="svc-desc">스마트스토어·쿠팡·오늘의집·에이블리 리뷰·체험단·최적화를 채널별로 운영합니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
@@ -1611,8 +1665,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       <button class="svc reveal d3" type="button" data-svc="traffic" data-cats="store commerce">
         <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg></span>
         <span class="svc-body">
-          <span class="svc-title">트래픽·검색 상위노출</span>
-          <span class="svc-desc">플레이스·스토어 트래픽과 네이버·구글·유튜브 자동완성어를 운영합니다.</span>
+          <span class="svc-title">최적화 솔루션</span>
+          <span class="svc-desc">플레이스·스토어 최적화와 네이버·구글·유튜브 자동완성어를 운영합니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
@@ -1630,7 +1684,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
         <span class="svc-body">
           <span class="svc-title">블로그·기자단 운영</span>
-          <span class="svc-desc">블로그 기자단·스킨·상위노출로 검색되는 브랜드 자산을 쌓습니다.</span>
+          <span class="svc-desc">블로그 기자단·스킨·최적화로 브랜드 자산을 쌓습니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
@@ -1640,6 +1694,15 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <span class="svc-body">
           <span class="svc-title">맘카페·지역 바이럴</span>
           <span class="svc-desc">지역 맘카페 규정을 지키며 자연스러운 입소문을 만듭니다.</span>
+          <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+        </span>
+      </button>
+
+      <button class="svc reveal d3" type="button" data-svc="danggeun" data-cats="store">
+        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+        <span class="svc-body">
+          <span class="svc-title">당근 마케팅</span>
+          <span class="svc-desc">당근 로컬 리뷰 관리와 동네생활 글 발행까지, 동네 이웃에게 먼저 보입니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
@@ -1664,10 +1727,11 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     </div>
 
     <div class="svc-chips" aria-label="주력 상품">
-      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>플레이스 트래픽·저장수</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>플레이스 최적화·저장수</span>
       <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>영수증·예약자 리뷰</span>
       <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>스마트스토어 리뷰·체험단</span>
       <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>쿠팡·오늘의집·에이블리</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>당근 리뷰·동네생활 글</span>
       <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>네이버·구글·유튜브 자동완성어</span>
       <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>블로그 기자단·스킨</span>
       <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>웹사이트 제작</span>
@@ -1675,39 +1739,96 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   </div>
 </section>
 
-<!-- ===== 프로세스 ===== -->
-<section class="section process" aria-labelledby="procTitle">
+<!-- ===== 성과 지표 시각화 ===== -->
+<section class="section perf" id="performance" aria-labelledby="perfTitle">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">HOW WE WORK</span>
-      <h2 class="h2" id="procTitle">상담부터 리포트까지<br>네 단계로 진행됩니다</h2>
+    <div class="perf-head">
+      <div class="reveal">
+        <span class="eyebrow">PERFORMANCE VIEW</span>
+        <h2 class="h2" id="perfTitle">말로 하는 성과 대신<br>지표로 보여드립니다</h2>
+      </div>
+      <div class="reveal d1">
+        <p class="lead">매주 보내드리는 리포트의 실제 화면 구성입니다. 채널별 수치와 다음 액션을 한 장에서 확인하고, 다음 주에 할 일을 함께 정합니다.</p>
+      </div>
     </div>
-    <ol class="steps">
-      <li class="step reveal">
-        <span class="step-no">STEP 01</span>
-        <h3>진단·상담</h3>
-        <p>현재 순위와 유입, 경쟁사와 상권을 먼저 확인합니다. 상담은 30분이면 충분합니다.</p>
-        <span class="step-time">무료 · 30분</span>
-      </li>
-      <li class="step reveal d1">
-        <span class="step-no">STEP 02</span>
-        <h3>전략·제안</h3>
-        <p>필요한 채널과 예산, 기간을 정리한 제안서를 드립니다. 견적은 범위별로 나눠 안내합니다.</p>
-        <span class="step-time">2~3일</span>
-      </li>
-      <li class="step reveal d2">
-        <span class="step-no">STEP 03</span>
-        <h3>실행</h3>
-        <p>콘텐츠 제작, 채널 세팅, 광고 운영을 담당자가 직접 진행합니다. 중간 공유는 수시로 합니다.</p>
-        <span class="step-time">착수 후 즉시</span>
-      </li>
-      <li class="step reveal d3">
-        <span class="step-no">STEP 04</span>
-        <h3>리포트·개선</h3>
-        <p>주간 성과 리포트와 다음 액션을 제안합니다. 성과가 약한 채널은 과감하게 조정합니다.</p>
-        <span class="step-time">매주</span>
-      </li>
-    </ol>
+
+    <div class="perf-panel reveal">
+      <div class="perf-top">
+        <div class="perf-title">
+          <span class="perf-live"><i></i>WEEKLY REPORT</span>
+          <strong>주간 성과 리포트</strong>
+          <small>2026.11.04 – 12.01 · 플레이스 + 블로그 + 리뷰 운영</small>
+        </div>
+        <div class="perf-kpis">
+          <div class="kpi"><span>노출 지수</span><strong>+184<em>%</em></strong><i>▲ 12.4pt</i></div>
+          <div class="kpi"><span>저장·길찾기</span><strong>+312</strong><i>▲ 28%</i></div>
+          <div class="kpi"><span>문의</span><strong>+68<em>건</em></strong><i>▲ 41%</i></div>
+        </div>
+      </div>
+
+      <div class="perf-body">
+        <div class="chart">
+          <div class="chart-head">
+            <strong>주차별 노출·문의 추이</strong>
+            <div class="legend"><span><i class="lg-a"></i>노출 지수</span><span><i class="lg-b"></i>문의 지수</span></div>
+          </div>
+          <svg viewBox="0 0 740 234" role="img" aria-label="8주 동안 노출 지수는 26에서 94로, 문의 지수는 11에서 56으로 상승한 추이 그래프">
+            <defs>
+              <linearGradient id="perfFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4CC3FF" stop-opacity=".38"/>
+                <stop offset="100%" stop-color="#4CC3FF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line class="gl" x1="52" y1="40" x2="716" y2="40"/>
+            <line class="gl" x1="52" y1="120" x2="716" y2="120"/>
+            <line class="gl" x1="52" y1="200" x2="716" y2="200"/>
+            <text class="ax" x="20" y="44">100</text>
+            <text class="ax" x="30" y="124">50</text>
+            <text class="ax" x="36" y="204">0</text>
+            <path fill="url(#perfFill)" d="M 70.0,200 L 70.0,158.4 L 158.6,145.6 L 247.1,150.4 L 335.7,123.2 L 424.3,108.8 L 512.9,99.2 L 601.4,73.6 L 690.0,49.6 L 690.0,200 Z"/>
+            <polyline class="ln-a" points="70.0,158.4 158.6,145.6 247.1,150.4 335.7,123.2 424.3,108.8 512.9,99.2 601.4,73.6 690.0,49.6"/>
+            <polyline class="ln-b" points="70.0,182.4 158.6,176.0 247.1,177.6 335.7,163.2 424.3,153.6 512.9,144.0 601.4,129.6 690.0,110.4"/>
+            <circle class="dt-a" cx="70.0" cy="158.4" r="3.4"/><circle class="dt-a" cx="158.6" cy="145.6" r="3.4"/><circle class="dt-a" cx="247.1" cy="150.4" r="3.4"/><circle class="dt-a" cx="335.7" cy="123.2" r="3.4"/>
+            <circle class="dt-a" cx="424.3" cy="108.8" r="3.4"/><circle class="dt-a" cx="512.9" cy="99.2" r="3.4"/><circle class="dt-a" cx="601.4" cy="73.6" r="3.4"/><circle class="dt-a" cx="690.0" cy="49.6" r="4.6"/>
+            <circle class="dt-b" cx="335.7" cy="163.2" r="3"/><circle class="dt-b" cx="512.9" cy="144.0" r="3"/><circle class="dt-b" cx="690.0" cy="110.4" r="4.2"/>
+            <text class="tag-a" x="688" y="38" text-anchor="middle">94</text>
+            <text class="ax" x="70.0" y="222" text-anchor="middle">1주</text>
+            <text class="ax" x="158.6" y="222" text-anchor="middle">2주</text>
+            <text class="ax" x="247.1" y="222" text-anchor="middle">3주</text>
+            <text class="ax" x="335.7" y="222" text-anchor="middle">4주</text>
+            <text class="ax" x="424.3" y="222" text-anchor="middle">5주</text>
+            <text class="ax" x="512.9" y="222" text-anchor="middle">6주</text>
+            <text class="ax" x="601.4" y="222" text-anchor="middle">7주</text>
+            <text class="ax" x="690.0" y="222" text-anchor="middle">8주</text>
+          </svg>
+        </div>
+
+        <div class="chan">
+          <strong>채널별 운영 비중</strong>
+          <div class="chan-row">
+            <div class="chan-top"><span>네이버 플레이스</span><b>42%</b></div>
+            <div class="chan-bar"><i style="width:42%"></i></div>
+          </div>
+          <div class="chan-row">
+            <div class="chan-top"><span>블로그·기자단</span><b>23%</b></div>
+            <div class="chan-bar"><i style="width:23%"></i></div>
+          </div>
+          <div class="chan-row">
+            <div class="chan-top"><span>리뷰·체험단</span><b>18%</b></div>
+            <div class="chan-bar"><i style="width:18%"></i></div>
+          </div>
+          <div class="chan-row">
+            <div class="chan-top"><span>당근·맘카페</span><b>11%</b></div>
+            <div class="chan-bar"><i class="gold" style="width:11%"></i></div>
+          </div>
+          <div class="chan-row">
+            <div class="chan-top"><span>영상·숏폼</span><b>6%</b></div>
+            <div class="chan-bar"><i class="gold" style="width:6%"></i></div>
+          </div>
+        </div>
+      </div>
+      <p class="perf-note">* 실제 운영 캠페인의 지표 비중을 재구성한 예시 화면입니다. 고객사 이름과 상세 수치는 비공개로 표시합니다.</p>
+    </div>
   </div>
 </section>
 
@@ -1811,7 +1932,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <span class="news-num">01</span>
           </span>
           <span class="news-body">
-            <span class="news-title">플레이스 저장수와 리뷰, 상위노출을 바꾸는 두 가지 신호</span>
+            <span class="news-title">플레이스 저장수와 리뷰, 최적화가 바꾸는 두 가지 신호</span>
             <span class="news-meta">2026.12.03<i></i>7분</span>
           </span>
         </a>
@@ -1875,19 +1996,19 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </details>
       <details class="faq-item reveal d1">
         <summary>계약 기간이 정해져 있나요?</summary>
-        <div class="faq-a">플레이스·블로그 운영은 <b>1개월부터 시작해 3개월 단위</b>로 진행하고, 언론홍보와 영상 제작은 건별로 진행합니다. 중도에 채널을 줄이거나 바꾸는 것도 상담으로 조정합니다.</div>
+        <div class="faq-a">계약 기간은 <b>1일부터 30일 내외</b>로 진행합니다. 상품과 캠페인에 따라 기간은 상담으로 조정하고, 언론홍보와 영상 제작은 건별로 진행합니다. 중도에 채널을 줄이거나 바꾸는 것도 상담으로 조정합니다.</div>
       </details>
       <details class="faq-item reveal d2">
         <summary>효과는 언제부터 볼 수 있나요?</summary>
-        <div class="faq-a">플레이스 순위는 보통 <b>2~4주</b>, 블로그 상위노출은 <b>4~8주</b>, 스마트스토어는 광고 세팅 후 <b>1~2주</b> 안에 지표가 움직입니다. 업종과 경쟁 상황에 따라 차이가 있습니다.</div>
+        <div class="faq-a">마케팅 상품에 따라 차이가 있지만, 대부분 <b>7일 이내</b>에 효과를 확인할 수 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직이며, 업종과 경쟁 상황에 따라 달라집니다.</div>
       </details>
       <details class="faq-item reveal d3">
         <summary>지방이나 소규모 매장도 진행할 수 있나요?</summary>
         <div class="faq-a">모든 과정을 온라인으로 진행하므로 <b>전국 어디서나 가능</b>합니다. 상권 분석은 지역 데이터를 기준으로 진행하며, 매장 방문 촬영이 필요할 때는 별도로 협의합니다.</div>
       </details>
       <details class="faq-item reveal">
-        <summary>여러 서비스를 함께 맡기면 비용이 줄어드나요?</summary>
-        <div class="faq-a">두 개 이상 결합하면 <b>패키지 견적</b>을 제공합니다. 담당자와 콘텐츠가 겹치는 작업을 조정해 비용을 줄이는 방식이라, 단순 할인보다 실제 절감 폭이 큽니다.</div>
+        <summary>당근 마케팅도 진행할 수 있나요?</summary>
+        <div class="faq-a">네. <b>당근 로컬 리뷰 관리와 동네생활 글 발행</b>까지 진행합니다. 동네 키워드로 우리 가게를 알리고, 이웃이 남긴 리뷰를 꾸준히 관리하는 방식입니다. 플레이스·리뷰 상품과 함께 묶어도 됩니다.</div>
       </details>
     </div>
     </div>
@@ -1898,36 +2019,34 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 <section class="section diag" id="diagnosis" aria-labelledby="diagTitle">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">30초 무료 진단</span>
-      <h2 class="h2" id="diagTitle">업종과 목표만 고르면<br>필요한 채널이 보입니다</h2>
-      <p class="lead">세 가지만 선택하면 추천 패키지와 예상 구성을 바로 보여드립니다. 상담 전에 방향을 잡아보세요.</p>
+      <span class="eyebrow">무료 진단 · 견적</span>
+      <h2 class="h2" id="diagTitle">상품과 예산만 고르면<br>상담 준비가 끝납니다</h2>
+      <p class="lead">1단계에서 상품을 여러 개 고르고, 2단계에서 월 예산을 선택하세요. 고른 내용이 아래 문의 폼에 그대로 담깁니다.</p>
     </div>
 
     <div class="diag-grid">
       <div class="diag-card reveal">
         <div class="diag-step">
-          <div class="diag-q"><b>1</b>업종 <small>하나를 선택하세요</small></div>
-          <div class="diag-opts" data-diag="biz">
-            <button class="diag-opt" type="button" data-v="food" aria-pressed="false">음식점·카페</button>
-            <button class="diag-opt" type="button" data-v="beauty" aria-pressed="false">병원·미용</button>
-            <button class="diag-opt" type="button" data-v="commerce" aria-pressed="false">쇼핑몰·스마트스토어</button>
-            <button class="diag-opt" type="button" data-v="pro" aria-pressed="false">전문직·기업(B2B)</button>
-            <button class="diag-opt" type="button" data-v="local" aria-pressed="false">지역 서비스·학원</button>
+          <div class="diag-q"><b>1</b>마케팅 상품 <small>여러 개 고를 수 있습니다</small></div>
+          <div class="diag-opts diag-opts-svc" data-diag="svc">
+            <button class="diag-opt" type="button" data-v="place" aria-pressed="false">네이버 플레이스</button>
+            <button class="diag-opt" type="button" data-v="store" aria-pressed="false">스마트스토어·커머스</button>
+            <button class="diag-opt" type="button" data-v="review" aria-pressed="false">리뷰·체험단</button>
+            <button class="diag-opt" type="button" data-v="traffic" aria-pressed="false">최적화 솔루션</button>
+            <button class="diag-opt" type="button" data-v="press" aria-pressed="false">언론홍보</button>
+            <button class="diag-opt" type="button" data-v="blog" aria-pressed="false">블로그·기자단</button>
+            <button class="diag-opt" type="button" data-v="momcafe" aria-pressed="false">맘카페 바이럴</button>
+            <button class="diag-opt" type="button" data-v="danggeun" aria-pressed="false">당근 마케팅</button>
+            <button class="diag-opt" type="button" data-v="video" aria-pressed="false">영상·숏폼</button>
+            <button class="diag-opt" type="button" data-v="web" aria-pressed="false">웹사이트 제작</button>
           </div>
+          <p class="diag-hint" id="diagSvcHint">선택한 상품 <b>0</b>개</p>
         </div>
 
-        <div class="diag-step">
-          <div class="diag-q"><b>2</b>목표 <small>가장 중요한 것</small></div>
-          <div class="diag-opts" data-diag="goal">
-            <button class="diag-opt" type="button" data-v="visit" aria-pressed="false">매장 유입</button>
-            <button class="diag-opt" type="button" data-v="buy" aria-pressed="false">구매 전환</button>
-            <button class="diag-opt" type="button" data-v="trust" aria-pressed="false">브랜드 신뢰</button>
-            <button class="diag-opt" type="button" data-v="search" aria-pressed="false">검색 상위</button>
-          </div>
-        </div>
+        <p class="diag-lock" id="diagLock"><b>1단계</b>에서 상품을 하나라도 고르면 2단계가 열립니다.</p>
 
-        <div class="diag-step">
-          <div class="diag-q"><b>3</b>월 예산 <small>광고비 별도</small></div>
+        <div class="diag-step is-locked" id="diagStep2">
+          <div class="diag-q"><b>2</b>월 예산 <small>광고비 별도 · 하나를 선택하세요</small></div>
           <div class="diag-opts" data-diag="budget">
             <button class="diag-opt" type="button" data-v="s" aria-pressed="false">30만원 이하</button>
             <button class="diag-opt" type="button" data-v="m" aria-pressed="false">30~70만원</button>
@@ -1940,16 +2059,17 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       <div class="diag-side reveal d1">
         <div class="diag-result" id="diagResult">
           <div class="diag-ph" id="diagPh">
-            <strong>3가지를 고르면 추천 구성이 나옵니다</strong>
-            <p>업종·목표·예산에 따라 지금 필요한 채널과 순서를 정리해 드립니다.</p>
-            <ul>
-              <li>업종별로 실제 통한 채널만 추천</li>
-              <li>예산에 맞는 범위로 조정</li>
+            <strong id="diagPhTitle">상품을 고르면 예상 구성이 나옵니다</strong>
+            <p id="diagPhText">1단계에서 상품을 하나 이상 고르면 2단계 예산 선택이 열리고, 고른 내용이 아래 문의 폼에 자동으로 담깁니다.</p>
+            <div class="diag-chips" id="diagPhChips"></div>
+            <ul id="diagPhList">
+              <li>상품은 여러 개 선택할 수 있습니다</li>
+              <li>예산에 맞춰 진행 범위를 조정</li>
               <li>상담 시 이 구성 그대로 진행 가능</li>
             </ul>
           </div>
           <div class="diag-out" id="diagOut" aria-live="polite">
-            <div class="diag-kicker">추천 패키지</div>
+            <div class="diag-kicker">선택한 구성</div>
             <div class="diag-pkg" id="diagPkg">—</div>
             <p class="diag-for" id="diagFor">—</p>
             <div class="diag-chips" id="diagChips"></div>
@@ -2010,12 +2130,13 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <div class="form-card reveal d1" id="formCard">
       <div id="formWrap">
         <div class="trust-badges">
-          <span><svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg>1개월 단위 시작 가능</span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg>1일부터 30일 내외 진행</span>
           <span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>영업일 2시간 내 회신</span>
           <span><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>계약 강요 없음</span>
         </div>
         <h3 class="form-title">빠른 광고 문의</h3>
         <p class="form-sub">30초면 충분합니다. 남기신 내용으로 먼저 진단한 뒤 연락드립니다.</p>
+        <div class="form-diag" id="formDiag" aria-live="polite"></div>
 
         <form class="form-body" id="inquiryForm" novalidate>
           <div class="f-row">
@@ -2026,7 +2147,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             </div>
             <div class="field" data-field="company">
               <label for="fCompany">업체명<span class="opt">선택</span></label>
-              <input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="점프애드 스토어">
+              <input id="fCompany" name="company" type="text" autocomplete="organization" placeholder="점프애드">
             </div>
           </div>
 
@@ -2050,10 +2171,11 @@ ul,ol{ margin:0; padding:0; list-style:none; }
                 <option value="place">네이버 플레이스 관리</option>
                 <option value="store">스마트스토어·커머스 마케팅</option>
                 <option value="review">리뷰·체험단</option>
-                <option value="traffic">트래픽·검색 상위노출</option>
+                <option value="traffic">최적화 솔루션</option>
                 <option value="press">언론홍보 보도대행</option>
                 <option value="blog">블로그·기자단 운영</option>
                 <option value="momcafe">맘카페·지역 바이럴</option>
+                <option value="danggeun">당근 마케팅 (리뷰·동네생활 글)</option>
                 <option value="video">홍보영상·숏폼 제작</option>
                 <option value="web">웹사이트 제작</option>
                 <option value="other">여러 개 / 아직 모르겠음</option>
@@ -2133,6 +2255,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           <a href="#services">네이버 플레이스</a>
           <a href="#services">스마트스토어</a>
           <a href="#services">리뷰 마케팅</a>
+          <a href="#services">당근 마케팅</a>
           <a href="#services">언론홍보</a>
           <a href="#services">영상·숏폼</a>
         </div>
@@ -2149,7 +2272,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     </div>
 
     <div class="f-biz">
-      <span>상호 점프애드</span><span>사업자명 (주)더제이엠그룹</span><span>대표 이영민</span><span>사업자등록번호 352-87-00902</span><span>통신판매업신고 제2026-서울서초-2319호</span><br>
+      <span>상호 점프애드</span><span>사업자명 (주)더제이엠그룹</span><span>대표 이정목</span><span>사업자등록번호 352-87-00902</span><span>통신판매업신고 제2026-서울서초-2319호</span><br>
       <span>서울특별시 서초구 방배천로2안길 27, 3층(방배동, 현성)</span><span><a href="tel:01098567234">010-9856-7234</a></span><span><a href="mailto:lym7234@jmgroup.kr">lym7234@jmgroup.kr</a></span><span><a href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener">카카오톡 1:1 상담</a></span>
     </div>
     <p class="f-copy">© 2026 JUMPAD. All rights reserved.</p>
@@ -2414,81 +2537,129 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     rvUpdate();
   }
 
-  /* ---------- 30초 무료 진단 ---------- */
-  var DIAG_BIZ = {
-    food: {
-      label: '음식점·카페', service: 'place', pkg: '플레이스 방문 부스터',
-      chips: ['플레이스 트래픽', '저장수 관리', '영수증 리뷰', '블로그'],
-      list: ['대표·세부 키워드 상위노출 설계', '저장·길찾기·전화로 이어지는 정보 정비', '영수증·예약자 리뷰로 최근 후기 쌓기', '주간 순위·유입 리포트']
-    },
-    beauty: {
-      label: '병원·미용', service: 'place', pkg: '예약·리뷰 신뢰팩',
-      chips: ['플레이스 상위노출', '예약자 리뷰', '블로그 체험단', '인스타 콘텐츠'],
-      list: ['시술·진료 전 확인 정보 정비', '예약자 리뷰로 상담 전 신뢰 확보', '블로그·인스타 체험단 운영', '재방문·재예약 동선 설계']
-    },
-    commerce: {
-      label: '쇼핑몰·스마트스토어', service: 'store', pkg: '스토어 전환팩',
-      chips: ['스마트스토어 리뷰', '쿠팡·오늘의집·에이블리', '썸네일·상세페이지', '쇼핑검색광고'],
-      list: ['상품명·카테고리·속성 키워드 최적화', '채널별 리뷰·체험단 운영', '썸네일·상세페이지 전환율 개선', '광고·트래픽으로 초기 판매 데이터 확보']
-    },
-    pro: {
-      label: '전문직·기업(B2B)', service: 'press', pkg: 'B2B 신뢰팩',
-      chips: ['보도자료', '블로그 기자단', '자동완성어', '웹사이트'],
-      list: ['기사화 가능한 소재 정리와 보도자료 배포', '제안서·입찰에 쓸 기사 자산 정리', '검색 자동완성어·블로그로 검색 점유', '문의로 이어지는 랜딩·웹사이트 정비']
-    },
-    local: {
-      label: '지역 서비스·학원', service: 'place', pkg: '지역 유입팩',
-      chips: ['플레이스', '맘카페 바이럴', '블로그', '당근·지역 커뮤니티'],
-      list: ['동네 키워드 플레이스 상위노출', '지역 맘카페·커뮤니티 입소문', '상담·체험 수업 후기 콘텐츠', '문의 전화·예약 동선 정비']
-    }
-  };
-  var DIAG_GOAL = {
-    visit: { label: '매장 유입', add: '예약자 리뷰', line: '방문 전 확인 정보와 최근 후기로 예약·방문을 만듭니다.' },
-    buy: { label: '구매 전환', add: '포토리뷰·상세페이지', line: '상세페이지와 리뷰를 구매 결정 구조로 다시 짭니다.' },
-    trust: { label: '브랜드 신뢰', add: '체험단·언론보도', line: '제3자 후기와 기사로 신뢰를 먼저 쌓습니다.' },
-    search: { label: '검색 상위', add: '자동완성어', line: '검색에서 먼저 보이도록 키워드와 콘텐츠를 정리합니다.' }
+  /* ---------- 무료 진단: 1단계 상품(복수 선택) → 2단계 예산 ---------- */
+  var DIAG_SVC = {
+    place: { label: '네이버 플레이스', line: '대표 키워드 최적화와 저장·길찾기·전화 동선 정비' },
+    store: { label: '스마트스토어·커머스', line: '상품명·카테고리·상세페이지 전환 구조 개선' },
+    review: { label: '리뷰·체험단', line: '영수증·예약자 리뷰와 채널별 체험단 운영' },
+    traffic: { label: '최적화 솔루션', line: '플레이스·스토어 최적화와 자동완성어 관리' },
+    press: { label: '언론홍보', line: '보도자료 기획·배포와 기사화 확인' },
+    blog: { label: '블로그·기자단', line: '블로그 기자단·스킨 운영과 콘텐츠 발행' },
+    momcafe: { label: '맘카페 바이럴', line: '지역 맘카페 규정을 지키는 입소문 콘텐츠' },
+    danggeun: { label: '당근 마케팅', line: '당근 로컬 리뷰 관리와 동네생활 글 발행' },
+    video: { label: '영상·숏폼', line: '홍보영상·릴스·쇼츠 기획부터 편집까지' },
+    web: { label: '웹사이트 제작', line: '전환 중심 랜딩·브랜드 사이트 제작' }
   };
   var DIAG_BUDGET = {
-    s: { label: '30만원 이하', max: 2, scope: '핵심 채널 1~2개', note: '한 채널에 집중해 4주 안에 지표를 확인합니다.' },
-    m: { label: '30~70만원', max: 3, scope: '핵심 채널 2~3개', note: '운영과 리뷰를 함께 가져가는 가장 일반적인 구성입니다.' },
-    l: { label: '70~150만원', max: 4, scope: '채널 3~4개 + 콘텐츠', note: '검색·리뷰·콘텐츠를 함께 운영해 속도를 냅니다.' },
-    xl: { label: '150만원 이상', max: 6, scope: '풀 패키지 + 영상·웹', note: '브랜딩과 퍼포먼스를 동시에 운영합니다.' }
+    s: { label: '30만원 이하', note: '핵심 상품 1~2개에 집중하는 구성입니다.' },
+    m: { label: '30~70만원', note: '운영과 리뷰를 함께 가져가는 가장 일반적인 구성입니다.' },
+    l: { label: '70~150만원', note: '최적화·리뷰·콘텐츠를 함께 운영해 속도를 냅니다.' },
+    xl: { label: '150만원 이상', note: '브랜딩과 퍼포먼스를 동시에 운영합니다.' }
   };
-  var diagSel = { biz: null, goal: null, budget: null };
+  var diagSvc = [];
+  var diagBudget = null;
+
+  function diagNames(){ return diagSvc.map(function(k){ return DIAG_SVC[k].label; }); }
+
+  function diagSummaryText(){
+    var m = DIAG_BUDGET[diagBudget];
+    var t = '[무료 진단] 상품: ' + diagNames().join(' / ');
+    if(m) t += ' / 월 예산: ' + m.label;
+    return t;
+  }
+
+  function reflectForm(){
+    var echo = $('#formDiag');
+    var names = diagNames();
+    var m = DIAG_BUDGET[diagBudget];
+    if(fService && names.length){
+      fService.value = names.length === 1 ? diagSvc[0] : 'other';
+      fService.classList.add('filled');
+      var wf = fService.closest('.field');
+      if(wf) wf.classList.remove('invalid');
+    }
+    if(echo){
+      if(names.length){
+        echo.classList.add('show');
+        echo.innerHTML = '<b>무료 진단 선택</b> ' + esc(names.join(' · ')) + (m ? ' · 월 ' + esc(m.label) : ' · 예산 미선택');
+      } else {
+        echo.classList.remove('show');
+        echo.innerHTML = '';
+      }
+    }
+  }
 
   function renderDiag(){
     var ph = $('#diagPh'), out = $('#diagOut');
-    var b = DIAG_BIZ[diagSel.biz], g = DIAG_GOAL[diagSel.goal], m = DIAG_BUDGET[diagSel.budget];
-    if(!b || !g || !m){
-      if(ph) ph.style.display = '';
+    var step2 = $('#diagStep2'), lock = $('#diagLock');
+    var hint = $('#diagSvcHint');
+    var hasSvc = diagSvc.length > 0;
+    var m = DIAG_BUDGET[diagBudget];
+
+    if(hint) hint.innerHTML = '선택한 상품 <b>' + diagSvc.length + '</b>개' + (hasSvc ? ' · 다시 누르면 해제됩니다' : '');
+    if(step2){
+      step2.classList.toggle('is-locked', !hasSvc);
+      if(!hasSvc) step2.classList.remove('is-open');
+      else if(!step2.classList.contains('is-open')) step2.classList.add('is-open');
+    }
+    if(lock) lock.style.display = hasSvc ? 'none' : '';
+
+    if(!hasSvc || !m){
       if(out) out.classList.remove('show');
+      if(ph){
+        ph.style.display = '';
+        var pt = $('#diagPhTitle'), px = $('#diagPhText'), pc = $('#diagPhChips'), pl = $('#diagPhList');
+        if(pt) pt.textContent = hasSvc ? '예산을 고르면 구성이 완성됩니다' : '상품을 고르면 예상 구성이 나옵니다';
+        if(px) px.textContent = hasSvc
+          ? '2단계에서 월 예산을 선택하면 예상 범위와 다음 단계를 정리해 드립니다.'
+          : '1단계에서 상품을 하나 이상 고르면 2단계 예산 선택이 열리고, 고른 내용이 아래 문의 폼에 담깁니다.';
+        if(pc) pc.innerHTML = hasSvc ? diagNames().map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') : '';
+        if(pl) pl.style.display = hasSvc ? 'none' : '';
+      }
+      DIAG = hasSvc ? {
+        services: diagSvc.slice(), budget: '', pkg: '',
+        service: diagSvc.length === 1 ? diagSvc[0] : 'other', text: diagSummaryText()
+      } : null;
+      reflectForm();
       return;
     }
-    var chips = b.chips.slice();
-    if(chips.indexOf(g.add) === -1) chips.push(g.add);
-    chips = chips.slice(0, Math.max(2, m.max));
 
-    $('#diagPkg').textContent = b.pkg;
-    $('#diagFor').textContent = b.label + ' · ' + g.label + ' · 월 ' + m.label;
-    $('#diagChips').innerHTML = chips.map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('');
-    $('#diagList').innerHTML = b.list.concat([g.line]).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
-    $('#diagGuide').innerHTML = '<b>' + esc(m.scope) + '</b> 기준으로 정리했습니다. ' + esc(m.note);
+    var names = diagNames();
+    var list = diagSvc.map(function(k){ return DIAG_SVC[k].line; });
+    $('#diagPkg').textContent = names.length > 2 ? names[0] + ' 외 ' + (names.length - 1) + '개 상품' : names.join(' + ');
+    $('#diagFor').textContent = names.join(' · ') + ' · 월 ' + m.label;
+    $('#diagChips').innerHTML = names.map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('');
+    $('#diagList').innerHTML = list.concat(['상품별 실행 순서와 주간 리포트 제공', '상품에 따라 7일 이내 효과 확인']).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+    $('#diagGuide').innerHTML = '<b>월 ' + esc(m.label) + '</b> 기준 안내입니다. ' + esc(m.note);
     if(ph) ph.style.display = 'none';
     if(out) out.classList.add('show');
 
     DIAG = {
-      biz: b.label, goal: g.label, budget: m.label, pkg: b.pkg,
-      chips: chips.join(', '), service: b.service,
-      text: '[30초 진단] ' + b.label + ' / ' + g.label + ' / 월 ' + m.label + '\n추천 패키지: ' + b.pkg + '\n구성: ' + chips.join(', ')
+      services: diagSvc.slice(), budget: m.label,
+      pkg: names.length > 2 ? names[0] + ' 외 ' + (names.length - 1) + '개 상품' : names.join(' + '),
+      service: diagSvc.length === 1 ? diagSvc[0] : 'other',
+      text: diagSummaryText()
     };
+    reflectForm();
   }
 
   $$('.diag-opts').forEach(function(group){
     var key = group.getAttribute('data-diag');
     $$('.diag-opt', group).forEach(function(btn){
       btn.addEventListener('click', function(){
-        diagSel[key] = btn.getAttribute('data-v');
-        $$('.diag-opt', group).forEach(function(b2){ b2.setAttribute('aria-pressed', b2 === btn ? 'true' : 'false'); });
+        var v = btn.getAttribute('data-v');
+        if(key === 'svc'){
+          var i = diagSvc.indexOf(v);
+          if(i === -1) diagSvc.push(v); else diagSvc.splice(i, 1);
+          btn.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
+          if(!diagSvc.length){
+            diagBudget = null;
+            $$('.diag-opts[data-diag="budget"] .diag-opt').forEach(function(b2){ b2.setAttribute('aria-pressed', 'false'); });
+          }
+        } else {
+          diagBudget = (diagBudget === v) ? null : v;
+          $$('.diag-opt', group).forEach(function(b2){ b2.setAttribute('aria-pressed', (b2 === btn && diagBudget === v) ? 'true' : 'false'); });
+        }
         renderDiag();
       });
     });
@@ -2501,15 +2672,10 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       var wrap = $('#formWrap');
       var done = $('#formDone');
       if(done && done.classList.contains('show')){ done.classList.remove('show'); if(wrap) wrap.style.display = ''; }
-      if(fService){
-        fService.value = DIAG.service;
-        fService.classList.add('filled');
-        var wrapField = fService.closest('.field');
-        if(wrapField) wrapField.classList.remove('invalid');
-      }
+      reflectForm();
       if(fMessage){
         var base = fMessage.value.trim();
-        fMessage.value = DIAG.text + (base ? '\n\n' + base : '');
+        if(base.indexOf(DIAG.text) !== 0) fMessage.value = DIAG.text + (base ? '\n\n' + base : '');
       }
       var card = $('#formCard');
       var contact = $('#contact');
@@ -2520,7 +2686,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         card.classList.add('flash');
       }
       setTimeout(function(){ if(fName) fName.focus({ preventScroll: true }); }, 600);
-      toast('진단 결과를 문의 내용에 넣었습니다. 연락처만 확인해 주세요.');
+      toast('진단 선택을 문의 폼에 담았습니다. 연락처만 확인해 주세요.');
     });
   }
 
@@ -2529,10 +2695,10 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     place: {
       kicker: 'SERVICE 01',
       title: '네이버 플레이스 관리',
-      lead: '네이버 플레이스는 지역 고객이 우리 매장을 만나는 첫 화면입니다. 업종·상권·경쟁사 키워드를 분석해 대표 키워드 상위노출과 실제 방문 행동(저장·길찾기·전화)을 함께 설계합니다.',
+      lead: '네이버 플레이스는 지역 고객이 우리 매장을 만나는 첫 화면입니다. 업종·상권·경쟁사 키워드를 분석해 대표 키워드 최적화와 실제 방문 행동(저장·길찾기·전화)을 함께 설계합니다.',
       list: [
-        '대표·세부 키워드 진단과 상위노출 전략 수립',
-        '플레이스 트래픽과 저장수 관리로 노출·방문 유입 확대',
+        '대표·세부 키워드 진단과 최적화 전략 수립',
+        '플레이스 최적화와 저장수 관리로 노출·방문 유입 확대',
         '영수증 리뷰·예약자 리뷰 프로그램 설계와 운영',
         '사진·소식·메뉴판·이벤트 콘텐츠 정기 업데이트',
         '경쟁 매장 대비 노출 위치와 유입 분석'
@@ -2549,7 +2715,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         '스마트스토어 상품명·카테고리·속성 키워드 최적화',
         '쿠팡·오늘의집·에이블리 입점과 채널별 상세 구성',
         '썸네일·상세페이지 전환율 개선',
-        '쇼핑검색광고·파워링크 운영과 트래픽 설계',
+        '쇼핑 광고·파워링크 운영과 최적화 설계',
         '리뷰·재구매·기획전 설계'
       ],
       steps: ['상품·경쟁사 분석', '상세페이지 개선', '광고 세팅·소재 테스트', '주간 성과 분석'],
@@ -2573,10 +2739,10 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     },
     traffic: {
       kicker: 'SERVICE 04',
-      title: '트래픽·검색 상위노출',
-      lead: '플레이스와 스토어에 실제 방문·구매로 이어지는 트래픽을 설계합니다. 네이버·구글·유튜브 자동완성어와 검색 상위노출을 함께 운영해, 광고를 끊어도 남는 검색 자산을 만듭니다.',
+      title: '최적화 솔루션',
+      lead: '플레이스와 스토어에 실제 방문·구매로 이어지는 흐름을 설계합니다. 네이버·구글·유튜브 자동완성어와 콘텐츠 최적화를 함께 운영해, 광고를 끊어도 남는 자산을 만듭니다.',
       list: [
-        '플레이스·스마트스토어 트래픽 설계와 운영',
+        '플레이스·스마트스토어 최적화 설계와 운영',
         '네이버·구글·유튜브 자동완성어 관리',
         '채널별 예산 배분과 캠페인 구조 설계',
         '소재·랜딩 A/B 테스트와 전환 추적',
@@ -2594,7 +2760,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         '보도자료 기획·작성·검수',
         '업종에 맞는 매체 리스트 제안',
         '배포와 기사화 확인·보고',
-        '검색 노출용 후속 콘텐츠'
+        '포털 노출용 후속 콘텐츠'
       ],
       steps: ['소재 정리·인터뷰', '자료 작성·퇴고', '매체 배포', '기사 확인·보고'],
       meta: ['건별 진행', '평균 3~7일', '기사 링크 보고'],
@@ -2608,7 +2774,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         '키워드 발굴과 콘텐츠 캘린더',
         '블로그 기자단 모집·운영과 원고 가이드',
         '블로그 스킨·프로필·메뉴 설계',
-        '상위노출과 방문자 추적'
+        '최적화와 방문자 추적'
       ],
       steps: ['키워드·경쟁 블로그 분석', '콘텐츠 캘린더 확정', '원고·이미지 제작·발행', '순위·유입 리포트'],
       meta: ['월 8~20건', '월간 운영', '주간 순위 체크'],
@@ -2628,8 +2794,22 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       meta: ['회차별 진행', '최소 2주', '지역 맞춤'],
       note: '카페 운영진과 사전 협의가 필요한 경우 먼저 안내드립니다. 규정 위반 소지가 있으면 진행하지 않습니다.'
     },
-    video: {
+    danggeun: {
       kicker: 'SERVICE 08',
+      title: '당근 마케팅',
+      lead: '당근에서는 동네 이웃이 우리 가게를 먼저 봅니다. 당근 로컬 리뷰 관리와 동네생활 글 발행을 함께 운영해, 같은 동네 손님이 자연스럽게 찾아오는 흐름을 만듭니다.',
+      list: [
+        '당근 로컬 리뷰 수집·관리와 답글 운영',
+        '동네생활 글 발행 (정보형·후기형 콘텐츠)',
+        '동네 키워드와 상권에 맞춘 주제 설계',
+        '게시글 반응·유입 모니터링과 리포트'
+      ],
+      steps: ['상권·동네 분석', '콘텐츠 주제 설계', '리뷰·동네생활 운영', '반응 분석·리포트'],
+      meta: ['세팅 1주', '월간 운영', '주간 리포트'],
+      note: '당근 운영정책과 지역 광고 기준을 지킵니다. 허위 후기나 대가성 미표시 후기는 진행하지 않습니다.'
+    },
+    video: {
+      kicker: 'SERVICE 09',
       title: '홍보영상·숏폼 제작',
       lead: '브랜드 영상부터 릴스·쇼츠·틱톡 숏폼까지 기획·촬영·편집을 한 번에 진행합니다. 광고 소재와 채널 운영을 함께 고려해 만듭니다.',
       list: [
@@ -2643,14 +2823,14 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       note: '촬영 장소와 출연진은 고객사에서 준비하며, 필요 시 스튜디오·헤어메이크업을 별도 안내합니다.'
     },
     web: {
-      kicker: 'SERVICE 09',
+      kicker: 'SERVICE 10',
       title: '웹사이트 제작',
       lead: '랜딩페이지, 브랜드 사이트, 스토어 페이지를 전환 중심으로 제작합니다. 디자인만 예쁜 페이지가 아니라 문의·구매로 이어지는 구조를 먼저 설계합니다.',
       list: [
         '랜딩페이지·브랜드 사이트 기획·디자인·퍼블리싱',
         '모바일 퍼스트 반응형과 속도 최적화',
         '문의 폼·카톡·전화 연결 설계',
-        '검색 노출을 위한 메타·구조화 데이터 세팅',
+        '포털 노출을 위한 메타·구조화 데이터 세팅',
         '운영 후 수정·유지보수 지원'
       ],
       steps: ['목표·구조 설계', '디자인·카피', '퍼블리싱·연동', '오픈·검수'],
@@ -2674,9 +2854,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     + '<h2 class="m-title" id="modalTitle">이용약관</h2>'
     + '<p class="m-lead">점프애드가 제공하는 온라인 마케팅 대행 서비스의 이용 조건입니다.</p>'
     + '<h4>제1조 (목적)</h4><p>본 약관은 점프애드(이하 “회사”)와 고객 간의 마케팅 대행 서비스 이용에 관한 권리와 의무를 정합니다.</p>'
-    + '<h4>제2조 (서비스의 범위)</h4><p>회사는 플레이스 관리, 스마트스토어 마케팅, 리뷰 마케팅, 트래픽 운영, 언론홍보, 블로그 운영, 커뮤니티 바이럴, 영상 제작 등의 용역을 제공합니다. 세부 범위는 개별 견적서와 계약서로 정합니다.</p>'
+    + '<h4>제2조 (서비스의 범위)</h4><p>회사는 플레이스 관리, 스마트스토어 마케팅, 리뷰 마케팅, 최적화 운영, 언론홍보, 블로그 운영, 커뮤니티 바이럴, 당근 마케팅, 영상 제작 등의 용역을 제공합니다. 세부 범위는 개별 견적서와 계약서로 정합니다.</p>'
     + '<h4>제3조 (대금 및 정산)</h4><p>대행비와 광고비는 구분하여 청구하며, 광고비는 고객이 지정한 매체에 직접 집행되는 비용입니다.</p>'
-    + '<h4>제4조 (성과의 한계)</h4><p>검색 순위, 기사 게재, 광고 성과는 외부 플랫폼의 정책과 시장 상황에 따라 달라지며, 회사는 특정 결과를 보장하지 않습니다. 다만 합의한 범위의 업무를 성실히 수행합니다.</p>'
+    + '<h4>제4조 (성과의 한계)</h4><p>노출 순위, 기사 게재, 광고 성과는 외부 플랫폼의 정책과 시장 상황에 따라 달라지며, 회사는 특정 결과를 보장하지 않습니다. 다만 합의한 범위의 업무를 성실히 수행합니다.</p>'
     + '<h4>제5조 (비밀유지)</h4><p>회사는 업무 과정에서 알게 된 고객의 정보를 제3자에게 공개하지 않습니다.</p>'
     + '<p class="m-note">본 약관은 홈페이지 운영을 위한 초안이며, 게시 전 법률 검토를 권장합니다.</p>'
     + '</div>';
@@ -2832,7 +3012,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     rows.push(['연락처', fPhone.value.trim()]);
     if(fStoreUrl && fStoreUrl.value.trim()) rows.push(['매장·스토어 URL', fStoreUrl.value.trim()]);
     if(fService && fService.selectedIndex >= 0 && fService.value) rows.push(['관심 분야', fService.options[fService.selectedIndex].text]);
-    if(DIAG) rows.push(['진단 결과', DIAG.text.replace('[30초 진단] ', '')]);
+    if(DIAG) rows.push(['진단 결과', DIAG.text.replace('[무료 진단] ', '')]);
     var msg = fMessage && fMessage.value.trim() ? fMessage.value.trim() : '';
     if(DIAG && msg.indexOf(DIAG.text) === 0) msg = msg.slice(DIAG.text.length).trim();
     if(msg) rows.push(['문의 내용', msg]);
@@ -2981,8 +3161,11 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         $$('.field', form).forEach(function(f){ f.classList.remove('invalid'); });
       }
       DIAG = null;
-      diagSel = { biz: null, goal: null, budget: null };
+      diagSvc = [];
+      diagBudget = null;
       $$('.diag-opt').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+      var st2 = $('#diagStep2');
+      if(st2) st2.classList.remove('is-open');
       renderDiag();
       if(fName) fName.focus({ preventScroll: false });
     });

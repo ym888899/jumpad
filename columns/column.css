@@ -97,7 +97,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   border:1px solid rgba(76,195,255,.24);border-radius:999px;padding:6px 11px;
 }
 
-/* ===== 필터 / 검색 ===== */
+/* ===== 필터 / 찾기 ===== */
 .c-tools{
   position:sticky;top:60px;z-index:40;background:rgba(255,255,255,.96);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
@@ -248,6 +248,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .article strong{color:var(--navy);font-weight:800}
 .article u{text-decoration-color:#9FC6FF;text-underline-offset:3px}
 .article a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* 본문 안 CTA 버튼: 파란 버튼 위 글씨가 배경과 겹치지 않도록 흰색 고정 */
+.article a.c-btn-primary,
+.article a.c-btn-ghost{color:#ffffff;text-decoration:none}
+.article a.c-btn-primary:hover,
+.article a.c-btn-ghost:hover{color:#ffffff}
+.article a.c-btn-kakao{color:#3A1D1D;text-decoration:none}
+.article a.c-btn-line{color:var(--navy);text-decoration:none}
+.c-fixedcta .c-btn-primary{color:#ffffff}
+.c-cta .c-btn-primary{color:#ffffff}
 .article ul{display:grid;gap:8px;margin:14px 0}
 .article ul > li{position:relative;padding-left:18px}
 .article ul > li::before{content:"";position:absolute;left:4px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:.55}
