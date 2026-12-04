@@ -118,7 +118,7 @@
           "name": "광고 대행 비용은 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "업종과 상권, 목표(순위·문의·매출)와 필요한 채널에 따라 달라집니다. 상담 후 진행 범위와 예산을 정리한 제안서를 드리며, 상담과 견적은 무료입니다."
+            "text": "업종과 상권, 목표(노출·문의·매출)와 필요한 채널에 따라 달라집니다. 상담 후 진행 범위와 예산을 정리한 제안서를 드리며, 상담과 견적은 무료입니다."
           }
         },
         {
@@ -134,7 +134,7 @@
           "name": "효과는 언제부터 볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "마케팅 상품에 따라 다르지만 대부분 7일 이내에 효과를 확인할 수 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직이며, 업종과 경쟁 상황에 따라 차이가 있습니다."
+            "text": "상품에 따라 7일 내외부터 초기 지표를 확인할 수 있으나, 업종과 경쟁 상황에 따라 차이가 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직입니다."
           }
         },
         {
@@ -948,6 +948,13 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .field.invalid .agree{ border-color:var(--red); background:#FFF8F8; }
 .form-note{ font-size:10.5px; line-height:1.65; color:var(--muted-2); }
 .submit-btn{ height:54px; font-size:15px; border-radius:12px; }
+.submit-note{
+  display:flex; align-items:center; gap:8px; justify-content:flex-start;
+  margin:4px 0 10px; padding:11px 13px; border-radius:11px;
+  background:#EAF8F0; border:1px solid #C6E9D5; color:#0F6B3C;
+  font-size:11.5px; font-weight:800; line-height:1.55; letter-spacing:-.01em;
+}
+.submit-note .ico{ width:16px; height:16px; color:#17914F; }
 .form-foot{ display:flex; align-items:center; gap:6px; justify-content:center; font-size:10.5px; color:var(--muted-2); }
 .form-foot svg{ width:12px; height:12px; stroke:#93A5BC; }
 
@@ -1206,6 +1213,11 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 #diagStep2{ margin-top:20px; padding-top:20px; border-top:1px solid #F0F4FA; }
 @keyframes diagStep{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
 .diag-opts[data-diag="svc"]{ grid-template-columns:1fr 1fr; }
+.diag-opts[data-diag="svc"] .diag-opt-unknown{
+  grid-column:1 / -1; border-style:dashed; border-color:#B6D2F6; color:#1558BE;
+  background:linear-gradient(180deg,#F6FAFF,#EAF2FE); font-weight:800;
+}
+.diag-opts[data-diag="svc"] .diag-opt-unknown[aria-pressed="true"]{ border-style:solid; }
 .diag-ph .diag-chips{ margin-top:12px; }
 .diag-side{ position:relative; }
 .diag-result{
@@ -1273,6 +1285,13 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .done .done-copy-msg.warn{ background:#FFF6E6; border-color:#F5DDA9; color:#8A5A00; }
 .done .done-copy-msg.warn .ico{ stroke:#B7791F; }
 .done-actions .btn-send{ min-height:56px; font-size:15.5px; font-weight:800; }
+.done-kakao-main{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:100%; min-height:64px; margin-top:14px; border-radius:14px;
+  font-size:16.5px; font-weight:900; letter-spacing:-.02em;
+  box-shadow:0 16px 30px -16px rgba(0,0,0,.55);
+}
+.done-kakao-main .ico{ width:22px; height:22px; }
 .done .done-copy-btn{
   margin-top:10px; min-height:44px; font-size:12.5px; font-weight:700;
   color:var(--muted); border-style:dashed; box-shadow:none;
@@ -1284,6 +1303,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .done-actions .btn-send .ico{ width:21px; height:21px; }
   .done-actions .btn-kakao{ box-shadow:0 14px 28px -14px rgba(0,0,0,.5); }
   .done .done-copy-msg{ font-size:12px; padding:11px 13px; }
+  .done-kakao-main{ min-height:68px; font-size:17px; }
 }
 
 /* ===== 21. 모바일 하단 고정 상담 바 ===== */
@@ -1428,22 +1448,22 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <article class="slide is-active" data-slide="0">
           <span class="hero-eyebrow"><i></i>온라인 마케팅 실행 파트너</span>
           <h1>브랜드의 체급을 키우는 <br><em>온라인 마케팅, 점프애드</em></h1>
-          <p>플레이스·스마트스토어·리뷰·언론홍보·영상까지. 기획서로 끝나지 않고, 성과가 나올 때까지 직접 실행합니다.</p>
+          <p>기획서로 끝나지 않고, 성과가 나올 때까지 직접 실행합니다. 업종과 상권을 먼저 읽고 우리 매장에 맞는 채널부터 손댑니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#diagnosis">30초 무료 진단<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
             <a class="btn btn-kakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카톡 상담</a>
           </div>
           <div class="hero-note">
             <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>상담·견적 무료</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1일부터 30일 내외 진행</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>계약 강요 없음</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1~30일 내외 유연 진행</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>리포트 확인 후 결정</span>
           </div>
         </article>
 
         <article class="slide" data-slide="1">
           <span class="hero-eyebrow"><i></i>ONE-STOP EXECUTION</span>
           <h1>플레이스부터 영상까지 <br><em>한 팀이 원스톱 실행</em></h1>
-          <p>플레이스·스마트스토어·리뷰·언론홍보·영상까지. 채널마다 다른 대행사를 쓸 필요 없이 열 가지 서비스를 한 팀이 같은 목표로 움직입니다.</p>
+          <p>채널마다 다른 대행사를 쓸 필요 없이, 열 가지 서비스를 한 팀이 같은 목표로 움직입니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#services">10개 서비스 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
             <a class="btn btn-ghost" href="#contact">무료 진단 신청</a>
@@ -1458,7 +1478,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <article class="slide" data-slide="2">
           <span class="hero-eyebrow"><i></i>PROVEN RESULT</span>
           <h1>성과는 말이 아니라 <br><em>숫자로 증명합니다</em></h1>
-          <p>순위·유입·문의를 주간 리포트로 투명하게 공유하고, 매주 다음 액션을 함께 정합니다. 광고비가 아깝지 않은 대행사가 되겠습니다.</p>
+          <p>노출·반응·문의를 주간 리포트로 투명하게 공유하고, 매주 다음 액션을 함께 정합니다. 광고비가 아깝지 않은 대행사가 되겠습니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">성과 상담 받기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
             <a class="btn btn-ghost" href="#reviews">고객 후기 보기</a>
@@ -1611,7 +1631,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       <article class="diff-item reveal d3">
         <div class="diff-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></div>
         <h3>매주 보이는 성과</h3>
-        <p>순위·유입·문의를 주간 리포트로 공유하고, 다음 주에 할 일을 함께 정합니다.</p>
+        <p>노출·반응·문의를 주간 리포트로 공유하고, 다음 주에 할 일을 함께 정합니다.</p>
       </article>
     </div>
   </div>
@@ -1826,7 +1846,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           </div>
         </div>
       </div>
-      <p class="perf-note">* 실제 운영 캠페인의 지표 비중을 재구성한 예시 화면입니다. 고객사 이름과 상세 수치는 비공개로 표시합니다.</p>
+      <p class="perf-note">* 실제 운영 캠페인의 지표 비중을 재구성한 예시 화면입니다. 고객사 이름과 상세 수치는 비공개로 표시합니다. 업종 및 매장 상황에 따라 실제 지표는 달라질 수 있습니다.</p>
     </div>
   </div>
 </section>
@@ -1849,7 +1869,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>
           </div>
-          <small>최근 6개월 진행 고객 후기 1,240건</small>
+          <small>최근 6개월 후기 480건</small>
         </div>
       </div>
     </div>
@@ -1991,15 +2011,15 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <div class="faq-list">
       <details class="faq-item reveal">
         <summary>광고 대행 비용은 어떻게 되나요?</summary>
-        <div class="faq-a">업종과 상권, 목표(순위·문의·매출)와 필요한 채널에 따라 달라집니다. 상담 후 <b>진행 범위와 예산을 정리한 제안서</b>를 드리며, 상담과 견적은 무료입니다. 광고비는 대행비와 별도로 집행됩니다.</div>
+        <div class="faq-a">업종과 상권, 목표(노출·문의·매출)와 필요한 채널에 따라 달라집니다. 상담 후 <b>진행 범위와 예산을 정리한 제안서</b>를 드리며, 상담과 견적은 무료입니다. 광고비는 대행비와 별도로 집행됩니다.</div>
       </details>
       <details class="faq-item reveal d1">
         <summary>계약 기간이 정해져 있나요?</summary>
-        <div class="faq-a">계약 기간은 <b>1일부터 30일 내외</b>로 진행합니다. 상품과 캠페인에 따라 기간은 상담으로 조정하고, 언론홍보와 영상 제작은 건별로 진행합니다. 중도에 채널을 줄이거나 바꾸는 것도 상담으로 조정합니다.</div>
+        <div class="faq-a">계약 기간은 <b>1~30일 내외</b>로 유연하게 진행합니다. 상품과 캠페인에 따라 기간은 상담으로 조정하고, 언론홍보와 영상 제작은 건별로 진행합니다. 중도에 채널을 줄이거나 바꾸는 것도 상담으로 조정합니다.</div>
       </details>
       <details class="faq-item reveal d2">
         <summary>효과는 언제부터 볼 수 있나요?</summary>
-        <div class="faq-a">마케팅 상품에 따라 차이가 있지만, 대부분 <b>7일 이내</b>에 효과를 확인할 수 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직이며, 업종과 경쟁 상황에 따라 달라집니다.</div>
+        <div class="faq-a">상품에 따라 <b>7일 내외</b>부터 초기 지표를 확인할 수 있으나, 업종·경쟁 상황에 따라 차이가 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직입니다.</div>
       </details>
       <details class="faq-item reveal d3">
         <summary>지방이나 소규모 매장도 진행할 수 있나요?</summary>
@@ -2028,6 +2048,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <div class="diag-step">
           <div class="diag-q"><b>1</b>마케팅 상품 <small>여러 개 고를 수 있습니다</small></div>
           <div class="diag-opts diag-opts-svc" data-diag="svc">
+            <button class="diag-opt diag-opt-unknown" type="button" data-unknown="1" aria-pressed="false">잘 모르겠음 · 맞춤 추천 요청</button>
             <button class="diag-opt" type="button" data-v="place" aria-pressed="false">네이버 플레이스</button>
             <button class="diag-opt" type="button" data-v="store" aria-pressed="false">스마트스토어·커머스</button>
             <button class="diag-opt" type="button" data-v="review" aria-pressed="false">리뷰·체험단</button>
@@ -2042,7 +2063,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           <p class="diag-hint" id="diagSvcHint">선택한 상품 <b>0</b>개</p>
         </div>
 
-        <p class="diag-lock" id="diagLock"><b>1단계</b>에서 상품을 하나라도 고르면 2단계가 열립니다.</p>
+        <p class="diag-lock" id="diagLock"><b>1단계</b>에서 상품을 고르거나 <b>잘 모르겠음</b>을 누르면 2단계가 열립니다.</p>
 
         <div class="diag-step is-locked" id="diagStep2">
           <div class="diag-q"><b>2</b>월 예산 <small>광고비 별도 · 하나를 선택하세요</small></div>
@@ -2059,7 +2080,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <div class="diag-result" id="diagResult">
           <div class="diag-ph" id="diagPh">
             <strong id="diagPhTitle">상품을 고르면 예상 구성이 나옵니다</strong>
-            <p id="diagPhText">1단계에서 상품을 하나 이상 고르면 2단계 예산 선택이 열리고, 고른 내용이 아래 문의 폼에 자동으로 담깁니다.</p>
+            <p id="diagPhText">1단계에서 상품을 하나 이상 고르면 2단계 예산 선택이 열리고, 고른 내용이 아래 문의 폼에 자동으로 담깁니다. 잘 모르겠다면 맨 앞의 <b>잘 모르겠음</b>을 눌러 주세요.</p>
             <div class="diag-chips" id="diagPhChips"></div>
             <ul id="diagPhList">
               <li>상품은 여러 개 선택할 수 있습니다</li>
@@ -2092,7 +2113,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <div class="contact-left reveal">
       <span class="eyebrow on-dark">CONTACT</span>
       <h2 class="h2 on-dark" id="ctTitle">광고, 처음이라도<br>괜찮습니다</h2>
-      <p class="lead">지금 상황만 알려주시면 어떤 채널을 먼저 손대야 하는지 정리해 드립니다. 상담은 무료이고, 계약을 권하지 않습니다.</p>
+      <p class="lead">지금 상황만 알려주시면 어떤 채널을 먼저 손대야 하는지 정리해 드립니다. 상담은 무료이고, 진행 여부는 리포트를 보고 결정하시면 됩니다.</p>
 
       <div class="contact-chips">
         <span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>영업일 2시간 내 회신</span>
@@ -2129,9 +2150,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <div class="form-card reveal d1" id="formCard">
       <div id="formWrap">
         <div class="trust-badges">
-          <span><svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg>1일부터 30일 내외 진행</span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg>1~30일 내외 유연 진행</span>
           <span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>영업일 2시간 내 회신</span>
-          <span><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>계약 강요 없음</span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>상담·견적 무료</span>
         </div>
         <h3 class="form-title">빠른 광고 문의</h3>
         <p class="form-sub">30초면 충분합니다. 남기신 내용으로 먼저 진단한 뒤 연락드립니다.</p>
@@ -2196,6 +2217,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <p class="err" id="errAgree">개인정보 수집·이용 동의가 필요합니다.</p>
           </div>
 
+          <p class="submit-note"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>제출 시 상담 요약이 자동 복사되며, 바로 카톡·메일로 전달하실 수 있습니다.</p>
           <button class="btn btn-primary btn-block submit-btn" type="submit">무료 상담 신청하기</button>
           <div class="form-foot"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>입력하신 정보는 상담 목적으로만 사용됩니다.</div>
         </form>
@@ -2203,9 +2225,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
       <div class="done" id="formDone" role="status" aria-live="polite">
         <div class="done-ico"><svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg></div>
-        <h3>문의 요약이 준비되었습니다</h3>
-        <p>이 페이지는 입력 내용을 <b>서버로 전송하지 않습니다</b>.<br>아래 요약을 <b>메일이나 카카오톡</b>으로 보내주시면 접수됩니다.</p>
-        <div class="done-summary" id="doneSummary"></div>
+        <h3>상담 요약이 준비되었습니다</h3>
+        <p>입력 내용은 <b>서버로 전송되지 않습니다</b>.<br>아래 <b>카카오톡 버튼</b>을 누르고 대화창에 붙여넣기만 하시면 접수됩니다.</p>
         <p class="done-copy-msg" id="doneCopyMsg" role="status" aria-live="polite">
           <span class="done-copy-ico" aria-hidden="true">
             <svg class="ico ico-neutral"><use href="#i-doc"/></svg>
@@ -2213,11 +2234,12 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           </span>
           <span id="doneCopyMsgText">요약을 복사하는 중입니다…</span>
         </p>
+        <a class="btn btn-kakao done-kakao-main" id="doneKakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카카오톡으로 붙여넣기</a>
+        <div class="done-summary" id="doneSummary"></div>
         <div class="done-actions" aria-label="문의 요약 보내기">
-          <a class="btn btn-kakao btn-send" id="doneKakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카톡으로 보내기</a>
           <a class="btn btn-primary btn-send" id="doneMail" href="mailto:lym7234@jmgroup.kr"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>메일로 보내기</a>
+          <button class="btn btn-outline btn-send" type="button" id="doneCopy">요약 복사하기</button>
         </div>
-        <button class="btn btn-outline btn-block done-copy-btn" type="button" id="doneCopy">요약 복사하기</button>
         <p class="done-tel">또는 <a href="tel:01098567234">010-9856-7234</a>로 바로 전화하세요.</p>
         <div class="done-actions">
           <button class="btn btn-outline" type="button" id="againBtn">다시 작성하기</button>
@@ -2558,32 +2580,40 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     l: { label: '70~150만원', note: '최적화·리뷰·콘텐츠를 함께 운영해 속도를 냅니다.' },
     xl: { label: '150만원 이상', note: '브랜딩과 퍼포먼스를 동시에 운영합니다.' }
   };
+  var DIAG_UNKNOWN = {
+    label: '잘 모르겠음 · 맞춤 추천 요청',
+    line: '업종·상황을 보고 무엇부터 할지 점프애드가 먼저 제안'
+  };
   var diagSvc = [];
   var diagBudget = null;
+  var diagUnknown = false;
 
   function diagNames(){ return diagSvc.map(function(k){ return DIAG_SVC[k].label; }); }
+  function diagAskUnknown(){ return diagUnknown && !diagSvc.length; }
 
   function diagSummaryText(){
     var m = DIAG_BUDGET[diagBudget];
-    var t = '[무료 진단] 상품: ' + diagNames().join(' / ');
+    var t = '[무료 진단] 상품: ' + (diagAskUnknown() ? DIAG_UNKNOWN.label : diagNames().join(' / '));
     if(m) t += ' / 월 예산: ' + m.label;
+    if(diagAskUnknown()) t += ' / 업종과 상황을 보고 맞춤 추천 요청';
     return t;
   }
 
   function reflectForm(){
     var echo = $('#formDiag');
     var names = diagNames();
+    var unknown = diagAskUnknown();
     var m = DIAG_BUDGET[diagBudget];
-    if(fService && names.length){
+    if(fService && (names.length || unknown)){
       fService.value = names.length === 1 ? diagSvc[0] : 'other';
       fService.classList.add('filled');
       var wf = fService.closest('.field');
       if(wf) wf.classList.remove('invalid');
     }
     if(echo){
-      if(names.length){
+      if(names.length || unknown){
         echo.classList.add('show');
-        echo.innerHTML = '<b>무료 진단 선택</b> ' + esc(names.join(' · ')) + (m ? ' · 월 ' + esc(m.label) : ' · 예산 미선택');
+        echo.innerHTML = '<b>무료 진단 선택</b> ' + esc(unknown ? DIAG_UNKNOWN.label : names.join(' · ')) + (m ? ' · 월 ' + esc(m.label) : ' · 예산 미선택');
       } else {
         echo.classList.remove('show');
         echo.innerHTML = '';
@@ -2596,17 +2626,21 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     var step2 = $('#diagStep2'), lock = $('#diagLock');
     var hint = $('#diagSvcHint');
     var hasSvc = diagSvc.length > 0;
+    var unknown = diagAskUnknown();
+    var hasSel = hasSvc || unknown;
     var m = DIAG_BUDGET[diagBudget];
 
-    if(hint) hint.innerHTML = '선택한 상품 <b>' + diagSvc.length + '</b>개' + (hasSvc ? ' · 다시 누르면 해제됩니다' : '');
+    if(hint) hint.innerHTML = unknown
+      ? '상품을 몰라도 됩니다 · 업종과 예산만 알려주시면 <b>맞춤 추천</b>을 정리해 드립니다'
+      : '선택한 상품 <b>' + diagSvc.length + '</b>개' + (hasSvc ? ' · 다시 누르면 해제됩니다' : '');
     if(step2){
-      step2.classList.toggle('is-locked', !hasSvc);
-      if(!hasSvc) step2.classList.remove('is-open');
+      step2.classList.toggle('is-locked', !hasSel);
+      if(!hasSel) step2.classList.remove('is-open');
       else if(!step2.classList.contains('is-open')) step2.classList.add('is-open');
     }
-    if(lock) lock.style.display = hasSvc ? 'none' : '';
+    if(lock) lock.style.display = hasSel ? 'none' : '';
 
-    if(!hasSvc || !m){
+    if(!hasSel || (hasSvc && !m)){
       if(out) out.classList.remove('show');
       if(ph){
         ph.style.display = '';
@@ -2614,11 +2648,11 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         if(pt) pt.textContent = hasSvc ? '예산을 고르면 구성이 완성됩니다' : '상품을 고르면 예상 구성이 나옵니다';
         if(px) px.textContent = hasSvc
           ? '2단계에서 월 예산을 선택하면 예상 범위와 다음 단계를 정리해 드립니다.'
-          : '1단계에서 상품을 하나 이상 고르면 2단계 예산 선택이 열리고, 고른 내용이 아래 문의 폼에 담깁니다.';
+          : '1단계에서 상품을 하나 이상 고르면 2단계 예산 선택이 열리고, 고른 내용이 아래 문의 폼에 담깁니다. 잘 모르겠다면 맨 앞의 잘 모르겠음을 눌러 주세요.';
         if(pc) pc.innerHTML = hasSvc ? diagNames().map(function(n){ return '<span>' + esc(n) + '</span>'; }).join('') : '';
         if(pl) pl.style.display = hasSvc ? 'none' : '';
       }
-      DIAG = hasSvc ? {
+      DIAG = hasSel ? {
         services: diagSvc.slice(), budget: '', pkg: '',
         service: diagSvc.length === 1 ? diagSvc[0] : 'other', text: diagSummaryText()
       } : null;
@@ -2627,18 +2661,25 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     }
 
     var names = diagNames();
-    var list = diagSvc.map(function(k){ return DIAG_SVC[k].line; });
-    $('#diagPkg').textContent = names.length > 2 ? names[0] + ' 외 ' + (names.length - 1) + '개 상품' : names.join(' + ');
-    $('#diagFor').textContent = names.join(' · ') + ' · 월 ' + m.label;
-    $('#diagChips').innerHTML = names.map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('');
-    $('#diagList').innerHTML = list.concat(['상품별 실행 순서와 주간 리포트 제공', '상품에 따라 7일 이내 효과 확인']).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
-    $('#diagGuide').innerHTML = '<b>월 ' + esc(m.label) + '</b> 기준 안내입니다. ' + esc(m.note);
+    var chips = unknown ? ['잘 모르겠음', '맞춤 추천'] : names;
+    var list = unknown
+      ? [DIAG_UNKNOWN.line, '업종·상권·지금 쓰는 채널을 보고 진행 순서 제안', '상담에서 필요한 상품만 추려 견적']
+      : diagSvc.map(function(k){ return DIAG_SVC[k].line; });
+    $('#diagPkg').textContent = unknown ? '맞춤 추천 요청' : (names.length > 2 ? names[0] + ' 외 ' + (names.length - 1) + '개 상품' : names.join(' + '));
+    $('#diagFor').textContent = unknown
+      ? '상품 선택 없이 · ' + (m ? '월 ' + m.label : '예산 미선택')
+      : names.join(' · ') + ' · 월 ' + m.label;
+    $('#diagChips').innerHTML = chips.map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('');
+    $('#diagList').innerHTML = list.concat(['상품별 실행 순서와 주간 리포트 제공', '상품에 따라 7일 내외부터 초기 지표 확인']).map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
+    $('#diagGuide').innerHTML = unknown
+      ? '<b>' + (m ? '월 ' + esc(m.label) : '예산 미선택') + '</b> 기준으로, 업종과 상황을 보고 무엇부터 시작할지 제안합니다. 상담에서 필요한 상품만 추려 견적을 드립니다.'
+      : '<b>월 ' + esc(m.label) + '</b> 기준 안내입니다. ' + esc(m.note);
     if(ph) ph.style.display = 'none';
     if(out) out.classList.add('show');
 
     DIAG = {
-      services: diagSvc.slice(), budget: m.label,
-      pkg: names.length > 2 ? names[0] + ' 외 ' + (names.length - 1) + '개 상품' : names.join(' + '),
+      services: diagSvc.slice(), budget: m ? m.label : '',
+      pkg: unknown ? '맞춤 추천 요청' : (names.length > 2 ? names[0] + ' 외 ' + (names.length - 1) + '개 상품' : names.join(' + ')),
       service: diagSvc.length === 1 ? diagSvc[0] : 'other',
       text: diagSummaryText()
     };
@@ -2649,8 +2690,27 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     var key = group.getAttribute('data-diag');
     $$('.diag-opt', group).forEach(function(btn){
       btn.addEventListener('click', function(){
+        if(btn.hasAttribute('data-unknown')){
+          diagUnknown = !diagUnknown;
+          if(diagUnknown) diagSvc = [];
+          btn.setAttribute('aria-pressed', diagUnknown ? 'true' : 'false');
+          $$('.diag-opt', group).forEach(function(b2){
+            if(!b2.hasAttribute('data-unknown')) b2.setAttribute('aria-pressed', 'false');
+          });
+          if(!diagUnknown){
+            diagBudget = null;
+            $$('.diag-opts[data-diag="budget"] .diag-opt').forEach(function(b2){ b2.setAttribute('aria-pressed', 'false'); });
+          }
+          renderDiag();
+          return;
+        }
         var v = btn.getAttribute('data-v');
         if(key === 'svc'){
+          if(diagUnknown){
+            diagUnknown = false;
+            var ub = $('.diag-opt[data-unknown]');
+            if(ub) ub.setAttribute('aria-pressed', 'false');
+          }
           var i = diagSvc.indexOf(v);
           if(i === -1) diagSvc.push(v); else diagSvc.splice(i, 1);
           btn.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
@@ -2705,7 +2765,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         '사진·소식·메뉴판·이벤트 콘텐츠 정기 업데이트',
         '경쟁 매장 대비 노출 위치와 유입 분석'
       ],
-      steps: ['현황 진단 · 키워드 분석', '플레이스 정보·콘텐츠 정비', '리뷰·소식 운영', '주간 순위 리포트'],
+      steps: ['현황 진단 · 키워드 분석', '플레이스 정보·콘텐츠 정비', '리뷰·소식 운영', '주간 노출 리포트'],
       meta: ['초기 세팅 2주', '월간 운영', '주간 리포트'],
       note: '리뷰 수와 평점을 단기간에 조작하지 않습니다. 실제 방문 고객의 후기를 쌓는 방식으로만 진행합니다.'
     },
@@ -2771,15 +2831,15 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     blog: {
       kicker: 'SERVICE 06',
       title: '블로그·기자단 운영',
-      lead: '네이버 블로그·티스토리를 브랜드 채널로 운영합니다. 블로그 기자단과 스킨 제작, 키워드 설계부터 원고 작성·발행·순위 추적까지 한 팀이 맡습니다.',
+      lead: '네이버 블로그·티스토리를 브랜드 채널로 운영합니다. 블로그 기자단과 스킨 제작, 키워드 설계부터 원고 작성·발행·노출 추적까지 한 팀이 맡습니다.',
       list: [
         '키워드 발굴과 콘텐츠 캘린더',
         '블로그 기자단 모집·운영과 원고 가이드',
         '블로그 스킨·프로필·메뉴 설계',
         '최적화와 방문자 추적'
       ],
-      steps: ['키워드·경쟁 블로그 분석', '콘텐츠 캘린더 확정', '원고·이미지 제작·발행', '순위·유입 리포트'],
-      meta: ['월 8~20건', '월간 운영', '주간 순위 체크'],
+      steps: ['키워드·경쟁 블로그 분석', '콘텐츠 캘린더 확정', '원고·이미지 제작·발행', '노출·유입 리포트'],
+      meta: ['월 8~20건', '월간 운영', '주간 노출 체크'],
       note: '복사·재가공 원고는 쓰지 않습니다. 매장·상품 정보를 직접 취재해 매번 새로 씁니다.'
     },
     momcafe: {
@@ -2858,7 +2918,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     + '<h4>제1조 (목적)</h4><p>본 약관은 점프애드(이하 “회사”)와 고객 간의 마케팅 대행 서비스 이용에 관한 권리와 의무를 정합니다.</p>'
     + '<h4>제2조 (서비스의 범위)</h4><p>회사는 플레이스 관리, 스마트스토어 마케팅, 리뷰 마케팅, 최적화 운영, 언론홍보, 블로그 운영, 커뮤니티 바이럴, 당근 마케팅, 영상 제작 등의 용역을 제공합니다. 세부 범위는 개별 견적서와 계약서로 정합니다.</p>'
     + '<h4>제3조 (대금 및 정산)</h4><p>대행비와 광고비는 구분하여 청구하며, 광고비는 고객이 지정한 매체에 직접 집행되는 비용입니다.</p>'
-    + '<h4>제4조 (성과의 한계)</h4><p>노출 순위, 기사 게재, 광고 성과는 외부 플랫폼의 정책과 시장 상황에 따라 달라지며, 회사는 특정 결과를 보장하지 않습니다. 다만 합의한 범위의 업무를 성실히 수행합니다.</p>'
+    + '<h4>제4조 (성과의 한계)</h4><p>노출 위치, 기사 게재, 광고 성과는 외부 플랫폼의 정책과 시장 상황에 따라 달라지며, 회사는 특정 결과를 보장하지 않습니다. 다만 합의한 범위의 업무를 성실히 수행합니다.</p>'
     + '<h4>제5조 (비밀유지)</h4><p>회사는 업무 과정에서 알게 된 고객의 정보를 제3자에게 공개하지 않습니다.</p>'
     + '<p class="m-note">본 약관은 홈페이지 운영을 위한 초안이며, 게시 전 법률 검토를 권장합니다.</p>'
     + '</div>';
@@ -3052,7 +3112,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     }
     setCopyMsg('', '요약을 복사하는 중입니다…');
     copySummary(
-      function(){ toast('요약이 복사되었습니다. 카톡·메일 버튼을 눌러 붙여넣어 주세요.'); },
+      function(){ toast('자동 복사 완료! 카카오톡 버튼을 누르고 붙여넣기만 하세요.'); },
       function(){ toast('요약을 자동으로 복사하지 못했습니다. 아래 복사 버튼을 눌러 주세요.'); }
     );
   }
@@ -3086,7 +3146,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       if(settled) return;
       settled = true;
       if(ok){
-        setCopyMsg('ok', '요약이 복사되었습니다 — 아래 카톡 또는 메일 버튼을 눌러 바로 붙여넣어 주세요.');
+        setCopyMsg('ok', '자동 복사 완료! 아래 카카오톡 버튼을 누르고 붙여넣기만 하세요.');
         if(doneCopyBtn) doneCopyBtn.textContent = '요약 다시 복사하기';
         if(onOk) onOk();
       } else {
