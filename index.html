@@ -2177,6 +2177,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           <input type="hidden" name="_subject" value="[점프애드] 홈페이지 상담 신청">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" id="fNext" value="https://jumpad.kr/sent.html">
           <input type="text" name="_honey" id="fHoney" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="f-row">
             <div class="field" data-field="name">
@@ -2247,6 +2248,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           <div class="form-foot"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>입력하신 정보는 상담 목적으로만 사용됩니다.</div>
         </form>
+        <iframe name="fsFrame" id="fsFrame" title="상담 신청 전송" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;border:0;" aria-hidden="true"></iframe>
       </div>
 
       <div class="done" id="formDone" role="status" aria-live="polite">
@@ -3261,26 +3263,40 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     }
   }
 
-  function buildPayload(){
-    var svcName = fService && fService.value ? fService.options[fService.selectedIndex].text : '상담';
-    var emailVal = fEmail ? fEmail.value.trim() : '';
-    var payload = {
-      _subject: '[점프애드 상담] ' + fName.value.trim() + ' / ' + svcName,
-      _template: 'table',
-      _captcha: 'false',
-      '성명': fName.value.trim(),
-      '연락처': fPhone.value.trim(),
-      '관심 분야': svcName,
-      '접수 페이지': 'https://jumpad.kr/#contact'
-    };
-    if(fCompany && fCompany.value.trim()) payload['업체명'] = fCompany.value.trim();
-    if(emailVal){ payload.email = emailVal; payload._replyto = emailVal; }
-    if(fStoreUrl && fStoreUrl.value.trim()) payload['매장·스토어 URL'] = fStoreUrl.value.trim();
-    if(DIAG) payload['진단 결과'] = DIAG.text.replace('[무료 진단] ', '');
-    var msg = fMessage && fMessage.value.trim() ? fMessage.value.trim() : '';
-    if(DIAG && msg.indexOf(DIAG.text) === 0) msg = msg.slice(DIAG.text.length).trim();
-    if(msg) payload['문의 내용'] = msg;
-    return payload;
+  var fsFrame = document.getElementById('fsFrame');
+  if(fsFrame) fsFrame.addEventListener('load', function(){ onFrameLoad(); });
+  var frameWaiting = false;
+  var frameTimer = null;
+
+  function finishSend(ok, reason){
+    if(frameTimer) clearTimeout(frameTimer);
+    frameTimer = null;
+    frameWaiting = false;
+    formSending = false;
+    setFormLoading(false);
+    setFormStatus('', '');
+    if(formStatus) formStatus.setAttribute('data-reason', reason || '');
+    if(ok){
+      showDone('mail');
+    } else {
+      showDone('fail');
+    }
+  }
+
+  function onFrameLoad(){
+    if(!frameWaiting) return;
+    var ok = false, reason = 'cross-origin';
+    try {
+      var loc = fsFrame.contentWindow.location;
+      if(loc.origin === window.location.origin){
+        ok = /\/sent(\.html)?$/.test(loc.pathname);
+        reason = ok ? 'confirmed' : 'unexpected ' + loc.pathname;
+      }
+    } catch(e) {
+      ok = false;
+      reason = 'blocked or unanswered';
+    }
+    finishSend(ok, reason);
   }
 
   function sendInquiry(){
@@ -3291,47 +3307,33 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       showDone('mail');
       return;
     }
+
+    /* 동적 제목 + 복귀 주소 */
+    var svcName = fService && fService.value ? fService.options[fService.selectedIndex].text : '상담';
+    var subj = form.querySelector('input[name="_subject"]');
+    if(subj) subj.value = '[점프애드 상담] ' + fName.value.trim() + ' / ' + svcName;
+    var next = $('#fNext');
+    if(next) next.value = new URL('sent.html', window.location.href).href;
+
+    /* DIAG 요약이 문의 내용에 합쳐지도록 textarea 보정 */
+    if(DIAG && fMessage && fMessage.value.indexOf(DIAG.text) !== 0){
+      fMessage.value = DIAG.text + (fMessage.value.trim() ? '\n' + fMessage.value.trim() : '');
+    }
+
     formSending = true;
     setFormLoading(true);
     setFormStatus('sending', '상담 신청을 담당자 메일로 전송하고 있습니다…');
 
-    var timer = null;
-    var ctrl = ('AbortController' in window) ? new AbortController() : null;
-    if(ctrl) timer = setTimeout(function(){ ctrl.abort(); }, 15000);
-
-    function finish(ok, reason){
-      if(timer) clearTimeout(timer);
-      formSending = false;
-      setFormLoading(false);
-      if(ok){
-        setFormStatus('', '');
-        showDone('mail');
-      } else {
-        setFormStatus('error', '메일 자동 전송이 지금은 되지 않았습니다. (진단: ' + reason + ')');
-        showDone('fail');
-      }
-    }
-
-    try{
-      fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new URLSearchParams(buildPayload()).toString(),
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function(res){
-        return res.text().then(function(t){
-          var okJson = false;
-          try {
-            var j = JSON.parse(t);
-            okJson = !!(j && (j.success === true || j.success === 'true'));
-          } catch(err) { okJson = false; }
-          if(!res.ok || !okJson) throw new Error('http ' + res.status + ' / ' + t.slice(0, 80).replace(/\s+/g, ' '));
-          return true;
-        });
-      }).then(function(){ finish(true); })['catch'](function(err){ finish(false, String(err && err.message || err).slice(0, 140)); });
+    frameWaiting = true;
+    form.target = 'fsFrame';
+    try {
+      form.submit();
     } catch(err) {
-      finish(false);
+      finishSend(false, 'submit failed');
+      return;
     }
+    form.removeAttribute('target');
+    frameTimer = setTimeout(function(){ finishSend(false, 'timeout'); }, 12000);
   }
 
   if(form){
