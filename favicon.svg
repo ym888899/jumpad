@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="점프애드">
-  <rect width="64" height="64" rx="14.08" fill="#FFFFFF"/>
-  <g transform="translate(5.000 6.426) scale(0.095070)">
+  <rect width="64" height="64" rx="13.00" fill="#FFFFFF"/>
+  <g transform="translate(8.000 9.268) scale(0.084507)">
     <path fill="#000000" d="M70 368H156V538H0V448Z"/>
     <path fill="#000000" d="M261 248H342V538H186V328Z"/>
     <path fill="#0037FD" d="M568 0V228H521V538H372V236L440 159H344Z"/>

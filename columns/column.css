@@ -320,7 +320,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* 푸터 */
 .c-footer{margin-top:40px;background:var(--navy-3);color:rgba(255,255,255,.5);padding:36px 0 30px}
 .c-fbrand{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#fff;letter-spacing:-.03em}
-.c-fmark{width:22px;height:22px;flex:0 0 auto}
+.c-fmark{width:24px;height:24px;flex:0 0 auto}
 .c-fbrand span{font-size:8px;letter-spacing:.24em;color:#6FA9F0;margin-left:2px;vertical-align:2px}
 .c-fdesc{margin-top:10px;font-size:12px;line-height:1.75;color:rgba(255,255,255,.45);max-width:520px}
 .c-fbiz{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;line-height:1.9;color:rgba(255,255,255,.34)}
