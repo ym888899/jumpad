@@ -1593,7 +1593,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           var wide = window.matchMedia('(min-width:980px)').matches;
           if(!wide){ box.setAttribute('data-ratio', '4x5'); v.setAttribute('poster', 'assets/jumpad-intro-poster-4x5.jpg'); }
           var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-          if(conn && (conn.saveData || /^[23]g$/.test(conn.effectiveType || ''))){
+          var slow = !!(conn && (conn.saveData || /^[23]g$/.test(conn.effectiveType || '')));
+          if(slow || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
             v.removeAttribute('autoplay');
             v.setAttribute('preload', 'none');
           }
