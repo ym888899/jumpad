@@ -3299,7 +3299,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
     if(ctrl) timer = setTimeout(function(){ ctrl.abort(); }, 15000);
 
-    function finish(ok){
+    function finish(ok, reason){
       if(timer) clearTimeout(timer);
       formSending = false;
       setFormLoading(false);
@@ -3307,7 +3307,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         setFormStatus('', '');
         showDone('mail');
       } else {
-        setFormStatus('error', '메일 자동 전송이 지금은 되지 않았습니다. 아래 카톡·메일로 보내주세요.');
+        setFormStatus('error', '메일 자동 전송이 지금은 되지 않았습니다. (진단: ' + reason + ')');
         showDone('fail');
       }
     }
@@ -3325,10 +3325,10 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             var j = JSON.parse(t);
             okJson = !!(j && (j.success === true || j.success === 'true'));
           } catch(err) { okJson = false; }
-          if(!res.ok || !okJson) throw new Error('formsubmit ' + res.status);
+          if(!res.ok || !okJson) throw new Error('http ' + res.status + ' / ' + t.slice(0, 80).replace(/\s+/g, ' '));
           return true;
         });
-      }).then(function(){ finish(true); })['catch'](function(){ finish(false); });
+      }).then(function(){ finish(true); })['catch'](function(err){ finish(false, String(err && err.message || err).slice(0, 140)); });
     } catch(err) {
       finish(false);
     }
