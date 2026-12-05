@@ -67,7 +67,7 @@ ORG = {
 def org_ref() -> dict:
     """다른 페이지에서 @id 만 참조하지 않도록, 그래프에 함께 넣는 요약 Organization."""
     return {
-        "@type": ["Organization", "MarketingAgency", "ProfessionalService", "LocalBusiness"],
+        "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
         "@id": f"{SITE}#organization",
         "name": ORG["name"],
         "legalName": ORG["legalName"],
@@ -345,7 +345,7 @@ def set_jsonld(w: Writer, page: pathlib.Path, graph: list[dict]) -> None:
 
 def org_node() -> dict:
     return {
-        "@type": ["Organization", "MarketingAgency", "ProfessionalService", "LocalBusiness"],
+        "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
         "@id": f"{SITE}#organization",
         "name": ORG["name"],
         "legalName": ORG["legalName"],
