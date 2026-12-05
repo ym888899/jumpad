@@ -6,39 +6,39 @@
     <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0900</lastBuildDate>
     <generator>build_seo.py</generator>
     <item>
-      <title>플레이스 저장수와 리뷰, 최적화가 바꾸는 두 가지 신호</title>
-      <link>https://jumpad.kr/columns/place-save-review.html</link>
-      <guid isPermaLink="true">https://jumpad.kr/columns/place-save-review.html</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0900</pubDate>
+      <title>플레이스 저장·길찾기·리뷰, 방문으로 이어지는 동선 설계</title>
+      <link>https://jumpad.kr/columns/place-visit-conversion.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/place-visit-conversion.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0900</pubDate>
       <category>플레이스</category>
-      <description>조회수보다 저장, 리뷰 개수보다 최근성. 매장에서 바로 적용할 수 있는 플레이스 운영 기준을 정리했습니다.</description>
+      <description>조회수보다 저장, 저장보다 길찾기. 노출에서 방문·리뷰까지 네 단계로 나눠 점검하는 플레이스 운영법.</description>
     </item>
     <item>
-      <title>스마트스토어·쿠팡·오늘의집·에이블리, 채널별 리뷰·체험단 전략</title>
-      <link>https://jumpad.kr/columns/commerce-review-experience.html</link>
-      <guid isPermaLink="true">https://jumpad.kr/columns/commerce-review-experience.html</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate>
+      <title>스마트스토어·쿠팡·에이블리 신상품, 첫 30일 리뷰·전환 설계</title>
+      <link>https://jumpad.kr/columns/store-review-launch.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/store-review-launch.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0900</pubDate>
       <category>쇼핑몰</category>
-      <description>같은 상품도 채널마다 리뷰가 다르게 작동합니다. 스마트스토어·쿠팡·오늘의집·에이블리에 맞는 운영법.</description>
+      <description>오픈 전 준비부터 첫 7일 초기 리뷰, 8~30일 전환 구조까지. 채널별 차이와 정책상 지켜야 할 선.</description>
     </item>
     <item>
-      <title>B2B 보도자료, 기사보다 영업자료로 먼저 쓰는 법</title>
-      <link>https://jumpad.kr/columns/b2b-press-release.html</link>
-      <guid isPermaLink="true">https://jumpad.kr/columns/b2b-press-release.html</guid>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 +0900</pubDate>
+      <title>언론홍보·블로그·카페·당근, 검색 신뢰도와 동네 입소문을 함께</title>
+      <link>https://jumpad.kr/columns/search-community-trust.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/search-community-trust.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0900</pubDate>
       <category>언론홍보</category>
-      <description>기자가 고르는 기준부터 제목·리드 공식, 배포 후 제안서·입찰에 활용하는 방법까지.</description>
+      <description>기사·블로그·카페·당근의 역할 차이와 4주 실행 순서. 채널을 겹치지 않게 쓰는 방법.</description>
     </item>
     <item>
-      <title>맘카페 입소문, 광고처럼 보이지 않게 만드는 6가지 원칙</title>
-      <link>https://jumpad.kr/columns/momcafe-word-of-mouth.html</link>
-      <guid isPermaLink="true">https://jumpad.kr/columns/momcafe-word-of-mouth.html</guid>
-      <pubDate>Sat, 28 Nov 2026 00:00:00 +0900</pubDate>
-      <category>바이럴·영상</category>
-      <description>카페 규정 확인부터 글 구조, 사진, 댓글 응대까지. 지역 커뮤니티에서 신뢰를 얻는 방법.</description>
+      <title>숏폼 영상과 랜딩 웹사이트, 유입에서 문의까지 끊기지 않게</title>
+      <link>https://jumpad.kr/columns/video-landing-funnel.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/video-landing-funnel.html</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0900</pubDate>
+      <category>영상 · 웹사이트</category>
+      <description>15초 영상 구성과 영상→웹 이동 동선, 랜딩 첫 화면과 문의 폼 설계. 유입이 문의로 끊기지 않게.</description>
     </item>
   </channel>
 </rss>

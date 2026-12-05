@@ -256,27 +256,43 @@
     </image:image>
   </url>
   <url>
-    <loc>https://jumpad.kr/columns/place-save-review.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <loc>https://jumpad.kr/columns/place-visit-conversion.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/place-visit-conversion.webp</image:loc>
+      <image:title>플레이스 저장·길찾기·리뷰, 방문으로 이어지는 동선 설계 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://jumpad.kr/columns/commerce-review-experience.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <loc>https://jumpad.kr/columns/store-review-launch.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/store-review-launch.webp</image:loc>
+      <image:title>스마트스토어·쿠팡·에이블리 신상품, 첫 30일 리뷰·전환 설계 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://jumpad.kr/columns/b2b-press-release.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://jumpad.kr/columns/search-community-trust.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/search-community-trust.webp</image:loc>
+      <image:title>언론홍보·블로그·카페·당근, 검색 신뢰도와 동네 입소문을 함께 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://jumpad.kr/columns/momcafe-word-of-mouth.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <loc>https://jumpad.kr/columns/video-landing-funnel.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/video-landing-funnel.webp</image:loc>
+      <image:title>숏폼 영상과 랜딩 웹사이트, 유입에서 문의까지 끊기지 않게 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
   </url>
 </urlset>

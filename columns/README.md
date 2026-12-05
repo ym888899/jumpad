@@ -7,13 +7,14 @@
 ```
 jump-ad/
 ├─ columns.html          # 칼럼 목록 (필터·검색) — build_columns.py 가 카드 자동 갱신
-├─ build_columns.py      # 목록·메인 최신 4편·sitemap.xml 동기화 스크립트
-├─ sitemap.xml           # 홈 / columns.html / 개별 칼럼 URL
+├─ build_columns.py      # 목록·메인 최신 4편·본문 상단 이미지·사이트맵 동기화 스크립트
+├─ sitemap.xml           # 홈 / columns.html / 상품 / 개별 칼럼 URL (+ 대표 이미지)
 └─ columns/
    ├─ posts.json         # 발행 목록 (여기만 고치면 됨)
    ├─ column.css         # 칼럼 공통 스타일
    ├─ _template.html     # 새 글 템플릿
    └─ <slug>.html        # 개별 칼럼 (독립 URL)
+assets/columns/<slug>.webp   # 칼럼 대표 이미지 (1200×675 · 80KB 이하)
 ```
 
 ## 매일 1편 발행 순서
@@ -21,10 +22,15 @@ jump-ad/
 1. `columns/_template.html`을 복사해 `columns/<slug>.html`을 만듭니다.
    - slug 예: `place-photo-guide`, `coupang-review-30days`
    - 영문 소문자·하이픈만 사용합니다(URL이 됩니다).
+   - `<!-- HERO-IMG:START -->` ~ `<!-- HERO-IMG:END -->` 마커는 지우지 마세요. 본문 최상단 대표 이미지가 들어가는 자리입니다.
 2. 파일 안의 `[교체]` 표시를 모두 바꿉니다.
    - `<title>`, `meta description`, `canonical`, `og:*`, JSON-LD의 제목·날짜·slug
    - 본문은 **1,500자 이상**, H2 4개 이상, 실제 사례·체크리스트 포함
-3. `columns/posts.json`의 `posts` 배열 **맨 앞**에 항목을 추가합니다.
+   - 해당 상품 상세페이지(`../services/<slug>.html`) 내부 링크 1개 이상
+3. 대표 이미지를 `assets/columns/<slug>.webp`로 만듭니다.
+   - **1200×675, 80KB 이하 WebP** (og:image·본문 상단·image-sitemap에 같이 쓰입니다)
+   - 80KB를 넘거나 파일이 없으면 `build_columns.py`가 멈춥니다.
+4. `columns/posts.json`의 `posts` 배열 **맨 앞**에 항목을 추가합니다.
 
 ```json
 {
@@ -38,16 +44,22 @@ jump-ad/
   "hook": ["사진 순서", "첫 장의 역할"],
   "summary": "검색 결과에 보이는 첫 장부터 방문 결정을 만드는 사진 구성법.",
   "thumb": 2,
-  "service": "place"
+  "service": "place",
+  "image": "assets/columns/place-photo-guide.webp",
+  "image_w": 1200,
+  "image_h": 675,
+  "image_alt": "플레이스 사진 순서 — 점프애드 칼럼 대표 이미지"
 }
 ```
 
 - `cats`에 여러 개를 넣으면 목록 필터 여러 곳에 노출됩니다.
-  (예: `["스마트스토어", "리뷰·체험단"]`)
+  (예: `["쇼핑몰", "리뷰"]`, `["언론홍보", "블로그", "카페", "당근"]`)
+  - 필터 값: `플레이스` `쇼핑몰` `리뷰` `언론홍보` `블로그` `카페` `당근` `영상` `웹사이트`
 - `thumb`는 1~5 (썸네일 색상 변형).
-- `service`는 문의 폼 자동 선택 값: `place` `store` `review` `traffic` `press` `blog` `momcafe` `video` `web` `other`
+- `service`는 문의 폼 자동 선택 값: `place` `store` `review` `press` `blog` `momcafe` `danggeun` `video` `web`
+- `image`는 사이트 루트 기준 경로입니다. 생략하면 `assets/columns/<slug>.webp`로 간주합니다.
 
-4. 동기화하고 배포합니다.
+5. 동기화하고 배포합니다.
 
 ```bash
 cd /workspace/jump-ad

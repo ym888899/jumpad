@@ -37,10 +37,10 @@
 - 사이트맵: https://jumpad.kr/sitemap.xml
 
 ## 칼럼 (최신순)
-- [플레이스 저장수와 리뷰, 최적화가 바꾸는 두 가지 신호](https://jumpad.kr/columns/place-save-review.html) — 2026-12-03 · 조회수보다 저장, 리뷰 개수보다 최근성. 매장에서 바로 적용할 수 있는 플레이스 운영 기준을 정리했습니다.
-- [스마트스토어·쿠팡·오늘의집·에이블리, 채널별 리뷰·체험단 전략](https://jumpad.kr/columns/commerce-review-experience.html) — 2026-12-02 · 같은 상품도 채널마다 리뷰가 다르게 작동합니다. 스마트스토어·쿠팡·오늘의집·에이블리에 맞는 운영법.
-- [B2B 보도자료, 기사보다 영업자료로 먼저 쓰는 법](https://jumpad.kr/columns/b2b-press-release.html) — 2026-12-01 · 기자가 고르는 기준부터 제목·리드 공식, 배포 후 제안서·입찰에 활용하는 방법까지.
-- [맘카페 입소문, 광고처럼 보이지 않게 만드는 6가지 원칙](https://jumpad.kr/columns/momcafe-word-of-mouth.html) — 2026-11-28 · 카페 규정 확인부터 글 구조, 사진, 댓글 응대까지. 지역 커뮤니티에서 신뢰를 얻는 방법.
+- [플레이스 저장·길찾기·리뷰, 방문으로 이어지는 동선 설계](https://jumpad.kr/columns/place-visit-conversion.html) — 2026-12-05 · 조회수보다 저장, 저장보다 길찾기. 노출에서 방문·리뷰까지 네 단계로 나눠 점검하는 플레이스 운영법.
+- [스마트스토어·쿠팡·에이블리 신상품, 첫 30일 리뷰·전환 설계](https://jumpad.kr/columns/store-review-launch.html) — 2026-12-05 · 오픈 전 준비부터 첫 7일 초기 리뷰, 8~30일 전환 구조까지. 채널별 차이와 정책상 지켜야 할 선.
+- [언론홍보·블로그·카페·당근, 검색 신뢰도와 동네 입소문을 함께](https://jumpad.kr/columns/search-community-trust.html) — 2026-12-05 · 기사·블로그·카페·당근의 역할 차이와 4주 실행 순서. 채널을 겹치지 않게 쓰는 방법.
+- [숏폼 영상과 랜딩 웹사이트, 유입에서 문의까지 끊기지 않게](https://jumpad.kr/columns/video-landing-funnel.html) — 2026-12-05 · 15초 영상 구성과 영상→웹 이동 동선, 랜딩 첫 화면과 문의 폼 설계. 유입이 문의로 끊기지 않게.
 
 ## 자주 묻는 질문
 - Q. 광고 대행 비용은 어떻게 되나요?  

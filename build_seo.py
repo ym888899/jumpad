@@ -611,31 +611,51 @@ def build_service_jsonld(w: Writer) -> None:
         set_jsonld(w, page, graph)
 
 
-def build_column_jsonld(w: Writer, posts: list[dict]) -> None:
-    """칼럼 Article 의 대표 이미지를 width/height 가 있는 ImageObject 로 보강한다."""
+def column_image(p: dict) -> str:
+    """칼럼 대표 이미지의 사이트 루트 기준 경로."""
+    return p.get("image") or f"assets/columns/{p['slug']}.webp"
+
+
+def build_column_media(w: Writer, posts: list[dict]) -> None:
+    """칼럼 대표 이미지를 og:image·twitter:image·Article JSON-LD image 에 연결한다.
+
+    posts.json 의 image 한 곳만 고치면 머리 메타와 구조화 데이터가 함께 맞춰진다.
+    """
     for p in posts:
         page = ROOT / "columns" / f"{p['slug']}.html"
         text = read(page)
+        img_url = SITE + column_image(p)
+        width = int(p.get("image_w") or 1200)
+        height = int(p.get("image_h") or 675)
+
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
         if not m:
             w.errors.append(f"columns/{p['slug']}.html: JSON-LD 없음")
             continue
         data = json.loads(m.group(1))
-        dirty = False
         for node in data.get("@graph", []):
-            if node.get("@type") in ("Article", "BlogPosting") and isinstance(node.get("image"), (str, dict)):
-                if isinstance(node["image"], str):
-                    node["image"] = {"@type": "ImageObject", "url": node["image"],
-                                     "width": 1200, "height": 630, "caption": p["title"]}
+            if node.get("@type") in ("Article", "BlogPosting"):
+                node["image"] = {"@type": "ImageObject", "url": img_url,
+                                 "width": width, "height": height,
+                                 "caption": p["title"]}
                 node["isPartOf"] = {"@type": "WebSite", "@id": f"{SITE}#website",
                                    "name": SITE_NAME, "url": SITE}
-                dirty = True
-        if not dirty:
-            continue
         new_block = '<script type="application/ld+json">\n' + \
                     json.dumps(data, ensure_ascii=False, indent=2) + "\n</script>"
-        w.text(page, text[: m.start()] + new_block + text[m.end():],
-               f"columns/{p['slug']}.html (JSON-LD)")
+        text = text[: m.start()] + new_block + text[m.end():]
+
+        text = re.sub(r'(<meta property="og:image" content=")[^"]*(")',
+                      lambda mm: mm.group(1) + img_url + mm.group(2), text, count=1)
+        text = re.sub(r'(<meta name="twitter:image" content=")[^"]*(")',
+                      lambda mm: mm.group(1) + img_url + mm.group(2), text, count=1)
+        if 'property="og:image:width"' not in text:
+            text = text.replace(
+                f'<meta property="og:image" content="{img_url}">',
+                f'<meta property="og:image" content="{img_url}">\n'
+                f'<meta property="og:image:width" content="{width}">\n'
+                f'<meta property="og:image:height" content="{height}">\n'
+                f'<meta property="og:image:type" content="image/webp">', count=1)
+        w.text(page, text, f"columns/{p['slug']}.html (대표 이미지 메타)")
 
 
 # ---------------------------------------------------------------------------
@@ -670,6 +690,9 @@ def build_sitemap(w: Writer, posts: list[dict]) -> None:
                     imgs = [(SITE + s["image"], s["caption"])]
                     imgs += [(SITE + d, f"{s['name']} 상세 이미지 {i}")
                              for i, d in enumerate(s["details"], 1)]
+            for p in posts:
+                if SITE + f"columns/{p['slug']}.html" == loc:
+                    imgs = [(SITE + column_image(p), p.get("image_alt") or p["title"])]
         img_xml = "".join(
             f"\n    <image:image>\n      <image:loc>{xml_escape(u)}</image:loc>"
             f"\n      <image:title>{xml_escape(c)}</image:title>\n    </image:image>"
@@ -684,13 +707,16 @@ def build_sitemap(w: Writer, posts: list[dict]) -> None:
     w.text(ROOT / "sitemap.xml", xml, "sitemap.xml")
 
 
-def build_image_sitemap(w: Writer) -> None:
+def build_image_sitemap(w: Writer, posts: list[dict]) -> None:
     entries = [(SITE, HOME_IMAGES[0][0], HOME_IMAGES[0][1])]
     entries += [(SITE, f, c) for f, c in HOME_IMAGES[1:]]
     entries += [(SITE, s["image"], s["caption"]) for s in SERVICES]
     for s in SERVICES:
         for i, d in enumerate(s["details"], 1):
             entries.append((s["url"], d, f"{s['name']} 상세 이미지 {i}"))
+    for p in posts:
+        entries.append((SITE + f"columns/{p['slug']}.html", column_image(p),
+                        p.get("image_alt") or p["title"]))
     entries.append((SITE, "assets/jumpad-intro-poster.jpg", "점프애드 15초 소개 영상 썸네일"))
     entries.append((SITE, "logo-512.png", "점프애드 로고"))
 
@@ -1040,6 +1066,49 @@ def validate() -> list[str]:
         if s["name"] not in text:
             problems.append(f"{s['path']}: 상품명 '{s['name']}' 누락")
 
+    # 칼럼 대표 이미지(.webp): 파일·용량·치수·alt·og/twitter/JSON-LD 연결까지
+    for p in load_posts():
+        rel = column_image(p)
+        page = ROOT / "columns" / f"{p['slug']}.html"
+        text = read(page)
+        img_url = SITE + rel
+        w0 = int(p.get("image_w") or 1200)
+        h0 = int(p.get("image_h") or 675)
+        path = ROOT / rel
+        if not path.exists():
+            problems.append(f"columns/{p['slug']}.html: 대표 이미지 없음 — {rel}")
+        else:
+            if path.suffix.lower() != ".webp":
+                problems.append(f"{rel}: webp 가 아님")
+            if path.stat().st_size > 80 * 1024:
+                problems.append(f"{rel}: {path.stat().st_size / 1024:.0f}KB — 80KB 초과")
+            with Image.open(path) as im:
+                if im.size != (w0, h0):
+                    problems.append(
+                        f"{rel}: 실제 {im.size[0]}×{im.size[1]} / posts.json {w0}×{h0}")
+        if f'property="og:image" content="{img_url}"' not in text:
+            problems.append(f"columns/{p['slug']}.html: og:image 가 {rel} 가 아님")
+        if f'name="twitter:image" content="{img_url}"' not in text:
+            problems.append(f"columns/{p['slug']}.html: twitter:image 가 {rel} 가 아님")
+        m = re.search(r'<figure class="c-fig">\s*<img[^>]*src="\.\./' + re.escape(rel) + r'"[^>]*>', text)
+        if not m:
+            problems.append(f"columns/{p['slug']}.html: 본문 상단 대표 이미지(figure) 없음")
+        elif "alt=" not in m.group(0):
+            problems.append(f"columns/{p['slug']}.html: 대표 이미지 alt 누락")
+        mj = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+        if mj:
+            try:
+                data = json.loads(mj.group(1))
+                for node in data.get("@graph", []):
+                    if node.get("@type") in ("Article", "BlogPosting"):
+                        img = node.get("image")
+                        got = img.get("url") if isinstance(img, dict) else img
+                        if got != img_url:
+                            problems.append(
+                                f"columns/{p['slug']}.html: JSON-LD image 가 {rel} 가 아님")
+            except json.JSONDecodeError as e:
+                problems.append(f"columns/{p['slug']}.html: JSON-LD 파싱 실패 ({e})")
+
     sent = read(ROOT / "sent.html")
     if not re.search(r'name="robots" content="noindex', sent):
         problems.append("sent.html: noindex 누락")
@@ -1073,10 +1142,10 @@ def build(check: bool = False) -> list[str]:
     print("구조화 데이터")
     build_index_jsonld(w)
     build_service_jsonld(w)
-    build_column_jsonld(w, posts)
+    build_column_media(w, posts)
     print("사이트맵 · RSS")
     build_sitemap(w, posts)
-    build_image_sitemap(w)
+    build_image_sitemap(w, posts)
     build_rss(w, posts)
     print("robots · 404 · llms.txt")
     build_robots(w)
