@@ -897,7 +897,7 @@ def build_404(w: Writer) -> None:
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/site-header.css?v=20261205">
+<link rel="stylesheet" href="/assets/site-header.css?v=20261205b">
 <style>
   :root{{ color-scheme:light; --navy:#0B1F3A; --blue:#1D6FE8; --line:#E4EAF3; --muted:#5A6B82; }}
   *{{ box-sizing:border-box; }}
@@ -920,7 +920,7 @@ def build_404(w: Writer) -> None:
     background:#F4F7FC; color:#20334D; font-size:13.5px; font-weight:700; text-decoration:none; }}
   nav a:hover{{ background:#EAF2FE; color:var(--blue); }}
 </style>
-<script src="/assets/site-header.js?v=20261205" defer></script>
+<script src="/assets/site-header.js?v=20261205b" defer></script>
 </head>
 <body>
 <header class="site-header" id="siteHeader">

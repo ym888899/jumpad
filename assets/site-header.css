@@ -5,6 +5,14 @@
    · 홈 헤더 CSS 값을 그대로 옮겨 왔고, 페이지별 기존 스타일과 부딪히지 않도록
      .site-header 하위 선택자로 한 단계 감쌌습니다. (값은 홈과 동일)
 ===================================================================== */
+/* 홈과 같은 SUIT 폰트로 헤더 글자 폭까지 동일하게 (폰트 미설정 페이지 대비) */
+@font-face{
+  font-family:'SUIT';
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+  src:url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.woff2') format('woff2-variations');
+}
 :root{ --hh:64px; }
 @media(min-width:900px){ :root{ --hh:78px; } }
 
