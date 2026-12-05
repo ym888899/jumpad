@@ -516,22 +516,27 @@ def build_index_jsonld(w: Writer) -> None:
                 "name": s["name"],
                 "url": s["url"],
                 "image": service_image(s),
-                "item": {
-                    "@type": "Service",
-                    "@id": s["url"] + "#service",
-                    "name": s["name"],
-                    "serviceType": s["name"],
-                    "description": s["description"],
-                    "url": s["url"],
-                    "image": service_image(s),
-                    "areaServed": {"@type": "Country", "name": "대한민국"},
-                    "provider": {"@id": f"{SITE}#organization"},
-                    "offers": service_offer(s),
-                },
+                "description": s["description"],
             }
             for i, s in enumerate(SERVICES, 1)
         ],
     })
+
+    # 9개 상품의 상세(Offer·ImageObject)는 별도 Service 노드로 둔다.
+    # (ListItem 안에 item 과 url 을 함께 넣으면 Google 이 '상호 배타적 속성' 오류로 본다)
+    for s in SERVICES:
+        graph.append({
+            "@type": "Service",
+            "@id": s["url"] + "#service",
+            "name": s["name"],
+            "serviceType": s["name"],
+            "description": s["description"],
+            "url": s["url"],
+            "image": service_image(s),
+            "areaServed": {"@type": "Country", "name": "대한민국"},
+            "provider": {"@id": f"{SITE}#organization"},
+            "offers": service_offer(s),
+        })
 
     if faq:
         graph.append({"@type": "FAQPage", "@id": f"{SITE}#faq", "mainEntity": faq})
