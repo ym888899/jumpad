@@ -175,11 +175,12 @@ def index_card(p: dict, idx: int) -> str:
 def list_card(p: dict, idx: int) -> str:
     cats = "|".join(p.get("cats") or [p["primary"]])
     search = " ".join([p["title"], p["summary"], p["primary"], " ".join(p.get("tags", [])), " ".join(p.get("cats", []))]).lower()
+    alt = p.get("image_alt") or p["title"]
+    w = int(p.get("image_w") or IMAGE_W)
+    h = int(p.get("image_h") or IMAGE_H)
     return f"""        <a class="col-card" href="columns/{esc(p['slug'])}.html" data-cats="{esc(cats)}" data-search="{esc(search)}">
-          <span class="{thumb_class('col-thumb', p.get('thumb'))}">
-            <span class="col-cat">{esc(p['primary'])}</span>
-            <span class="col-hook">{hook_html(p['hook'])}</span>
-            <span class="col-num">{idx:02d}</span>
+          <span class="col-thumb">
+            <img class="col-thumb-img" src="{esc(post_image(p))}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">
           </span>
           <span class="col-body">
             <span class="col-title">{esc(p['title'])}</span>
