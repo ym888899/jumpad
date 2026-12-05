@@ -2288,20 +2288,11 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           if(!wide){ box.setAttribute('data-ratio', '4x5'); v.setAttribute('poster', 'assets/jumpad-intro-poster-4x5.jpg'); }
           var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
           var slow = !!(conn && (conn.saveData || /^[23]g$/.test(conn.effectiveType || '')));
-          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if(slow || reduced){
+          if(slow || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
             v.removeAttribute('autoplay');
             v.setAttribute('preload', 'none');
           }
-          // LCP(포스터)를 먼저 칠하고, 페이지 로드가 끝난 뒤 영상을 붙인다 (모바일 2.6MB 절감·LCP 개선)
-          function startVideo(){
-            if(reduced) return;
-            v.setAttribute('preload', 'auto');
-            v.src = wide ? 'assets/jumpad-intro.mp4' : 'assets/jumpad-intro-4x5.mp4';
-            var p = v.play(); if(p && p.catch) p.catch(function(){});
-          }
-          if(document.readyState === 'complete'){ setTimeout(startVideo, 600); }
-          else { window.addEventListener('load', function(){ setTimeout(startVideo, 600); }); }
+          v.src = wide ? 'assets/jumpad-intro.mp4' : 'assets/jumpad-intro-4x5.mp4';
         })();
         </script>
         <span class="video-badge"><i></i>소개 영상 · 15초</span>
