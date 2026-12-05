@@ -237,26 +237,6 @@ img{ display:block; max-width:100%; }
 h1,h2,p{ margin:0; }
 .wrap{ width:100%; max-width:1120px; margin:0 auto; padding:0 16px; }
 
-/* 헤더 */
-.pd-header{
-  position:sticky; top:0; z-index:60; background:rgba(255,255,255,.94);
-  -webkit-backdrop-filter:saturate(160%) blur(12px); backdrop-filter:saturate(160%) blur(12px);
-  border-bottom:1px solid var(--line);
-}
-.pd-header .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:60px; }
-.pd-brand{ display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.03em; color:var(--navy); }
-.pd-brand svg{ width:26px; height:26px; }
-.pd-brand em{ font-style:normal; font-size:9.5px; font-weight:800; letter-spacing:.14em; color:var(--blue); display:block; }
-.pd-brand strong{ font-size:15px; line-height:1.1; }
-.pd-hnav{ display:flex; align-items:center; gap:8px; }
-.pd-hnav a{
-  display:inline-flex; align-items:center; min-height:36px; padding:0 12px;
-  font-size:12.5px; font-weight:800; border-radius:999px; color:var(--navy);
-  border:1px solid var(--line); background:#fff;
-}
-.pd-hnav a.is-primary{ background:var(--blue); border-color:var(--blue); color:#fff; }
-@media(max-width:520px){ .pd-hnav a{ padding:0 10px; font-size:12px; } .pd-hnav a.is-ghost{ display:none; } }
-
 /* 상단 소개 */
 .pd-head{ padding:26px 0 6px; background:linear-gradient(180deg,#F8FBFF,#fff 70%); }
 .pd-crumb{ display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--muted-2); }
@@ -331,24 +311,45 @@ h1,h2,p{ margin:0; }
   .pd-bar{ display:none; }
 }
 </style>
+<link rel="stylesheet" href="../assets/site-header.css?v=20261205">
+<script src="../assets/site-header.js?v=20261205" defer></script>
 </head>
 <body>
 
-<header class="pd-header">
-  <div class="wrap">
-    <a class="pd-brand" href="../index.html" aria-label="점프애드 홈으로">
-      <svg viewBox="0 0 568 538" aria-hidden="true">
-        <path fill="#000" d="M70 368H156V538H0V448Z"/>
-        <path fill="#000" d="M261 248H342V538H186V328Z"/>
-        <path fill="#0037FD" d="M568 0V228H521V538H372V236L440 159H344Z"/>
-      </svg>
-      <span><strong>점프애드</strong><em>JUMPAD</em></span>
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="점프애드 홈으로">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 568 538">
+          <path fill="#000" d="M70 368H156V538H0V448Z"/>
+          <path fill="#000" d="M261 248H342V538H186V328Z"/>
+          <path fill="#0037FD" d="M568 0V228H521V538H372V236L440 159H344Z"/>
+        </svg>
+      </span>
+      <span class="brand-txt"><strong>점프애드</strong><em>JUMPAD</em></span>
     </a>
-    <nav class="pd-hnav" aria-label="바로가기">
-      <a class="is-ghost" href="../index.html#services">상품 전체</a>
-      <a class="is-ghost" href="../index.html#contact">문의</a>
-      <a class="is-primary" href="../index.html?svc=blog#diagnosis">무료 진단</a>
+
+    <nav class="nav" id="deskNav" aria-label="주요 메뉴">
+      <a href="../index.html#services" class="active" aria-current="page">상품</a>
+      <a href="../columns.html">칼럼</a>
+      <a href="../index.html#contact">문의하기</a>
     </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-call" href="tel:01098567234">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.7-2.2 1.1a11.4 11.4 0 0 0 5.3 5.3l1.1-2.2 4.7 1.9v3a2 2 0 0 1-2.1 2A16.3 16.3 0 0 1 4.2 5.6a2 2 0 0 1 2-2.1Z"/></svg>010-9856-7234
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="../index.html#services">상품 <span>01</span></a>
+    <a href="../columns.html">칼럼 <span>02</span></a>
+    <a href="../index.html#contact">문의하기 <span>03</span></a>
+    <a class="btn btn-primary btn-block" href="../index.html#contact">무료 상담 신청하기</a>
   </div>
 </header>
 

@@ -29,7 +29,6 @@
 ## 주요 페이지
 - 홈: https://jumpad.kr/
 - 상품 전체: https://jumpad.kr/#services
-- 고객 후기: https://jumpad.kr/#reviews
 - 무료 진단·견적: https://jumpad.kr/#diagnosis
 - 상담 문의: https://jumpad.kr/#contact
 - 칼럼 목록: https://jumpad.kr/columns.html

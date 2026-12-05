@@ -3022,7 +3022,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
   /* ---------- 내비 활성 상태 ---------- */
   var navLinks = $$('.nav a[data-nav]');
-  var sectionIds = ['services', 'reviews', 'newsroom', 'contact'];
+  var sectionIds = ['services', 'newsroom', 'contact'];
   var sectionEls = sectionIds.map(function(id){ return document.getElementById(id); }).filter(Boolean);
   if(navLinks.length && sectionEls.length && 'IntersectionObserver' in window){
     var visible = new Set();

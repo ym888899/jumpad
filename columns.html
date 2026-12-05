@@ -59,28 +59,45 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="assets/site-header.css?v=20261205">
+<script src="assets/site-header.js?v=20261205" defer></script>
 </head>
 <body>
 
-<header class="c-header">
-  <div class="c-header-in">
-    <a class="c-brand" href="index.html" aria-label="점프애드 홈">
-      <span class="c-mark" aria-hidden="true">
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="점프애드 홈으로">
+      <span class="logo-mark" aria-hidden="true">
         <svg viewBox="0 0 568 538">
           <path fill="#000" d="M70 368H156V538H0V448Z"/>
           <path fill="#000" d="M261 248H342V538H186V328Z"/>
           <path fill="#0037FD" d="M568 0V228H521V538H372V236L440 159H344Z"/>
         </svg>
       </span>
-      <span><strong>점프애드</strong><em>JUMPAD</em></span>
+      <span class="brand-txt"><strong>점프애드</strong><em>JUMPAD</em></span>
     </a>
-    <nav class="c-nav" aria-label="주요 메뉴">
+
+    <nav class="nav" id="deskNav" aria-label="주요 메뉴">
       <a href="index.html#services">상품</a>
-      <a href="index.html#reviews">리뷰</a>
-      <a href="columns.html" class="on">칼럼</a>
+      <a href="columns.html" class="active" aria-current="page">칼럼</a>
       <a href="index.html#contact">문의하기</a>
-      <a class="c-nav-cta" href="tel:01098567234"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.7-2.2 1.1a11.4 11.4 0 0 0 5.3 5.3l1.1-2.2 4.7 1.9v3a2 2 0 0 1-2.1 2A16.3 16.3 0 0 1 4.2 5.6a2 2 0 0 1 2-2.1Z"/></svg>010-9856-7234</a>
     </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-call" href="tel:01098567234">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.9 4.7-2.2 1.1a11.4 11.4 0 0 0 5.3 5.3l1.1-2.2 4.7 1.9v3a2 2 0 0 1-2.1 2A16.3 16.3 0 0 1 4.2 5.6a2 2 0 0 1 2-2.1Z"/></svg>010-9856-7234
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html#services">상품 <span>01</span></a>
+    <a href="columns.html">칼럼 <span>02</span></a>
+    <a href="index.html#contact">문의하기 <span>03</span></a>
+    <a class="btn btn-primary btn-block" href="index.html#contact">무료 상담 신청하기</a>
   </div>
 </header>
 
