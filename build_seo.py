@@ -501,7 +501,6 @@ def build_index_jsonld(w: Writer) -> None:
 
     nav = [
         ("상품", SITE + "#services"),
-        ("사례", SITE + "#cases"),
         ("칼럼", SITE + "columns.html"),
         ("무료 진단", SITE + "#diagnosis"),
         ("문의하기", SITE + "#contact"),

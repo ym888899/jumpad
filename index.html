@@ -281,15 +281,6 @@
     {
       "@type": "SiteNavigationElement",
       "@id": "https://jumpad.kr/#nav-2",
-      "name": "사례",
-      "url": "https://jumpad.kr/#cases",
-      "isPartOf": {
-        "@id": "https://jumpad.kr/#website"
-      }
-    },
-    {
-      "@type": "SiteNavigationElement",
-      "@id": "https://jumpad.kr/#nav-3",
       "name": "칼럼",
       "url": "https://jumpad.kr/columns.html",
       "isPartOf": {
@@ -298,7 +289,7 @@
     },
     {
       "@type": "SiteNavigationElement",
-      "@id": "https://jumpad.kr/#nav-4",
+      "@id": "https://jumpad.kr/#nav-3",
       "name": "무료 진단",
       "url": "https://jumpad.kr/#diagnosis",
       "isPartOf": {
@@ -307,7 +298,7 @@
     },
     {
       "@type": "SiteNavigationElement",
-      "@id": "https://jumpad.kr/#nav-5",
+      "@id": "https://jumpad.kr/#nav-4",
       "name": "문의하기",
       "url": "https://jumpad.kr/#contact",
       "isPartOf": {
@@ -316,7 +307,7 @@
     },
     {
       "@type": "SiteNavigationElement",
-      "@id": "https://jumpad.kr/#nav-6",
+      "@id": "https://jumpad.kr/#nav-5",
       "name": "플레이스",
       "url": "https://jumpad.kr/services/place.html",
       "isPartOf": {
@@ -325,7 +316,7 @@
     },
     {
       "@type": "SiteNavigationElement",
-      "@id": "https://jumpad.kr/#nav-7",
+      "@id": "https://jumpad.kr/#nav-6",
       "name": "쇼핑몰",
       "url": "https://jumpad.kr/services/store.html",
       "isPartOf": {
@@ -334,7 +325,7 @@
     },
     {
       "@type": "SiteNavigationElement",
-      "@id": "https://jumpad.kr/#nav-8",
+      "@id": "https://jumpad.kr/#nav-7",
       "name": "언론홍보",
       "url": "https://jumpad.kr/services/press.html",
       "isPartOf": {
@@ -1384,24 +1375,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   font-size:11.5px; font-weight:800; color:#1558BE; letter-spacing:-.01em;
 }
 .svc-price small{ margin-left:4px; font-weight:600; color:#5A6B82; font-size:10.5px; }
-.case-grid{ display:grid; gap:16px; margin-top:26px; }
-@media(min-width:900px){ .case-grid{ grid-template-columns:repeat(3,1fr); gap:18px; } }
-.case-card{
-  background:#fff; border:1px solid var(--line);
-  border-radius:18px; padding:22px; display:flex; flex-direction:column; gap:12px;
-  box-shadow:0 12px 28px -22px rgba(11,31,58,.22);
-}
-.case-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
-.case-tag{
-  display:inline-flex; padding:4px 10px; border-radius:999px;
-  background:#EEF5FF; color:#1558BE; font-size:11px; font-weight:800;
-}
-.case-term{ font-size:11.5px; font-weight:700; color:var(--muted); }
-.case-title{ font-size:16.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em; line-height:1.45; margin:0; }
-.case-metrics{ display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:12px; border-radius:12px; background:#F6F9FE; border:1px solid #E2ECF9; }
-.case-metrics div span{ display:block; font-size:10.5px; color:var(--muted); font-weight:600; }
-.case-metrics div strong{ display:block; margin-top:3px; font-size:15.5px; font-weight:800; color:#1558BE; }
-.case-desc{ font-size:13px; line-height:1.65; color:#47586E; margin:0; }
 .svc-more{
   display:inline-flex; align-items:center; gap:3px; margin-top:10px;
   font-size:11px; font-weight:800; color:var(--blue); letter-spacing:.02em;
@@ -1412,69 +1385,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .svc-body{ padding:14px 17px 18px; }
 }
 
-/* ===== 8. 성과 지표 시각화 ===== */
-.perf{ background:var(--soft); }
-.perf-head{ display:grid; gap:16px; margin-bottom:32px; }
-@media(min-width:900px){ .perf-head{ grid-template-columns:1fr 1fr; align-items:end; gap:40px; margin-bottom:40px; } }
-.perf-panel{
-  position:relative; overflow:hidden; border-radius:22px; padding:22px 20px 24px;
-  background:linear-gradient(160deg,#0F2B50 0%,#0B1F3A 55%,#071322 100%);
-  border:1px solid rgba(255,255,255,.08);
-  box-shadow:0 30px 70px -40px rgba(11,31,58,.7); color:#fff;
-}
-.perf-panel::before{
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(620px 260px at 86% -12%, rgba(76,195,255,.18), transparent 70%);
-}
-@media(min-width:700px){ .perf-panel{ padding:28px 28px 26px; } }
-.perf-top{ position:relative; display:grid; gap:18px; }
-@media(min-width:760px){ .perf-top{ grid-template-columns:1fr auto; align-items:start; gap:24px; } }
-.perf-live{
-  display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:999px;
-  border:1px solid rgba(127,190,255,.3); background:rgba(127,190,255,.08);
-  font-size:9.5px; font-weight:800; letter-spacing:.16em; color:#7FBEFF;
-}
-.perf-live i{ width:5px; height:5px; border-radius:50%; background:#4CC3FF; box-shadow:0 0 0 3px rgba(76,195,255,.18); animation:perfPulse 2s infinite; }
-@keyframes perfPulse{ 50%{ opacity:.35; box-shadow:0 0 0 6px rgba(76,195,255,.06); } }
-.perf-title strong{ display:block; margin-top:9px; font-size:17px; font-weight:800; letter-spacing:-.03em; }
-.perf-title small{ display:block; margin-top:5px; font-size:11.5px; color:rgba(255,255,255,.5); }
-.perf-kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-@media(min-width:760px){ .perf-kpis{ grid-template-columns:repeat(3,auto); } }
-.kpi{ padding:11px 13px; border-radius:13px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); }
-.kpi span{ display:block; font-size:10.5px; font-weight:700; color:rgba(255,255,255,.55); white-space:nowrap; }
-.kpi strong{ display:block; margin-top:4px; font-size:19px; font-weight:800; letter-spacing:-.035em; }
-.kpi strong em{ font-style:normal; font-size:11px; margin-left:1px; color:#7FBEFF; }
-.kpi i{ display:block; margin-top:3px; font-style:normal; font-size:10px; font-weight:700; color:#4CC3FF; }
-.perf-body{ position:relative; display:grid; gap:18px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.1); }
-@media(min-width:900px){ .perf-body{ grid-template-columns:1.55fr .85fr; gap:24px; } }
-.perf-body.perf-body-single{ grid-template-columns:1fr; margin-top:0; padding-top:0; border-top:none; }
-.chan-grid{ display:grid; gap:12px 24px; margin-top:16px; }
-@media(min-width:900px){ .chan-grid{ grid-template-columns:repeat(3,1fr); } }
-.chart-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
-.chart-head strong{ font-size:11.5px; font-weight:800; color:rgba(255,255,255,.8); }
-.legend{ display:flex; gap:10px; font-size:10px; font-weight:700; color:rgba(255,255,255,.5); }
-.legend span{ display:inline-flex; align-items:center; gap:4px; }
-.legend i{ width:7px; height:7px; border-radius:50%; }
-.lg-a{ background:#4CC3FF; }
-.lg-b{ background:#FFB020; }
-.chart svg{ display:block; width:100%; height:auto; margin-top:6px; }
-.chart .gl{ stroke:rgba(255,255,255,.1); stroke-width:1; }
-.chart .ax{ fill:rgba(255,255,255,.36); font-size:10px; font-weight:700; }
-.chart .ln-a{ fill:none; stroke:#4CC3FF; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
-.chart .ln-b{ fill:none; stroke:#FFB020; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:5 4; }
-.chart .dt-a{ fill:#0B1F3A; stroke:#4CC3FF; stroke-width:2; }
-.chart .dt-b{ fill:#0B1F3A; stroke:#FFB020; stroke-width:2; }
-.chart .tag-a{ fill:#fff; font-size:11px; font-weight:800; }
-.chan strong{ display:block; font-size:11.5px; font-weight:800; color:rgba(255,255,255,.8); }
-.chan-row{ margin-top:11px; }
-.chan-top{ display:flex; align-items:baseline; justify-content:space-between; font-size:11px; color:rgba(255,255,255,.62); }
-.chan-top b{ font-size:11.5px; font-weight:800; color:#fff; }
-.chan-bar{ margin-top:5px; height:6px; border-radius:999px; background:rgba(255,255,255,.09); overflow:hidden; }
-.chan-bar i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#4CC3FF,#1D6FE8); }
-.chan-bar i.gold{ background:linear-gradient(90deg,#FFD27A,#FFB020); }
-.perf-note{ position:relative; margin-top:16px; font-size:10px; line-height:1.65; color:rgba(255,255,255,.36); }
-
-/* ===== 9. 후기 ===== */
+/* ===== 8. 후기 ===== */
 .reviews{ background:var(--soft); }
 .rv-top{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:22px; margin-bottom:30px; }
 .rv-score{ display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; box-shadow:var(--shadow-sm); }
@@ -1520,7 +1431,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .rv-hint{ margin-top:14px; font-size:11.5px; color:var(--muted-2); text-align:center; }
 @media(min-width:1024px){ .rv-hint{ display:none; } }
 
-/* ===== 10. 뉴스룸 ===== */
+/* ===== 9. 뉴스룸 ===== */
 .news-grid{ display:grid; gap:14px; }
 @media(min-width:600px){ .news-grid{ grid-template-columns:1fr 1fr; } }
 @media(min-width:1024px){ .news-grid{ grid-template-columns:repeat(4,1fr); gap:16px; } }
@@ -1575,7 +1486,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .news-more a:hover{ color:var(--blue); }
 .news-more svg{ width:14px; height:14px; }
 
-/* ===== 11. FAQ ===== */
+/* ===== 10. FAQ ===== */
 .faq{ background:var(--soft); }
 .faq-grid{ display:grid; gap:26px; }
 .faq-list{ display:grid; gap:10px; max-width:860px; }
@@ -1609,7 +1520,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .faq-a{ padding:0 18px 18px; font-size:13.5px; line-height:1.8; color:var(--muted); }
 .faq-a b{ color:var(--navy); }
 
-/* ===== 12. 문의 ===== */
+/* ===== 11. 문의 ===== */
 .contact{
   position:relative; overflow:hidden; color:#fff;
   background:
@@ -1772,7 +1683,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .done-actions{ display:flex; flex-direction:column; gap:8px; margin-top:22px; }
 @media(min-width:520px){ .done-actions{ flex-direction:row; } .done-actions .btn{ flex:1; } }
 
-/* ===== 13. 푸터 ===== */
+/* ===== 12. 푸터 ===== */
 .site-footer{ background:var(--navy-3); color:rgba(255,255,255,.62); padding:48px 0 calc(56px + env(safe-area-inset-bottom)); }
 .f-top{ display:grid; gap:30px; }
 @media(min-width:800px){ .f-top{ grid-template-columns:1.5fr .8fr .8fr; gap:40px; } }
@@ -1796,7 +1707,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .f-biz span{ display:inline-block; margin-right:12px; }
 .f-copy{ margin-top:10px; font-size:10.5px; color:rgba(255,255,255,.26); letter-spacing:.02em; }
 
-/* ===== 14. 모달 ===== */
+/* ===== 13. 모달 ===== */
 .modal{
   position:fixed; inset:0; z-index:150;
   display:flex; align-items:flex-end; justify-content:center;
@@ -1909,7 +1820,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .policy li{ position:relative; padding-left:14px; font-size:12.5px; line-height:1.75; color:var(--muted); }
 .policy li::before{ content:"·"; position:absolute; left:2px; color:var(--blue); font-weight:800; }
 
-/* ===== 15. 토스트 & 리빌 ===== */
+/* ===== 14. 토스트 & 리빌 ===== */
 .toast{
   position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
   transform:translate(-50%,18px); z-index:220;
@@ -1931,7 +1842,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .js .reveal{ opacity:1; transform:none; transition:none; }
 }
 
-/* ===== 16. 추가: 카카오 버튼 / 신뢰 배지 ===== */
+/* ===== 15. 추가: 카카오 버튼 / 신뢰 배지 ===== */
 .btn-kakao{ background:var(--kakao); color:#3A1D1D; box-shadow:0 12px 26px -16px rgba(0,0,0,.35); }
 .btn-kakao:hover{ transform:translateY(-2px); box-shadow:0 18px 32px -18px rgba(0,0,0,.4); }
 .btn-kakao .ico{ stroke:#3A1D1D; }
@@ -1944,7 +1855,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 }
 .trust-badges .ico{ width:13px; height:13px; stroke:#2C7DF0; }
 
-/* ===== 17. 서비스 카테고리 탭 & 주력 상품 ===== */
+/* ===== 16. 서비스 카테고리 탭 & 주력 상품 ===== */
 .svc-tabs{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin:-6px 0 18px; padding-bottom:4px; }
 .svc-tabs::-webkit-scrollbar{ display:none; }
 .svc-tab{
@@ -1965,7 +1876,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 }
 .svc-chips .ico{ width:12px; height:12px; stroke:#2C7DF0; }
 
-/* ===== 18. 후기 인디케이터 ===== */
+/* ===== 17. 후기 인디케이터 ===== */
 .rv-dots{ display:flex; align-items:center; justify-content:center; gap:6px; margin-top:4px; }
 .rv-dot{
   width:6px; height:6px; border:0; padding:0; border-radius:999px; cursor:pointer;
@@ -1975,7 +1886,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .rv-dot:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
 @media(min-width:1024px){ .rv-dots{ display:none; } }
 
-/* ===== 19. 맞춤 견적·채널 진단기 ===== */
+/* ===== 18. 맞춤 견적·채널 진단기 ===== */
 .diag{ background:linear-gradient(180deg,#F4F8FE 0%,#fff 100%); border-top:1px solid #EDF2F9; }
 .diag-grid{ display:grid; gap:20px; }
 @media(min-width:980px){ .diag-grid{ grid-template-columns:1.08fr .92fr; gap:28px; align-items:start; } }
@@ -2056,7 +1967,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 @media(min-width:520px){ .diag-actions{ grid-template-columns:1fr 84px; } }
 .diag-note{ margin-top:12px; font-size:10.5px; line-height:1.65; color:rgba(255,255,255,.4); }
 
-/* ===== 20. 완료 화면 요약 ===== */
+/* ===== 19. 완료 화면 요약 ===== */
 .done-summary{
   margin-top:16px; text-align:left; border:1px solid var(--line); border-radius:14px; overflow:hidden;
 }
@@ -2107,7 +2018,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .done-kakao-main{ min-height:68px; font-size:17px; }
 }
 
-/* ===== 21. 모바일 하단 고정 상담 바 ===== */
+/* ===== 20. 모바일 하단 고정 상담 바 ===== */
 .quickbar{
   position:fixed; left:0; right:0; bottom:0; z-index:95;
   display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;
@@ -2135,7 +2046,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .modal-foot{ padding-bottom:calc(12px + env(safe-area-inset-bottom)); }
 }
 
-/* ===== 22. 모바일 히어로 압축 ===== */
+/* ===== 21. 모바일 히어로 압축 ===== */
 @media(max-width:899px){
   .hero{ padding:22px 0 88px; }
   .hero-eyebrow{ padding:6px 12px; font-size:10.5px; }
@@ -2151,7 +2062,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .svc-chips{ margin-top:18px; }
 }
 
-/* ===== 23. 넓은 화면 보정 ===== */
+/* ===== 22. 넓은 화면 보정 ===== */
 @media(min-width:1280px){
   .hero h1,.hero h2{ font-size:3.5rem; }
   .svc{ min-height:204px; }
@@ -2211,7 +2122,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
     <nav class="nav" id="deskNav" aria-label="주요 메뉴">
       <a href="#services" data-nav="services">상품</a>
-      <a href="#cases" data-nav="cases">사례</a>
       <a href="#newsroom" data-nav="newsroom">칼럼</a>
       <a href="#contact" data-nav="contact">문의하기</a>
     </nav>
@@ -2228,9 +2138,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
   <div class="mobile-nav" id="mobileNav">
     <a href="#services">상품 <span>01</span></a>
-    <a href="#cases">사례 <span>02</span></a>
-    <a href="#newsroom">칼럼 <span>03</span></a>
-    <a href="#contact">문의하기 <span>04</span></a>
+    <a href="#newsroom">칼럼 <span>02</span></a>
+    <a href="#contact">문의하기 <span>03</span></a>
     <a class="btn btn-primary btn-block" href="#contact">무료 상담 신청하기</a>
   </div>
 </header>
@@ -2275,7 +2184,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           <p>광고비가 아깝지 않도록 성과로 증명하겠습니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">성과 상담 받기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-            <a class="btn btn-ghost" href="#cases">실제 사례 보기</a>
           </div>
         </article>
       </div>
@@ -2494,64 +2402,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
     </div>
 
-  </div>
-</section>
-
-<!-- ===== 실제 사례 ===== -->
-<section class="section perf" id="cases" aria-labelledby="perfTitle">
-  <div class="wrap">
-    <div class="perf-head">
-      <div class="reveal">
-        <span class="eyebrow">CASE STUDY</span>
-        <h2 class="h2" id="perfTitle">업종별 실행 사례로<br>방향을 보여드립니다</h2>
-      </div>
-      <div class="reveal d1">
-        <p class="lead">실제 업종별로 어떤 채널을 조합해 어떻게 지표를 움직였는지 핵심만 정리했습니다.</p>
-      </div>
-    </div>
-
-    <div class="case-grid">
-      <article class="case-card reveal">
-        <div class="case-top">
-          <span class="case-tag">외식업 · 서울 마포</span>
-          <span class="case-term">플레이스 + 영수증 리뷰 · 4주</span>
-        </div>
-        <h3 class="case-title">매장 사진·메뉴 동선 정비 후 저장·길찾기 집중 운영</h3>
-        <div class="case-metrics">
-          <div><span>플레이스 저장·길찾기</span><strong>+192%</strong></div>
-          <div><span>평일 예약 문의</span><strong>주 3회 → 14회</strong></div>
-        </div>
-        <p class="case-desc">플레이스 대표 사진·메뉴판 재정비와 방문자 영수증 리뷰 동선을 함께 세팅해 주말 편중 문의를 평일로 분산했습니다.</p>
-      </article>
-
-      <article class="case-card reveal d1">
-        <div class="case-top">
-          <span class="case-tag">리빙 스토어 · 경기 성남</span>
-          <span class="case-term">쇼핑몰 + 체험단 리뷰 · 30일</span>
-        </div>
-        <h3 class="case-title">신상품 출시 초기 포토 리뷰 확보 및 상세 전환 보완</h3>
-        <div class="case-metrics">
-          <div><span>초기 포토 리뷰</span><strong>34건 확보</strong></div>
-          <div><span>상세페이지 구매전환</span><strong>1.8% → 3.4%</strong></div>
-        </div>
-        <p class="case-desc">스마트스토어·쿠팡 초기 유입이 구매로 이어지지 않던 구간에서 실사용 포토 리뷰와 상세 상단 핵심 혜택을 재배치했습니다.</p>
-      </article>
-
-      <article class="case-card reveal d2">
-        <div class="case-top">
-          <span class="case-tag">필라테스·뷰티 · 서울 송파</span>
-          <span class="case-term">숏폼 영상 + 당근·카페 · 3주</span>
-        </div>
-        <h3 class="case-title">15초 숏폼과 동네생활 글 결합으로 지역 체험 신청 확대</h3>
-        <div class="case-metrics">
-          <div><span>동네 체험 신청</span><strong>+2.6배</strong></div>
-          <div><span>숏폼 평균 완주율</span><strong>48% 기록</strong></div>
-        </div>
-        <p class="case-desc">시설·강사 강점을 15초 숏폼으로 제작하고 반경 내 당근·맘카페 공지를 연동해 오프라인 방문 상담으로 연결했습니다.</p>
-      </article>
-    </div>
-
-    <p class="perf-note">* ㈜더제이엠그룹 운영 기준을 바탕으로 구성한 사례이며, 실제 결과는 업종·상권·집행 범위에 따라 다릅니다.</p>
   </div>
 </section>
 
@@ -2865,7 +2715,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         </div>
         <div class="f-col">
           <h4>COMPANY</h4>
-          <a href="#cases">실제 사례</a>
           <a href="https://jumpad.kr/columns.html">칼럼 전체 보기</a>
           <a href="#diagnosis">30초 무료 진단</a>
           <a href="#contact">광고 문의</a>
