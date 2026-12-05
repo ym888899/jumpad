@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>점프애드 칼럼 — 플레이스·쇼핑몰·언론홍보 실무 노트</title>
+    <link>https://jumpad.kr/columns.html</link>
+    <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <generator>build_seo.py</generator>
+    <item>
+      <title>플레이스 저장수와 리뷰, 최적화가 바꾸는 두 가지 신호</title>
+      <link>https://jumpad.kr/columns/place-save-review.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/place-save-review.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0900</pubDate>
+      <category>플레이스</category>
+      <description>조회수보다 저장, 리뷰 개수보다 최근성. 매장에서 바로 적용할 수 있는 플레이스 운영 기준을 정리했습니다.</description>
+    </item>
+    <item>
+      <title>스마트스토어·쿠팡·오늘의집·에이블리, 채널별 리뷰·체험단 전략</title>
+      <link>https://jumpad.kr/columns/commerce-review-experience.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/commerce-review-experience.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate>
+      <category>쇼핑몰</category>
+      <description>같은 상품도 채널마다 리뷰가 다르게 작동합니다. 스마트스토어·쿠팡·오늘의집·에이블리에 맞는 운영법.</description>
+    </item>
+    <item>
+      <title>B2B 보도자료, 기사보다 영업자료로 먼저 쓰는 법</title>
+      <link>https://jumpad.kr/columns/b2b-press-release.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/b2b-press-release.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0900</pubDate>
+      <category>언론홍보</category>
+      <description>기자가 고르는 기준부터 제목·리드 공식, 배포 후 제안서·입찰에 활용하는 방법까지.</description>
+    </item>
+    <item>
+      <title>맘카페 입소문, 광고처럼 보이지 않게 만드는 6가지 원칙</title>
+      <link>https://jumpad.kr/columns/momcafe-word-of-mouth.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/momcafe-word-of-mouth.html</guid>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0900</pubDate>
+      <category>바이럴·영상</category>
+      <description>카페 규정 확인부터 글 구조, 사진, 댓글 응대까지. 지역 커뮤니티에서 신뢰를 얻는 방법.</description>
+    </item>
+  </channel>
+</rss>

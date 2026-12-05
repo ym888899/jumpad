@@ -6,7 +6,8 @@
 
   1) columns.html        — 칼럼 목록 카드 (<!-- POSTS:START --> ~ <!-- POSTS:END -->)
   2) index.html          — 메인 뉴스룸 최신 4편 (<!-- LATEST:START --> ~ <!-- LATEST:END -->)
-  3) sitemap.xml         — 홈 / 칼럼 목록 / 개별 칼럼 URL
+  3) sitemap.xml · image-sitemap.xml · rss.xml · llms.txt
+     + 모든 구조화 데이터 (build_seo.py 가 담당)
 
 새 칼럼을 매일 1편 발행하는 순서
   1. columns/_template.html 을 복사해 columns/<slug>.html 을 만들고 본문을 채운다.
@@ -36,19 +37,6 @@ POSTS_START = "<!-- POSTS:START -->"
 POSTS_END = "<!-- POSTS:END -->"
 LATEST_START = "<!-- LATEST:START -->"
 LATEST_END = "<!-- LATEST:END -->"
-
-# 칼럼과 별개로 사이트맵에 계속 남겨야 하는 자체 페이지 (경로, lastmod, changefreq, priority)
-STATIC_PAGES = [
-    ("services/place.html", "2026-12-05", "monthly", "0.9"),
-    ("services/store.html", "2026-12-05", "monthly", "0.9"),
-    ("services/review.html", "2026-12-05", "monthly", "0.9"),
-    ("services/press.html", "2026-12-05", "monthly", "0.9"),
-    ("services/blog.html", "2026-12-05", "monthly", "0.9"),
-    ("services/momcafe.html", "2026-12-05", "monthly", "0.9"),
-    ("services/danggeun.html", "2026-12-05", "monthly", "0.9"),
-    ("services/video.html", "2026-12-05", "monthly", "0.9"),
-    ("services/web.html", "2026-12-05", "monthly", "0.9"),
-]
 
 
 def esc(text: str) -> str:
@@ -183,39 +171,6 @@ def update_count(total: int, check: bool) -> None:
     print(f"  ✓ columns.html: 전체 {total}편 표기" if not check else f"  확인 columns.html: 전체 {m.group(2)}편 → {total}편")
 
 
-def build_sitemap(posts: list[dict], updated: str, check: bool) -> None:
-    rows = [
-        (SITE, updated, "weekly", "1.0"),
-        (SITE + "columns.html", updated, "daily", "0.9"),
-    ]
-    # 상품 상세 등 칼럼이 아닌 자체 페이지 — 칼럼 빌드로 지워지지 않게 여기서 함께 만든다.
-    for path, last, freq, prio in STATIC_PAGES:
-        rows.append((SITE + path, last, freq, prio))
-    for p in posts:
-        rows.append((f"{SITE}columns/{p['slug']}.html", p["date"], "monthly", "0.8"))
-    items = "\n".join(
-        f"""  <url>
-    <loc>{loc}</loc>
-    <lastmod>{last}</lastmod>
-    <changefreq>{freq}</changefreq>
-    <priority>{prio}</priority>
-  </url>""" for loc, last, freq, prio in rows
-    )
-    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{items}
-</urlset>
-"""
-    target = ROOT / "sitemap.xml"
-    old = target.read_text(encoding="utf-8") if target.exists() else ""
-    if old == xml:
-        print("  = sitemap.xml: 변경 없음")
-        return
-    if not check:
-        target.write_text(xml, encoding="utf-8")
-    print(f"  ✓ sitemap.xml: URL {len(rows)}개")
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(description="점프애드 칼럼 목록/메인/사이트맵 동기화")
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 검사만")
@@ -231,9 +186,15 @@ def main() -> None:
     ok = True
     ok &= replace_block(ROOT / "index.html", LATEST_START, LATEST_END, index_body, args.check)
     ok &= replace_block(ROOT / "columns.html", POSTS_START, POSTS_END, list_body, args.check)
-    build_sitemap(posts, updated, args.check)
     update_count(len(posts), args.check)
     ok &= verify_static(args.check)
+
+    # 사이트맵·이미지 사이트맵·RSS·llms.txt·구조화 데이터까지 함께 갱신 (build_seo.py)
+    import build_seo
+    seo_problems = build_seo.build(check=args.check)
+    for p in seo_problems:
+        print("  ✗", p)
+    ok &= not seo_problems
 
     if not ok:
         sys.exit(1)

@@ -1,4 +1,57 @@
+# 점프애드 (jumpad.kr) — 검색로봇 정책
+# 공개 페이지는 모두 수집을 허용하고, 접수 완료 화면만 제외합니다.
+
 User-agent: *
+Allow: /
+Disallow: /sent.html
+
+# ── 검색엔진 ───────────────────────────────────────────────
+User-agent: Googlebot
+Allow: /
+Disallow: /sent.html
+
+User-agent: Googlebot-Image
+Allow: /
+
+# 네이버 Yeti
+User-agent: Yeti
+Allow: /
+Disallow: /sent.html
+
+# Bing · IndexNow
+User-agent: Bingbot
+Allow: /
+Disallow: /sent.html
+
+# 다음 Daumoa
+User-agent: Daumoa
+Allow: /
+Disallow: /sent.html
+
+# ── AI 검색 · 생성형 엔진 ──────────────────────────────────
+# ChatGPT 검색 (OpenAI)
+User-agent: OAI-SearchBot
+Allow: /
+
+# OpenAI 크롤러
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 Sitemap: https://jumpad.kr/sitemap.xml
+Sitemap: https://jumpad.kr/image-sitemap.xml
+Sitemap: https://jumpad.kr/rss.xml

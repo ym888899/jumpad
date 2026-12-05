@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>플레이스 · 스마트스토어 · 리뷰 · 언론보도대행사 · 바이럴 마케팅 | 점프애드</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 
 <!-- ===================================================================
   점프애드 (JUMPAD) — 온라인 마케팅 대행사 공식 홈페이지
@@ -25,8 +32,6 @@
 <link rel="canonical" href="https://jumpad.kr/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0B1F3A">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo-512.png">
 <!-- 폰트: SUIT -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css">
@@ -54,19 +59,34 @@
 <meta name="naver-site-verification" content="e9f772265657eb426e6bf7bcca9bf780054a1289">
 
 <!-- 구조화 데이터: Organization / WebSite / Services / FAQ -->
+<!-- JSON-LD:START -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
+      "@type": [
+        "Organization",
+        "MarketingAgency",
+        "ProfessionalService",
+        "LocalBusiness"
+      ],
       "@id": "https://jumpad.kr/#organization",
       "name": "점프애드",
       "legalName": "(주)더제이엠그룹",
       "alternateName": "JUMPAD",
       "url": "https://jumpad.kr/",
-      "logo": "https://jumpad.kr/logo-512.png",
-      "image": "https://jumpad.kr/og-image.png",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://jumpad.kr/#logo",
+        "url": "https://jumpad.kr/logo-512.png",
+        "width": 512,
+        "height": 512,
+        "caption": "점프애드 로고"
+      },
+      "image": {
+        "@id": "https://jumpad.kr/#ogimage"
+      },
       "description": "플레이스 · 스마트스토어 · 쿠팡 · 에이블리 · 리뷰 · 트래픽 · 언론보도대행사 · 언론홍보 · 블로그 · 기자단 · 맘카페 바이럴 마케팅 · 당근 홍보 · 숏폼 영상 제작 · 웹사이트 제작 | 점프애드, jumpad",
       "slogan": "누적 송출 15만 건, 함께한 고객사 1만 8천 곳, 파트너 매체 157곳",
       "foundingDate": "2017-10-10",
@@ -74,10 +94,14 @@
       "email": "lym7234@jmgroup.kr",
       "taxID": "352-87-00902",
       "priceRange": "₩₩",
-      "areaServed": { "@type": "Country", "name": "대한민국" },
+      "currenciesAccepted": "KRW",
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "방배천로2안길 27, 3층",
+        "streetAddress": "방배천로2안길 27, 3층(방배동, 현성)",
         "addressLocality": "서울특별시 서초구",
         "addressRegion": "서울특별시",
         "addressCountry": "KR"
@@ -88,33 +112,636 @@
         "email": "lym7234@jmgroup.kr",
         "contactType": "customer service",
         "areaServed": "KR",
-        "availableLanguage": "Korean"
+        "availableLanguage": [
+          "ko"
+        ]
       },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
         "opens": "09:30",
         "closes": "18:30"
       },
       "makesOffer": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "플레이스 관리" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "쇼핑몰 마케팅" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "리뷰 마케팅" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "언론홍보 보도대행" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "블로그 운영" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "맘카페 바이럴" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "당근 마케팅" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "홍보영상·숏폼 제작" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "웹사이트 제작" } }
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "네이버 플레이스 마케팅",
+            "url": "https://jumpad.kr/services/place.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "쇼핑몰 마케팅",
+            "url": "https://jumpad.kr/services/store.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "리뷰 마케팅",
+            "url": "https://jumpad.kr/services/review.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "언론홍보",
+            "url": "https://jumpad.kr/services/press.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "블로그 마케팅",
+            "url": "https://jumpad.kr/services/blog.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "카페 바이럴",
+            "url": "https://jumpad.kr/services/momcafe.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "당근 마케팅",
+            "url": "https://jumpad.kr/services/danggeun.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "영상 제작",
+            "url": "https://jumpad.kr/services/video.html"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "웹사이트 제작",
+            "url": "https://jumpad.kr/services/web.html"
+          }
+        }
       ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://jumpad.kr/#ogimage",
+      "url": "https://jumpad.kr/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "점프애드 — 플레이스·쇼핑몰·리뷰·언론홍보·바이럴 마케팅 대행사"
     },
     {
       "@type": "WebSite",
       "@id": "https://jumpad.kr/#website",
       "url": "https://jumpad.kr/",
       "name": "점프애드",
+      "alternateName": "JUMPAD",
       "inLanguage": "ko-KR",
-      "publisher": { "@id": "https://jumpad.kr/#organization" }
+      "publisher": {
+        "@id": "https://jumpad.kr/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://jumpad.kr/columns.html?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jumpad.kr/#webpage",
+      "url": "https://jumpad.kr/",
+      "name": "플레이스 · 스마트스토어 · 리뷰 · 언론보도대행사 · 바이럴 마케팅 | 점프애드",
+      "description": "플레이스 · 스마트스토어 · 쿠팡 · 에이블리 · 리뷰 · 트래픽 · 언론보도대행사 · 언론홍보 · 블로그 · 기자단 · 맘카페 바이럴 마케팅 · 당근 홍보 · 숏폼 영상 제작 · 웹사이트 제작 | 점프애드, jumpad",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      },
+      "about": {
+        "@id": "https://jumpad.kr/#organization"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://jumpad.kr/#ogimage"
+      },
+      "breadcrumb": {
+        "@id": "https://jumpad.kr/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jumpad.kr/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "점프애드 홈",
+          "item": "https://jumpad.kr/"
+        }
+      ]
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://jumpad.kr/#nav-1",
+      "name": "상품",
+      "url": "https://jumpad.kr/#services",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://jumpad.kr/#nav-2",
+      "name": "리뷰",
+      "url": "https://jumpad.kr/#reviews",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://jumpad.kr/#nav-3",
+      "name": "칼럼",
+      "url": "https://jumpad.kr/columns.html",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://jumpad.kr/#nav-4",
+      "name": "무료 진단",
+      "url": "https://jumpad.kr/#diagnosis",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://jumpad.kr/#nav-5",
+      "name": "문의하기",
+      "url": "https://jumpad.kr/#contact",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://jumpad.kr/#nav-6",
+      "name": "플레이스",
+      "url": "https://jumpad.kr/services/place.html",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://jumpad.kr/#nav-7",
+      "name": "쇼핑몰",
+      "url": "https://jumpad.kr/services/store.html",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      }
+    },
+    {
+      "@type": "SiteNavigationElement",
+      "@id": "https://jumpad.kr/#nav-8",
+      "name": "언론홍보",
+      "url": "https://jumpad.kr/services/press.html",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jumpad.kr/#services-list",
+      "name": "점프애드 온라인 마케팅 상품 9개",
+      "description": "플레이스·쇼핑몰·리뷰·언론홍보·블로그·카페 바이럴·당근·영상·웹사이트까지, 점프애드가 운영하는 9개 상품입니다.",
+      "numberOfItems": 9,
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "네이버 플레이스 마케팅",
+          "url": "https://jumpad.kr/services/place.html",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://jumpad.kr/assets/services/place-thumb.webp",
+            "width": 1200,
+            "height": 750,
+            "caption": "네이버 플레이스 마케팅 — 검색하면 보이고, 보이면 찾아오는 매장"
+          },
+          "item": {
+            "@type": "Service",
+            "@id": "https://jumpad.kr/services/place.html#service",
+            "name": "네이버 플레이스 마케팅",
+            "serviceType": "네이버 플레이스 마케팅",
+            "description": "플레이스 검색 노출과 저장·길찾기·전화 동선 정비, 트래픽·블로그·영수증 리뷰·예약자 리뷰 운영을 한 팀이 진행합니다.",
+            "url": "https://jumpad.kr/services/place.html",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://jumpad.kr/assets/services/place-thumb.webp",
+              "width": 1200,
+              "height": 750,
+              "caption": "네이버 플레이스 마케팅 — 검색하면 보이고, 보이면 찾아오는 매장"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            },
+            "provider": {
+              "@id": "https://jumpad.kr/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jumpad.kr/services/place.html",
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "category": "온라인 마케팅 대행",
+              "description": "상품 구성과 예산에 따라 견적을 안내합니다. 30초 무료 진단 후 상담으로 확정합니다."
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "쇼핑몰 마케팅",
+          "url": "https://jumpad.kr/services/store.html",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://jumpad.kr/assets/services/store-thumb.webp",
+            "width": 1200,
+            "height": 750,
+            "caption": "쇼핑몰 마케팅 — 검색에서 보이고, 리뷰 보고 사는 상품"
+          },
+          "item": {
+            "@type": "Service",
+            "@id": "https://jumpad.kr/services/store.html#service",
+            "name": "쇼핑몰 마케팅",
+            "serviceType": "쇼핑몰 마케팅",
+            "description": "스마트스토어를 기본으로 쿠팡·에이블리·오늘의집까지. 채널마다 다른 트래픽과 리뷰를 한 팀이 운영해 상품 페이지와 구매 전환을 함께 끌어올립니다.",
+            "url": "https://jumpad.kr/services/store.html",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://jumpad.kr/assets/services/store-thumb.webp",
+              "width": 1200,
+              "height": 750,
+              "caption": "쇼핑몰 마케팅 — 검색에서 보이고, 리뷰 보고 사는 상품"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            },
+            "provider": {
+              "@id": "https://jumpad.kr/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jumpad.kr/services/store.html",
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "category": "온라인 마케팅 대행",
+              "description": "상품 구성과 예산에 따라 견적을 안내합니다. 30초 무료 진단 후 상담으로 확정합니다."
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "리뷰 마케팅",
+          "url": "https://jumpad.kr/services/review.html",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://jumpad.kr/assets/services/review-thumb.webp",
+            "width": 1200,
+            "height": 750,
+            "caption": "리뷰 마케팅 — 리뷰가 쌓이면, 손님이 먼저 고릅니다"
+          },
+          "item": {
+            "@type": "Service",
+            "@id": "https://jumpad.kr/services/review.html#service",
+            "name": "리뷰 마케팅",
+            "serviceType": "리뷰 마케팅",
+            "description": "플레이스·스마트스토어·쿠팡·에이블리·오늘의집. 채널마다 다른 리뷰를 한 팀이 운영해, 고객이 믿고 고를 수 있는 상태를 만듭니다. 플랫폼 정책과 표시광고 기준을 먼저 확인합니다.",
+            "url": "https://jumpad.kr/services/review.html",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://jumpad.kr/assets/services/review-thumb.webp",
+              "width": 1200,
+              "height": 750,
+              "caption": "리뷰 마케팅 — 리뷰가 쌓이면, 손님이 먼저 고릅니다"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            },
+            "provider": {
+              "@id": "https://jumpad.kr/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jumpad.kr/services/review.html",
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "category": "온라인 마케팅 대행",
+              "description": "상품 구성과 예산에 따라 견적을 안내합니다. 30초 무료 진단 후 상담으로 확정합니다."
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "언론홍보",
+          "url": "https://jumpad.kr/services/press.html",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://jumpad.kr/assets/services/press-thumb.webp",
+            "width": 1200,
+            "height": 750,
+            "caption": "언론홍보 — 우리 회사 소식을, 기사로 검색되게"
+          },
+          "item": {
+            "@type": "Service",
+            "@id": "https://jumpad.kr/services/press.html#service",
+            "name": "언론홍보",
+            "serviceType": "언론홍보",
+            "description": "보도자료 기획·작성부터 언론사 선정, 검수, 송출, 키워드 검색 노출 확인까지 대행합니다. 약 150개 매체 중 소재에 맞는 곳을 골라 배포하고, 기사 링크로 결과를 보고합니다.",
+            "url": "https://jumpad.kr/services/press.html",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://jumpad.kr/assets/services/press-thumb.webp",
+              "width": 1200,
+              "height": 750,
+              "caption": "언론홍보 — 우리 회사 소식을, 기사로 검색되게"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            },
+            "provider": {
+              "@id": "https://jumpad.kr/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jumpad.kr/services/press.html",
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "category": "온라인 마케팅 대행",
+              "price": "40000",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "KRW",
+                "minPrice": "40000",
+                "description": "일반 소재 기준 시작가 · 건별 진행"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "블로그 마케팅",
+          "url": "https://jumpad.kr/services/blog.html",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://jumpad.kr/assets/services/blog-thumb.webp",
+            "width": 1200,
+            "height": 750,
+            "caption": "블로그 마케팅 — 검색하면 나오는 글, 들어오고 싶은 블로그"
+          },
+          "item": {
+            "@type": "Service",
+            "@id": "https://jumpad.kr/services/blog.html#service",
+            "name": "블로그 마케팅",
+            "serviceType": "블로그 마케팅",
+            "description": "블로그 스킨·기자단·키워드 콘텐츠까지, 블로그에 필요한 세 가지를 한 팀이 기획하고 운영합니다. 매장과 상품을 직접 취재해 매번 새 원고로 씁니다.",
+            "url": "https://jumpad.kr/services/blog.html",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://jumpad.kr/assets/services/blog-thumb.webp",
+              "width": 1200,
+              "height": 750,
+              "caption": "블로그 마케팅 — 검색하면 나오는 글, 들어오고 싶은 블로그"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            },
+            "provider": {
+              "@id": "https://jumpad.kr/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jumpad.kr/services/blog.html",
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "category": "온라인 마케팅 대행",
+              "description": "상품 구성과 예산에 따라 견적을 안내합니다. 30초 무료 진단 후 상담으로 확정합니다."
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "카페 바이럴",
+          "url": "https://jumpad.kr/services/momcafe.html",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://jumpad.kr/assets/services/momcafe-thumb.webp",
+            "width": 1200,
+            "height": 750,
+            "caption": "카페 바이럴 — 검색보다 먼저 보는 곳, 카페에서 알려지게"
+          },
+          "item": {
+            "@type": "Service",
+            "@id": "https://jumpad.kr/services/momcafe.html#service",
+            "name": "카페 바이럴",
+            "serviceType": "카페 바이럴",
+            "description": "실제 이용 후기를 바탕으로 전문 작성가가 원고를 작성하고, 약 1,300개 카페 리스트 중 업종·지역에 맞는 곳에 게시합니다. 게시 후 실회원 댓글과 좋아요까지 관리합니다.",
+            "url": "https://jumpad.kr/services/momcafe.html",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://jumpad.kr/assets/services/momcafe-thumb.webp",
+              "width": 1200,
+              "height": 750,
+              "caption": "카페 바이럴 — 검색보다 먼저 보는 곳, 카페에서 알려지게"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            },
+            "provider": {
+              "@id": "https://jumpad.kr/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jumpad.kr/services/momcafe.html",
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "category": "온라인 마케팅 대행",
+              "description": "상품 구성과 예산에 따라 견적을 안내합니다. 30초 무료 진단 후 상담으로 확정합니다."
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "당근 마케팅",
+          "url": "https://jumpad.kr/services/danggeun.html",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://jumpad.kr/assets/services/danggeun-thumb.webp",
+            "width": 1200,
+            "height": 750,
+            "caption": "당근 마케팅 — 우리 동네 이웃에게, 가게 이야기가 당게"
+          },
+          "item": {
+            "@type": "Service",
+            "@id": "https://jumpad.kr/services/danggeun.html#service",
+            "name": "당근 마케팅",
+            "serviceType": "당근 마케팅",
+            "description": "당근 동네생활 글 배포와 인증 후기로 반경 8km 이웃에게 우리 가게를 알립니다. 실제 이용 후기와 작성자 대댓글로 자연스러운 반응까지 관리합니다.",
+            "url": "https://jumpad.kr/services/danggeun.html",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://jumpad.kr/assets/services/danggeun-thumb.webp",
+              "width": 1200,
+              "height": 750,
+              "caption": "당근 마케팅 — 우리 동네 이웃에게, 가게 이야기가 당게"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            },
+            "provider": {
+              "@id": "https://jumpad.kr/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jumpad.kr/services/danggeun.html",
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "category": "온라인 마케팅 대행",
+              "description": "상품 구성과 예산에 따라 견적을 안내합니다. 30초 무료 진단 후 상담으로 확정합니다."
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "영상 제작",
+          "url": "https://jumpad.kr/services/video.html",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://jumpad.kr/assets/services/video-thumb.webp",
+            "width": 1200,
+            "height": 750,
+            "caption": "영상 제작 — 스크롤을 멈추게 하는 세로형 홍보 영상"
+          },
+          "item": {
+            "@type": "Service",
+            "@id": "https://jumpad.kr/services/video.html#service",
+            "name": "영상 제작",
+            "serviceType": "영상 제작",
+            "description": "쇼츠·릴스·클립 숏폼을 기획부터 촬영·편집까지. 컷 편집·자막·음악·효과음·썸네일과 시안 수정까지 기본으로 포함해, 채널에 바로 올릴 수 있는 영상으로 만듭니다.",
+            "url": "https://jumpad.kr/services/video.html",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://jumpad.kr/assets/services/video-thumb.webp",
+              "width": 1200,
+              "height": 750,
+              "caption": "영상 제작 — 스크롤을 멈추게 하는 세로형 홍보 영상"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            },
+            "provider": {
+              "@id": "https://jumpad.kr/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jumpad.kr/services/video.html",
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "category": "온라인 마케팅 대행",
+              "price": "50000",
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "priceCurrency": "KRW",
+                "minPrice": "50000",
+                "description": "1편 기준 시작가 · 시안 수정 포함"
+              }
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "웹사이트 제작",
+          "url": "https://jumpad.kr/services/web.html",
+          "image": {
+            "@type": "ImageObject",
+            "url": "https://jumpad.kr/assets/services/web-thumb.webp",
+            "width": 1200,
+            "height": 750,
+            "caption": "웹사이트 제작 — 보기 좋은 사이트보다, 문의가 들어오는 사이트"
+          },
+          "item": {
+            "@type": "Service",
+            "@id": "https://jumpad.kr/services/web.html#service",
+            "name": "웹사이트 제작",
+            "serviceType": "웹사이트 제작",
+            "description": "랜딩페이지·브랜드 사이트·스토어 페이지. 목적에 맞는 구조를 먼저 설계하고, 디자인·퍼블리싱·문의 연결까지 한 팀이 만들어 문의와 구매로 이어지는 흐름을 완성합니다.",
+            "url": "https://jumpad.kr/services/web.html",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://jumpad.kr/assets/services/web-thumb.webp",
+              "width": 1200,
+              "height": 750,
+              "caption": "웹사이트 제작 — 보기 좋은 사이트보다, 문의가 들어오는 사이트"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            },
+            "provider": {
+              "@id": "https://jumpad.kr/#organization"
+            },
+            "offers": {
+              "@type": "Offer",
+              "url": "https://jumpad.kr/services/web.html",
+              "priceCurrency": "KRW",
+              "availability": "https://schema.org/InStock",
+              "category": "온라인 마케팅 대행",
+              "description": "상품 구성과 예산에 따라 견적을 안내합니다. 30초 무료 진단 후 상담으로 확정합니다."
+            }
+          }
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -125,7 +752,7 @@
           "name": "광고 대행 비용은 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "업종과 상권, 목표(노출·문의·매출)와 필요한 채널에 따라 달라집니다. 상담 후 진행 범위와 예산을 정리한 제안서를 드리며, 상담과 견적은 무료입니다."
+            "text": "업종과 상권, 목표(노출·문의·매출)와 필요한 채널에 따라 달라집니다. 상담 후 진행 범위와 예산을 정리한 제안서를 드리며, 상담과 견적은 무료입니다. 광고비는 대행비와 별도로 집행됩니다."
           }
         },
         {
@@ -133,7 +760,7 @@
           "name": "계약 기간이 정해져 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "계약 기간은 1일부터 30일 내외로 진행하며, 상품과 캠페인에 따라 기간은 상담으로 조정합니다. 언론홍보와 영상 제작은 건별로 진행하고, 광고비는 대행비와 별도로 집행됩니다."
+            "text": "계약 기간은 1~30일 내외로 유연하게 진행합니다. 상품과 캠페인에 따라 기간은 상담으로 조정하고, 언론홍보와 영상 제작은 건별로 진행합니다. 중도에 채널을 줄이거나 바꾸는 것도 상담으로 조정합니다."
           }
         },
         {
@@ -141,7 +768,7 @@
           "name": "효과는 언제부터 볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "상품에 따라 7일 내외부터 초기 지표를 확인할 수 있으나, 업종과 경쟁 상황에 따라 차이가 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직입니다."
+            "text": "상품에 따라 7일 내외부터 초기 지표를 확인할 수 있으나, 업종·경쟁 상황에 따라 차이가 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직입니다."
           }
         },
         {
@@ -159,17 +786,22 @@
       "@id": "https://jumpad.kr/#intro-video",
       "name": "점프애드 15초 소개 영상",
       "description": "플레이스·쇼핑몰·리뷰부터 언론홍보·영상 제작까지, 점프애드가 하는 일을 15초로 정리한 소개 영상입니다.",
-      "thumbnailUrl": "https://jumpad.kr/assets/jumpad-intro-poster.jpg",
+      "thumbnailUrl": [
+        "https://jumpad.kr/assets/jumpad-intro-poster.jpg"
+      ],
       "contentUrl": "https://jumpad.kr/assets/jumpad-intro.mp4",
       "uploadDate": "2026-12-05",
       "duration": "PT15S",
       "inLanguage": "ko-KR",
       "isFamilyFriendly": true,
-      "publisher": { "@id": "https://jumpad.kr/#organization" }
+      "publisher": {
+        "@id": "https://jumpad.kr/#organization"
+      }
     }
   ]
 }
 </script>
+<!-- JSON-LD:END -->
 
 <script>document.documentElement.classList.add('js');</script>
 
@@ -415,20 +1047,20 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   color:#9BDCFF; font-size:11.5px; font-weight:800; letter-spacing:.06em;
 }
 .hero-eyebrow i{ width:6px; height:6px; border-radius:50%; background:#4CC3FF; box-shadow:0 0 0 4px rgba(76,195,255,.18); }
-.hero h1{
+.hero h1,.hero h2{
   margin-top:22px;
   font-size:clamp(2rem,6.4vw,3.45rem);
   font-weight:800; line-height:1.22; letter-spacing:-.04em;
 }
-.hero h1 em{
+.hero h1 em,.hero h2 em{
   font-style:normal;
   background:linear-gradient(100deg,#8FD8FF 0%,#5AA8FF 46%,#BBD3FF 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){
-  .hero h1 em{ color:#8FD8FF; }
+  .hero h1 em,.hero h2 em{ color:#8FD8FF; }
 }
-@media(max-width:380px){ .hero h1{ font-size:1.8rem; } }
+@media(max-width:380px){ .hero h1,.hero h2{ font-size:1.8rem; } }
 .hero p{
   margin-top:20px; max-width:520px;
   font-size:15px; line-height:1.85; color:rgba(255,255,255,.70);
@@ -1469,7 +2101,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 @media(max-width:899px){
   .hero{ padding:22px 0 88px; }
   .hero-eyebrow{ padding:6px 12px; font-size:10.5px; }
-  .hero h1{ margin-top:14px; font-size:clamp(1.68rem,7.2vw,2.1rem); line-height:1.25; }
+  .hero h1,.hero h2{ margin-top:14px; font-size:clamp(1.68rem,7.2vw,2.1rem); line-height:1.25; }
   .hero p{ margin-top:12px; font-size:13.5px; line-height:1.72; max-width:100%; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   .hero-actions{ margin-top:18px; gap:8px; }
   .hero-actions .btn{ min-height:48px; flex:1 1 auto; padding:0 16px; font-size:14px; }
@@ -1483,7 +2115,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
 /* ===== 23. 넓은 화면 보정 ===== */
 @media(min-width:1280px){
-  .hero h1{ font-size:3.5rem; }
+  .hero h1,.hero h2{ font-size:3.5rem; }
   .svc{ min-height:204px; }
 }
 @media print{
@@ -1596,7 +2228,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
         <article class="slide" data-slide="1">
           <span class="hero-eyebrow"><i></i>ONE-STOP EXECUTION</span>
-          <h1>플레이스부터 영상까지 <br><em>한 팀이 원스톱 실행</em></h1>
+          <h2>플레이스부터 영상까지 <br><em>한 팀이 원스톱 실행</em></h2>
           <p>채널마다 다른 대행사를 쓸 필요 없이, 아홉 가지 서비스를 한 팀이 같은 목표로 움직입니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#services">9개 서비스 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
@@ -1611,7 +2243,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
         <article class="slide" data-slide="2">
           <span class="hero-eyebrow"><i></i>PROVEN RESULT</span>
-          <h1>성과는 말이 아니라 <br><em>숫자로 증명합니다</em></h1>
+          <h2>성과는 말이 아니라 <br><em>숫자로 증명합니다</em></h2>
           <p>노출·반응·문의를 주간 리포트로 투명하게 공유하고, 매주 다음 액션을 함께 정합니다. 광고비가 아깝지 않은 대행사가 되겠습니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">성과 상담 받기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>

@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>칼럼 | 플레이스·쇼핑몰·언론홍보 실무 노트 — 점프애드</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta name="description" content="플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.">
 <meta name="keywords" content="온라인마케팅 칼럼, 네이버 플레이스, 스마트스토어 마케팅, 체험단, 언론홍보, 맘카페 바이럴, 점프애드">
 <link rel="canonical" href="https://jumpad.kr/columns.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0B1F3A">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="logo-512.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css">
 <link rel="stylesheet" href="columns/column.css?v=20261204-suit">
@@ -253,10 +258,21 @@
       apply();
     });
   });
-  if(searchEl){
-    searchEl.addEventListener('input', apply);
-    searchEl.addEventListener('search', apply);
+  // 검색 결과를 URL 로 공유할 수 있게 (?q=검색어) — SearchAction 대응
+  function syncUrl(){
+    if(!searchEl || !window.history || !window.history.replaceState) return;
+    var q = searchEl.value.trim();
+    var url = q ? 'columns.html?q=' + encodeURIComponent(q) : 'columns.html';
+    window.history.replaceState(null, '', url);
   }
+  if(searchEl){
+    searchEl.addEventListener('input', function(){ apply(); syncUrl(); });
+    searchEl.addEventListener('search', function(){ apply(); syncUrl(); });
+  }
+  try{
+    var initial = new URLSearchParams(window.location.search).get('q');
+    if(initial && searchEl){ searchEl.value = initial; }
+  }catch(e){}
   apply();
 })();
 </script>

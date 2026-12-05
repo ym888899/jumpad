@@ -1,0 +1,41 @@
+{
+  "name": "점프애드 — 온라인 마케팅 대행사",
+  "short_name": "점프애드",
+  "description": "플레이스 · 스마트스토어 · 쿠팡 · 에이블리 · 리뷰 · 트래픽 · 언론보도대행사 · 언론홍보 · 블로그 · 기자단 · 맘카페 바이럴 마케팅 · 당근 홍보 · 숏폼 영상 제작 · 웹사이트 제작 | 점프애드, jumpad",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B1F3A",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

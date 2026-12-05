@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>언론홍보 상세 | 점프애드</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
 <meta name="description" content="언론홍보 상세페이지. 보도자료 기획·작성부터 약 150개 매체 선정·검수·송출, 키워드 검색 노출 확인까지 대행합니다. 일반 소재 기준 40,000원부터, 30초 무료 진단으로 바로 연결됩니다.">
 <meta name="keywords" content="언론홍보, 보도자료, 보도자료배포, 기사화, 네이버뉴스노출, 구글뉴스, 언론홍보대행, 점프애드">
 <link rel="canonical" href="https://jumpad.kr/services/press.html">
@@ -22,16 +29,54 @@
 <meta name="twitter:image" content="https://jumpad.kr/assets/services/press-thumb.webp">
 <meta name="format-detection" content="telephone=no">
 <meta name="naver-site-verification" content="e9f772265657eb426e6bf7bcca9bf780054a1289">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="../logo-512.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.woff2">
 <link rel="stylesheet" href="../assets/services/service-detail.css">
+<!-- JSON-LD:START -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "MarketingAgency",
+        "ProfessionalService",
+        "LocalBusiness"
+      ],
+      "@id": "https://jumpad.kr/#organization",
+      "name": "점프애드",
+      "legalName": "(주)더제이엠그룹",
+      "url": "https://jumpad.kr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jumpad.kr/logo-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "telephone": "+82-10-9856-7234",
+      "email": "lym7234@jmgroup.kr",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "방배천로2안길 27, 3층(방배동, 현성)",
+        "addressLocality": "서울특별시 서초구",
+        "addressRegion": "서울특별시",
+        "addressCountry": "KR"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:30",
+        "closes": "18:30"
+      }
+    },
     {
       "@type": "Service",
       "@id": "https://jumpad.kr/services/press.html#service",
@@ -39,37 +84,62 @@
       "serviceType": "언론홍보",
       "description": "보도자료 기획·작성부터 언론사 선정, 검수, 송출, 키워드 검색 노출 확인까지 대행합니다. 약 150개 매체 중 소재에 맞는 곳을 골라 배포하고, 기사 링크로 결과를 보고합니다.",
       "url": "https://jumpad.kr/services/press.html",
-      "image": "https://jumpad.kr/assets/services/press-thumb.webp",
-      "areaServed": "KR",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://jumpad.kr/assets/services/press-thumb.webp",
+        "width": 1200,
+        "height": 750,
+        "caption": "언론홍보 — 우리 회사 소식을, 기사로 검색되게"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      },
       "provider": {
-        "@type": [
-          "Organization",
-          "ProfessionalService",
-          "LocalBusiness"
-        ],
-        "@id": "https://jumpad.kr/#organization",
-        "name": "점프애드",
-        "legalName": "(주)더제이엠그룹",
-        "telephone": "+82-10-9856-7234",
-        "email": "lym7234@jmgroup.kr",
-        "url": "https://jumpad.kr/",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "방배천로2안길 27, 3층(방배동, 현성)",
-          "addressLocality": "서초구",
-          "addressRegion": "서울특별시",
-          "addressCountry": "KR"
-        }
+        "@id": "https://jumpad.kr/#organization"
       },
       "offers": {
         "@type": "Offer",
+        "url": "https://jumpad.kr/services/press.html",
         "priceCurrency": "KRW",
-        "category": "월간 운영",
-        "description": "상품 구성과 예산에 따라 견적을 안내합니다. 30초 무료 진단 후 상담으로 확정합니다."
+        "availability": "https://schema.org/InStock",
+        "category": "온라인 마케팅 대행",
+        "price": "40000",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceCurrency": "KRW",
+          "minPrice": "40000",
+          "description": "일반 소재 기준 시작가 · 건별 진행"
+        }
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jumpad.kr/services/press.html#webpage",
+      "url": "https://jumpad.kr/services/press.html",
+      "name": "언론홍보 상세 | 점프애드",
+      "description": "보도자료 기획·작성부터 언론사 선정, 검수, 송출, 키워드 검색 노출 확인까지 대행합니다. 약 150개 매체 중 소재에 맞는 곳을 골라 배포하고, 기사 링크로 결과를 보고합니다.",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://jumpad.kr/#website"
+      },
+      "about": {
+        "@id": "https://jumpad.kr/services/press.html#service"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://jumpad.kr/assets/services/press-thumb.webp",
+        "width": 1200,
+        "height": 750,
+        "caption": "언론홍보 — 우리 회사 소식을, 기사로 검색되게"
+      },
+      "breadcrumb": {
+        "@id": "https://jumpad.kr/services/press.html#breadcrumb"
       }
     },
     {
       "@type": "BreadcrumbList",
+      "@id": "https://jumpad.kr/services/press.html#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -94,6 +164,7 @@
   ]
 }
 </script>
+<!-- JSON-LD:END -->
 <style>
 @font-face{
   font-family:'SUIT';
