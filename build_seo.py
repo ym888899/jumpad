@@ -137,13 +137,16 @@ SERVICES = [
         "short": "블로그",
         "description": "블로그 스킨·기자단·키워드 콘텐츠까지, 블로그에 필요한 세 가지를 한 팀이 기획하고 운영합니다. 매장과 상품을 직접 취재해 매번 새 원고로 씁니다.",
         "caption": "블로그 마케팅 — 검색하면 나오는 글, 들어오고 싶은 블로그",
+        "price": {"min": "30000", "note": "기자단 1건 30,000원(최소 10건) · 스킨 제작 150,000원 · 부가세 별도"},
     },
     {
-        "slug": "momcafe",
+        "slug": "cafe",
+        "asset_slug": "momcafe",
         "name": "카페 바이럴",
         "short": "카페",
         "description": "실제 이용 후기를 바탕으로 전문 작성가가 원고를 작성하고, 약 1,300개 카페 리스트 중 업종·지역에 맞는 곳에 게시합니다. 게시 후 실회원 댓글과 좋아요까지 관리합니다.",
         "caption": "카페 바이럴 — 검색보다 먼저 보는 곳, 카페에서 알려지게",
+        "price": {"min": "15000", "note": "1건 15,000원~ (최소 30건) · 부가세 별도"},
     },
     {
         "slug": "danggeun",
@@ -151,6 +154,7 @@ SERVICES = [
         "short": "당근",
         "description": "당근 동네생활 글 배포와 인증 후기로 반경 8km 이웃에게 우리 가게를 알립니다. 실제 이용 후기와 작성자 대댓글로 자연스러운 반응까지 관리합니다.",
         "caption": "당근 마케팅 — 우리 동네 이웃에게, 가게 이야기가 당게",
+        "price": {"min": "150000", "note": "동네생활 글 5건 150,000원 · 부가세 별도"},
     },
     {
         "slug": "video",
@@ -169,10 +173,11 @@ SERVICES = [
     },
 ]
 for _s in SERVICES:
+    _asset = _s.get("asset_slug", _s["slug"])
     _s["path"] = f"services/{_s['slug']}.html"
     _s["url"] = SITE + _s["path"]
-    _s["image"] = f"assets/services/{_s['slug']}-thumb.webp"
-    _s["details"] = [f"assets/services/{_s['slug']}-detail-0{i}.webp" for i in (1, 2, 3)]
+    _s["image"] = f"assets/services/{_asset}-thumb.webp"
+    _s["details"] = [f"assets/services/{_asset}-detail-0{i}.webp" for i in (1, 2, 3)]
 
 INDEX = {
     "path": "index.html",
@@ -295,7 +300,7 @@ def build_icons(w: Writer) -> None:
 # ---------------------------------------------------------------------------
 def public_pages() -> list[pathlib.Path]:
     pages = [ROOT / "index.html", ROOT / "columns.html"]
-    pages += sorted((ROOT / "services").glob("*.html"))
+    pages += [p for p in sorted((ROOT / "services").glob("*.html")) if p.name != "momcafe.html"]
     pages += sorted((ROOT / "columns").glob("*.html"))
     pages.append(ROOT / "sent.html")
     return [p for p in pages if p.exists()]
@@ -496,7 +501,7 @@ def build_index_jsonld(w: Writer) -> None:
 
     nav = [
         ("상품", SITE + "#services"),
-        ("리뷰", SITE + "#reviews"),
+        ("사례", SITE + "#cases"),
         ("칼럼", SITE + "columns.html"),
         ("무료 진단", SITE + "#diagnosis"),
         ("문의하기", SITE + "#contact"),
@@ -607,6 +612,36 @@ def build_service_jsonld(w: Writer) -> None:
                     {"@type": "ListItem", "position": 3, "name": s["name"], "item": s["url"]},
                 ],
             },
+            {
+                "@type": "FAQPage",
+                "@id": s["url"] + "#faq",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": f"{s['name']} 비용은 얼마인가요?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": (s["price"]["note"] if s.get("price") else "업종·목표·진행 범위에 따라 맞춤 견적을 안내하며, 부가세는 별도입니다. 30초 무료 진단을 남기시면 바로 안내해 드립니다."),
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        "name": f"{s['name']} 진행 시 어떤 점이 포함되나요?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": s["description"],
+                        },
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "지방 매장이나 소규모 브랜드도 진행 가능한가요?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "모든 기획·운영·상담 과정이 온라인으로 진행되므로 전국 어디서나 진행할 수 있습니다.",
+                        },
+                    },
+                ],
+            },
         ]
         set_jsonld(w, page, graph)
 
@@ -665,6 +700,7 @@ def sitemap_rows(posts: list[dict]) -> list[tuple[str, str, str, str]]:
     rows = [
         (SITE, LAST_CONTENT_UPDATE, "weekly", "1.0"),
         (SITE + "columns.html", LAST_CONTENT_UPDATE, "daily", "0.9"),
+        (SITE + "privacy.html", LAST_CONTENT_UPDATE, "yearly", "0.3"),
     ]
     for s in SERVICES:
         rows.append((s["url"], LAST_CONTENT_UPDATE, "monthly", "0.9"))
@@ -1184,6 +1220,66 @@ def validate() -> list[str]:
 # ---------------------------------------------------------------------------
 # main
 # ---------------------------------------------------------------------------
+def sync_service_pages(w: Writer, posts: list[dict]) -> None:
+    """상세페이지에 HTML 텍스트 단가·FAQ 및 관련 칼럼 내부 링크를 자동 반영한다."""
+    SEO_START = "<!-- SEO-TEXT:START -->"
+    SEO_END = "<!-- SEO-TEXT:END -->"
+    for s in SERVICES:
+        page = ROOT / s["path"]
+        text = read(page)
+        text = text.replace("서울특별시 서초구 방배천로2안길 27, 3층(방배동, 현성)", "서울특별시 서초구 방배천로2안길 27, 3층(방배동)")
+        price_txt = html.escape(s["price"]["note"]) if s.get("price") else "업종·목표·진행 범위에 따라 맞춤 견적을 안내하며, 부가세는 별도입니다. 30초 무료 진단을 남기시면 바로 안내해 드립니다."
+        rel_posts = [p for p in posts if s["short"] in p.get("primary", "") or s["short"] in " ".join(p.get("cats", []))]
+        for p in posts:
+            if p not in rel_posts and len(rel_posts) < 3:
+                rel_posts.append(p)
+        rel_posts = rel_posts[:3]
+        col_links = "".join(
+            f'<li style="margin:6px 0;"><a href="../columns/{html.escape(p["slug"])}.html" style="color:#1D6FE8;font-weight:700;text-decoration:none;">{html.escape(p["title"])} →</a></li>'
+            for p in rel_posts
+        )
+        block = f"""{SEO_START}
+  <section style="padding:36px 0 12px;border-top:1px solid #E4EAF3;background:#F8FAFD;">
+    <div class="wrap" style="max-width:860px;">
+      <div style="background:#fff;border:1px solid #E4EAF3;border-radius:16px;padding:24px;margin-bottom:18px;">
+        <h2 style="font-size:18px;font-weight:800;color:#0B1F3A;margin:0 0 10px;">{html.escape(s['name'])} 비용 및 진행 안내</h2>
+        <p style="font-size:14.5px;line-height:1.7;color:#2A394D;margin:0 0 8px;">{html.escape(s['description'])}</p>
+        <p style="font-size:14px;font-weight:700;color:#1558BE;margin:0;">비용 기준: {price_txt}</p>
+      </div>
+      <div style="background:#fff;border:1px solid #E4EAF3;border-radius:16px;padding:24px;margin-bottom:18px;">
+        <h2 style="font-size:18px;font-weight:800;color:#0B1F3A;margin:0 0 12px;">자주 묻는 질문</h2>
+        <dl style="margin:0;display:grid;gap:12px;">
+          <div>
+            <dt style="font-size:14.5px;font-weight:800;color:#0B1F3A;">Q. {html.escape(s['name'])} 비용은 얼마인가요?</dt>
+            <dd style="margin:4px 0 0;font-size:14px;line-height:1.65;color:#47586E;">{price_txt}</dd>
+          </div>
+          <div>
+            <dt style="font-size:14.5px;font-weight:800;color:#0B1F3A;">Q. {html.escape(s['name'])} 진행 시 어떤 점이 포함되나요?</dt>
+            <dd style="margin:4px 0 0;font-size:14px;line-height:1.65;color:#47586E;">{html.escape(s['description'])}</dd>
+          </div>
+          <div>
+            <dt style="font-size:14.5px;font-weight:800;color:#0B1F3A;">Q. 지방 매장이나 소규모 브랜드도 진행 가능한가요?</dt>
+            <dd style="margin:4px 0 0;font-size:14px;line-height:1.65;color:#47586E;">모든 기획·운영·상담 과정이 온라인으로 진행되므로 전국 어디서나 진행할 수 있습니다.</dd>
+          </div>
+        </dl>
+      </div>
+      <div style="background:#fff;border:1px solid #E4EAF3;border-radius:16px;padding:22px 24px;">
+        <h2 style="font-size:17px;font-weight:800;color:#0B1F3A;margin:0 0 10px;">함께 읽으면 좋은 점프애드 칼럼</h2>
+        <ul style="margin:0;padding-left:18px;font-size:14px;">{col_links}</ul>
+      </div>
+    </div>
+  </section>
+  {SEO_END}"""
+        pat = re.compile(re.escape(SEO_START) + r".*?" + re.escape(SEO_END), re.S)
+        if pat.search(text):
+            new = pat.sub(lambda _m: block, text, count=1)
+        elif '<section class="pd-foot">' in text:
+            new = text.replace('<section class="pd-foot">', block + '\n\n  <section class="pd-foot">', 1)
+        else:
+            new = text
+        w.text(page, new, s["path"])
+
+
 def build(check: bool = False) -> list[str]:
     w = Writer(check)
     posts = load_posts()
@@ -1192,6 +1288,8 @@ def build(check: bool = False) -> list[str]:
     build_icons(w)
     print("head 아이콘 링크")
     sync_head(w)
+    print("상세페이지 SEO 텍스트 · 내부링크")
+    sync_service_pages(w, posts)
     print("구조화 데이터")
     build_index_jsonld(w)
     build_service_jsonld(w)
