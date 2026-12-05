@@ -76,6 +76,9 @@ def org_ref() -> dict:
         "url": SITE,
         "logo": {"@type": "ImageObject", "url": SITE + "logo-512.png",
                  "width": 512, "height": 512},
+        "image": {"@type": "ImageObject", "url": SITE + "og-image.png",
+                  "width": 1200, "height": 630},
+        "priceRange": "₩₩",
         "telephone": ORG["telephone"],
         "email": ORG["email"],
         "address": {
