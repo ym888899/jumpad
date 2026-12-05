@@ -33,6 +33,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.woff2">
 <!-- 플레이스 상세 이미지 + 이미지 위 클릭 연동 스타일 -->
 <link rel="stylesheet" href="assets/services/place-detail.css">
+<link rel="stylesheet" href="assets/services/service-detail.css">
 <meta name="format-detection" content="telephone=no">
 
 <!-- Open Graph / SNS 공유 -->
@@ -1746,11 +1747,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal d1" type="button" data-svc="store" data-cats="commerce">
-        <!-- ▼ 쇼핑몰 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
-             <img src="assets/services/store-thumb.webp" alt="쇼핑몰" width="1200" height="750" loading="lazy" decoding="async">
-             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
-        <span class="svc-thumb is-empty">
-          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        <span class="svc-thumb">
+          <img src="assets/services/store-thumb.webp" alt="쇼핑몰 마케팅 — 검색에서 보이고, 리뷰 보고 사는 상품" width="1200" height="750" loading="lazy" decoding="async">
         </span>
         <span class="svc-body">
           <span class="svc-head"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg></span><span class="svc-title">쇼핑몰</span></span>
@@ -1760,11 +1758,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal d2" type="button" data-svc="review" data-cats="store commerce">
-        <!-- ▼ 리뷰 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
-             <img src="assets/services/review-thumb.webp" alt="리뷰" width="1200" height="750" loading="lazy" decoding="async">
-             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
-        <span class="svc-thumb is-empty">
-          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        <span class="svc-thumb">
+          <img src="assets/services/review-thumb.webp" alt="리뷰 마케팅 — 리뷰가 쌓이면, 손님이 먼저 고릅니다" width="1200" height="750" loading="lazy" decoding="async">
         </span>
         <span class="svc-body">
           <span class="svc-head"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span><span class="svc-title">리뷰</span></span>
@@ -1774,11 +1769,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal" type="button" data-svc="press" data-cats="brand">
-        <!-- ▼ 언론홍보 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
-             <img src="assets/services/press-thumb.webp" alt="언론홍보" width="1200" height="750" loading="lazy" decoding="async">
-             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
-        <span class="svc-thumb is-empty">
-          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        <span class="svc-thumb">
+          <img src="assets/services/press-thumb.webp" alt="언론홍보 — 우리 회사 소식을, 기사로 검색되게" width="1200" height="750" loading="lazy" decoding="async">
         </span>
         <span class="svc-body">
           <span class="svc-head"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-news"/></svg></span><span class="svc-title">언론홍보</span></span>
@@ -1788,11 +1780,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal d1" type="button" data-svc="blog" data-cats="brand commerce">
-        <!-- ▼ 블로그 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
-             <img src="assets/services/blog-thumb.webp" alt="블로그" width="1200" height="750" loading="lazy" decoding="async">
-             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
-        <span class="svc-thumb is-empty">
-          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        <span class="svc-thumb">
+          <img src="assets/services/blog-thumb.webp" alt="블로그 마케팅 — 검색하면 나오는 글, 들어오고 싶은 블로그" width="1200" height="750" loading="lazy" decoding="async">
         </span>
         <span class="svc-body">
           <span class="svc-head"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><span class="svc-title">블로그</span></span>
@@ -1802,11 +1791,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal d2" type="button" data-svc="momcafe" data-cats="store">
-        <!-- ▼ 카페 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
-             <img src="assets/services/momcafe-thumb.webp" alt="카페" width="1200" height="750" loading="lazy" decoding="async">
-             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
-        <span class="svc-thumb is-empty">
-          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        <span class="svc-thumb">
+          <img src="assets/services/momcafe-thumb.webp" alt="카페 바이럴 — 검색보다 먼저 보는 곳, 카페에서 알려지게" width="1200" height="750" loading="lazy" decoding="async">
         </span>
         <span class="svc-body">
           <span class="svc-head"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="svc-title">카페</span></span>
@@ -1816,11 +1802,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal d3" type="button" data-svc="danggeun" data-cats="store">
-        <!-- ▼ 당근 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
-             <img src="assets/services/danggeun-thumb.webp" alt="당근" width="1200" height="750" loading="lazy" decoding="async">
-             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
-        <span class="svc-thumb is-empty">
-          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        <span class="svc-thumb">
+          <img src="assets/services/danggeun-thumb.webp" alt="당근 마케팅 — 우리 동네 이웃에게, 가게 이야기가 당게" width="1200" height="750" loading="lazy" decoding="async">
         </span>
         <span class="svc-body">
           <span class="svc-head"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="svc-title">당근</span></span>
@@ -1830,11 +1813,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal d3" type="button" data-svc="video" data-cats="brand">
-        <!-- ▼ 영상 제작 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
-             <img src="assets/services/video-thumb.webp" alt="영상 제작" width="1200" height="750" loading="lazy" decoding="async">
-             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
-        <span class="svc-thumb is-empty">
-          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        <span class="svc-thumb">
+          <img src="assets/services/video-thumb.webp" alt="영상 제작 — 스크롤을 멈추게 하는 세로형 홍보 영상" width="1200" height="750" loading="lazy" decoding="async">
         </span>
         <span class="svc-body">
           <span class="svc-head"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg></span><span class="svc-title">영상 제작</span></span>
@@ -1844,11 +1824,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal" type="button" data-svc="web" data-cats="brand commerce">
-        <!-- ▼ 웹사이트 제작 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
-             <img src="assets/services/web-thumb.webp" alt="웹사이트 제작" width="1200" height="750" loading="lazy" decoding="async">
-             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
-        <span class="svc-thumb is-empty">
-          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        <span class="svc-thumb">
+          <img src="assets/services/web-thumb.webp" alt="웹사이트 제작 — 보기 좋은 사이트보다, 문의가 들어오는 사이트" width="1200" height="750" loading="lazy" decoding="async">
         </span>
         <span class="svc-body">
           <span class="svc-head"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span><span class="svc-title">웹사이트 제작</span></span>
@@ -2395,14 +2372,14 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <div class="f-col">
           <h4>SERVICE</h4>
           <a href="services/place.html">플레이스</a>
-          <a href="#services">쇼핑몰</a>
-          <a href="#services">리뷰</a>
-          <a href="#services">언론홍보</a>
-          <a href="#services">블로그</a>
-          <a href="#services">카페</a>
-          <a href="#services">당근</a>
-          <a href="#services">영상 제작</a>
-          <a href="#services">웹사이트 제작</a>
+          <a href="services/store.html">쇼핑몰</a>
+          <a href="services/review.html">리뷰</a>
+          <a href="services/press.html">언론홍보</a>
+          <a href="services/blog.html">블로그</a>
+          <a href="services/momcafe.html">카페</a>
+          <a href="services/danggeun.html">당근</a>
+          <a href="services/video.html">영상 제작</a>
+          <a href="services/web.html">웹사이트 제작</a>
         </div>
         <div class="f-col">
           <h4>COMPANY</h4>
@@ -3169,7 +3146,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   }
 
   function svcModal(key){
-    if(key === 'place'){ placeModal(); return; }
+    if(SVC_DETAILS[key]){ svcDetailModal(key); return; }
     var d = SERVICES[key];
     if(!d) return;
     var html = '<div class="m-eyebrow">' + d.kicker + '</div>'
@@ -3190,38 +3167,133 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     openModal(html, '점프애드 서비스');
   }
 
-  /* ---------- 플레이스 상세페이지(이미지 + 이미지 속 버튼 연동) ---------- */
-  var PLACE_DETAIL_IMGS = [
-    { src: 'assets/services/place-detail-01.webp', w: 1000, h: 1616, alt: '플레이스 마케팅 상세 1 — 검색하면 보이고, 보이면 찾아오는 매장' },
-    { src: 'assets/services/place-detail-02.webp', w: 1000, h: 2751, alt: '플레이스 마케팅 상세 2 — 플레이스를 움직이는 4가지 상품(트래픽·블로그·영수증 리뷰·예약자 리뷰)' },
-    { src: 'assets/services/place-detail-03.webp', w: 1000, h: 2927, alt: '플레이스 마케팅 상세 3 — 영수증·예약자 리뷰 비교, 성과 예시, 무료 진단 안내' }
-  ];
+  /* ---------- 상품 상세페이지(이미지 + 이미지 속 버튼 연동) ---------- */
+  /* 2~9번 상품은 index.html 카드 클릭 → 이 모달에서 상세 이미지 3장을 보여주고,
+     마지막 이미지에 그려진 버튼(진단·카카오톡·연락처) 자리에 투명 링크를 얹습니다.
+     좌표는 assets/services/service-detail.css 의 .sd-* 값입니다. */
+  var SVC_DETAILS = {
+    place: {
+      label: '플레이스',
+      page: 'services/place.html',
+      btn1: '30초 무료 진단 받기',
+      imgs: [
+        { src: 'assets/services/place-detail-01.webp', w: 1000, h: 1616, alt: '플레이스 마케팅 상세 1 — 검색하면 보이고, 보이면 찾아오는 매장' },
+        { src: 'assets/services/place-detail-02.webp', w: 1000, h: 2751, alt: '플레이스 마케팅 상세 2 — 플레이스를 움직이는 4가지 상품(트래픽·블로그·영수증 리뷰·예약자 리뷰)' },
+        { src: 'assets/services/place-detail-03.webp', w: 1000, h: 2927, alt: '플레이스 마케팅 상세 3 — 영수증·예약자 리뷰 비교, 성과 예시, 무료 진단 안내' }
+      ]
+    },
+    store: {
+      label: '쇼핑몰',
+      page: 'services/store.html',
+      btn1: '30초 무료 진단 받기',
+      imgs: [
+        { src: 'assets/services/store-detail-01.webp', w: 1000, h: 1638, alt: '쇼핑몰 마케팅 상세 1 — 검색에서 보이고, 리뷰 보고 사는 상품' },
+        { src: 'assets/services/store-detail-02.webp', w: 1000, h: 2963, alt: '쇼핑몰 마케팅 상세 2 — 채널별 운영: 스마트스토어·쿠팡·에이블리·오늘의집의 트래픽과 리뷰' },
+        { src: 'assets/services/store-detail-03.webp', w: 1000, h: 2959, alt: '쇼핑몰 마케팅 상세 3 — 포토 리뷰·구매 전환 사례, 성과 지표, 무료 진단 안내' }
+      ]
+    },
+    review: {
+      label: '리뷰',
+      page: 'services/review.html',
+      btn1: '30초 무료 진단 받기',
+      imgs: [
+        { src: 'assets/services/review-detail-01.webp', w: 1000, h: 3086, alt: '리뷰 마케팅 상세 1 — 리뷰가 쌓이면, 손님이 먼저 고릅니다' },
+        { src: 'assets/services/review-detail-02.webp', w: 1000, h: 2507, alt: '리뷰 마케팅 상세 2 — 채널별 리뷰 상품: 스마트스토어 3번 · 쿠팡 4번 · 에이블리 5번 · 오늘의집 6번' },
+        { src: 'assets/services/review-detail-03.webp', w: 1000, h: 2960, alt: '리뷰 마케팅 상세 3 — 리뷰 증가·구매 전환 사례, 성과 지표, 무료 진단 안내' }
+      ]
+    },
+    press: {
+      label: '언론홍보',
+      page: 'services/press.html',
+      btn1: '언론홍보 상담 신청',
+      imgs: [
+        { src: 'assets/services/press-detail-01.webp', w: 1000, h: 2451, alt: '언론홍보 상세 1 — 우리 회사 소식을, 기사로 검색되게' },
+        { src: 'assets/services/press-detail-02.webp', w: 1000, h: 2223, alt: '언론홍보 상세 2 — 진행 과정: 보도자료 작성·언론사 선정·검수 요청·송출·키워드 검색 노출' },
+        { src: 'assets/services/press-detail-03.webp', w: 1000, h: 1804, alt: '언론홍보 상세 3 — 기사 게재 사례, 성과 지표, 상담 신청 안내' }
+      ]
+    },
+    blog: {
+      label: '블로그',
+      page: 'services/blog.html',
+      btn1: '블로그 상담 신청',
+      imgs: [
+        { src: 'assets/services/blog-detail-01.webp', w: 1000, h: 1680, alt: '블로그 마케팅 상세 1 — 검색하면 나오는 글, 들어오고 싶은 블로그' },
+        { src: 'assets/services/blog-detail-02.webp', w: 1000, h: 2483, alt: '블로그 마케팅 상세 2 — 블로그 3가지 상품: 스킨 제작·기자단·네이버 통합 월보장' },
+        { src: 'assets/services/blog-detail-03.webp', w: 1000, h: 2084, alt: '블로그 마케팅 상세 3 — 노출·유입 사례, 성과 지표, 상담 신청 안내' }
+      ]
+    },
+    momcafe: {
+      label: '카페 바이럴',
+      page: 'services/momcafe.html',
+      btn1: '카페 바이럴 상담 신청',
+      imgs: [
+        { src: 'assets/services/momcafe-detail-01.webp', w: 1000, h: 2466, alt: '카페 바이럴 상세 1 — 검색보다 먼저 보는 곳, 카페에서 알려지게' },
+        { src: 'assets/services/momcafe-detail-02.webp', w: 1000, h: 3092, alt: '카페 바이럴 상세 2 — 카페 2가지 상품 구성과 가격, 진행 과정·일정' },
+        { src: 'assets/services/momcafe-detail-03.webp', w: 1000, h: 2004, alt: '카페 바이럴 상세 3 — 카페 게시 사례, 성과 지표, 상담 신청 안내' }
+      ]
+    },
+    danggeun: {
+      label: '당근',
+      page: 'services/danggeun.html',
+      btn1: '당근 마케팅 상담 신청',
+      imgs: [
+        { src: 'assets/services/danggeun-detail-01.webp', w: 1000, h: 1679, alt: '당근 마케팅 상세 1 — 우리 동네 이웃에게, 가게 이야기가 당게' },
+        { src: 'assets/services/danggeun-detail-02.webp', w: 1000, h: 2569, alt: '당근 마케팅 상세 2 — 당근 3가지 상품: 동네생활 글 배포·일반 후기·인증 후기' },
+        { src: 'assets/services/danggeun-detail-03.webp', w: 1000, h: 2869, alt: '당근 마케팅 상세 3 — 동네 노출 사례, 성과 지표, 상담 신청 안내' }
+      ]
+    },
+    video: {
+      label: '영상 제작',
+      page: 'services/video.html',
+      btn1: '영상 제작 상담 신청',
+      imgs: [
+        { src: 'assets/services/video-detail-01.webp', w: 1000, h: 1722, alt: '영상 제작 상세 1 — 스크롤을 멈추게 하는 세로형 홍보 영상' },
+        { src: 'assets/services/video-detail-02.webp', w: 1000, h: 2270, alt: '영상 제작 상세 2 — 모든 영상에 기본 포함되는 항목: 세로형 영상·컷 편집·자막·음악·썸네일' },
+        { src: 'assets/services/video-detail-03.webp', w: 1000, h: 1303, alt: '영상 제작 상세 3 — 영상 제작 사례와 상담 신청 안내' }
+      ]
+    },
+    web: {
+      label: '웹사이트 제작',
+      page: 'services/web.html',
+      btn1: '웹사이트 제작 상담 신청',
+      imgs: [
+        { src: 'assets/services/web-detail-01.webp', w: 1000, h: 1629, alt: '웹사이트 제작 상세 1 — 보기 좋은 사이트보다, 문의가 들어오는 사이트' },
+        { src: 'assets/services/web-detail-02.webp', w: 1000, h: 2444, alt: '웹사이트 제작 상세 2 — 목적별 사이트 3종: 랜딩페이지·브랜드 사이트·스토어 페이지' },
+        { src: 'assets/services/web-detail-03.webp', w: 1000, h: 1861, alt: '웹사이트 제작 상세 3 — 제작 사례, 성과 지표, 상담 신청 안내' }
+      ]
+    }
+  };
 
-  function placeDetailHTML(){
-    var shots = PLACE_DETAIL_IMGS.map(function(im, i){
+  function detailHTML(key){
+    var d = SVC_DETAILS[key];
+    if(!d) return '';
+    var shots = d.imgs.map(function(im, i){
       var html = '<figure class="pl-shot">'
         + '<img src="' + im.src + '" alt="' + esc(im.alt) + '" width="' + im.w + '" height="' + im.h + '" loading="lazy" decoding="async">';
-      if(i === PLACE_DETAIL_IMGS.length - 1){
-        html += '<a class="pl-hit pl-hit-diag" href="#diagnosis" data-pl-diag aria-label="30초 무료 진단 받기"><span>30초 무료 진단 받기</span></a>'
+      if(i === d.imgs.length - 1){
+        html += '<a class="pl-hit pl-hit-diag" href="#diagnosis" data-pl-diag="' + key + '" aria-label="' + esc(d.btn1) + '"><span>' + esc(d.btn1) + '</span></a>'
           + '<a class="pl-hit pl-hit-kakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener" aria-label="카카오톡 상담 · ID poxo"><span>카카오톡 상담 · ID poxo</span></a>'
           + '<a class="pl-hit pl-hit-tel" href="tel:01098567234" aria-label="전화 상담 010-9856-7234"><span>010-9856-7234</span></a>';
       }
       return html + '</figure>';
     }).join('');
-    return '<div class="pl-detail">' + shots + '</div>';
+    var cls = 'pl-detail' + (key === 'place' ? '' : ' sd-' + key);
+    return '<div class="' + cls + '">' + shots + '</div>';
   }
 
-  function placeModal(){
-    var d = SERVICES.place;
-    var html = '<div class="m-eyebrow">' + d.kicker + ' · 플레이스 상세페이지</div>'
+  function svcDetailModal(key){
+    var d = SERVICES[key];
+    var det = SVC_DETAILS[key];
+    if(!d || !det) return;
+    var html = '<div class="m-eyebrow">' + d.kicker + ' · ' + det.label + ' 상세페이지</div>'
       + '<h2 class="m-title" id="modalTitle">' + d.title + '</h2>'
       + '<p class="m-lead">' + d.lead + '</p>'
       + '<div class="m-meta">' + d.meta.map(function(m){ return '<span>' + m + '</span>'; }).join('') + '</div>'
-      + '<a class="m-page" href="services/place.html">상세페이지 전체 화면으로 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>'
-      + placeDetailHTML()
+      + '<a class="m-page" href="' + det.page + '">상세페이지 전체 화면으로 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>'
+      + detailHTML(key)
       + '<p class="m-note">' + d.note + '</p>'
       + '<div class="m-cta">'
-      + '<button class="btn btn-primary" type="button" data-pl-diag>30초 무료 진단 받기</button>'
+      + '<button class="btn btn-primary" type="button" data-pl-diag="' + key + '">30초 무료 진단 받기</button>'
       + '<a class="btn btn-kakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener">카톡 상담</a>'
       + '</div>';
     openModal(html, '점프애드 서비스');
@@ -3247,7 +3319,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     var t = e.target && e.target.closest ? e.target.closest('[data-pl-diag]') : null;
     if(!t) return;
     e.preventDefault();
-    gotoDiagnosis('place');
+    gotoDiagnosis(t.getAttribute('data-pl-diag') || 'place');
   });
 
   function inquire(key){

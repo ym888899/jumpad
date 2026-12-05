@@ -40,6 +40,14 @@ LATEST_END = "<!-- LATEST:END -->"
 # 칼럼과 별개로 사이트맵에 계속 남겨야 하는 자체 페이지 (경로, lastmod, changefreq, priority)
 STATIC_PAGES = [
     ("services/place.html", "2026-12-05", "monthly", "0.9"),
+    ("services/store.html", "2026-12-05", "monthly", "0.9"),
+    ("services/review.html", "2026-12-05", "monthly", "0.9"),
+    ("services/press.html", "2026-12-05", "monthly", "0.9"),
+    ("services/blog.html", "2026-12-05", "monthly", "0.9"),
+    ("services/momcafe.html", "2026-12-05", "monthly", "0.9"),
+    ("services/danggeun.html", "2026-12-05", "monthly", "0.9"),
+    ("services/video.html", "2026-12-05", "monthly", "0.9"),
+    ("services/web.html", "2026-12-05", "monthly", "0.9"),
 ]
 
 

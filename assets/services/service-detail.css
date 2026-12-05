@@ -1,0 +1,100 @@
+/* ===================================================================
+   점프애드 — 상품 상세페이지(이미지) + 이미지 위 버튼 클릭 연동
+   · 2~9번 상품 공통: 상세 이미지 3장을 세로로 잇고, 마지막 이미지에
+     그려진 버튼(무료 진단 / 카카오톡 상담 / 연락처) 자리에 투명 링크를 얹습니다.
+   · 좌표는 각 상품의 *-detail-03.webp 원본 픽셀을 측정해 퍼센트로 환산한 값입니다.
+     (좌측 17.5% · 폭 65% 공통, 세로 위치만 상품별로 다릅니다)
+   · 원본 이미지를 교체하면 아래 .sd-* 값만 새 좌표로 고치면 됩니다.
+   =================================================================== */
+.pl-detail{
+  display:block;
+  max-width:1000px;
+  margin:0 auto;
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 24px 60px -46px rgba(11,31,58,.55);
+}
+.pl-shot{ position:relative; display:block; margin:0; line-height:0; background:#fff; }
+.pl-shot img{ display:block; width:100%; height:auto; }
+.pl-shot + .pl-shot{ border-top:1px solid #EDF2F9; }
+
+/* 이미지 위 투명 클릭 영역 -------------------------------------------- */
+.pl-hit{
+  position:absolute;
+  display:block;
+  border-radius:12px;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:box-shadow .18s ease, background-color .18s ease;
+}
+.pl-hit > span{
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  white-space:nowrap; clip-path:inset(50%);
+}
+.pl-hit:hover,
+.pl-hit:focus-visible{
+  background-color:rgba(76,195,255,.10);
+  box-shadow:0 0 0 3px rgba(76,195,255,.85);
+  outline:none;
+}
+.pl-hit:active{ background-color:rgba(29,111,232,.16); }
+
+/* 상품별 좌표 --------------------------------------------------------- */
+.pl-detail.sd-store .pl-hit-diag{ left:17.5%; top:82.46%; width:65%; height:3.24%; border-radius:14px; }
+.pl-detail.sd-store .pl-hit-kakao{ left:17.5%; top:86.21%; width:65%; height:2.94%; border-radius:14px; }
+.pl-detail.sd-store .pl-hit-tel{ left:24%; top:89.4%; width:52%; height:3.1%; }
+.pl-detail.sd-review .pl-hit-diag{ left:17.5%; top:82.47%; width:65%; height:3.24%; border-radius:14px; }
+.pl-detail.sd-review .pl-hit-kakao{ left:17.5%; top:86.22%; width:65%; height:2.94%; border-radius:14px; }
+.pl-detail.sd-review .pl-hit-tel{ left:24%; top:89.4%; width:52%; height:3.1%; }
+.pl-detail.sd-press .pl-hit-diag{ left:17.5%; top:71.12%; width:65%; height:5.32%; border-radius:14px; }
+.pl-detail.sd-press .pl-hit-kakao{ left:17.5%; top:77.27%; width:65%; height:4.82%; border-radius:14px; }
+.pl-detail.sd-press .pl-hit-tel{ left:24%; top:83.67%; width:52%; height:3.1%; }
+.pl-detail.sd-blog .pl-hit-diag{ left:17.5%; top:75.0%; width:65%; height:4.61%; border-radius:14px; }
+.pl-detail.sd-blog .pl-hit-kakao{ left:17.5%; top:80.28%; width:65%; height:4.22%; border-radius:14px; }
+.pl-detail.sd-blog .pl-hit-tel{ left:24%; top:85.58%; width:52%; height:3.1%; }
+.pl-detail.sd-momcafe .pl-hit-diag{ left:17.5%; top:74.0%; width:65%; height:4.79%; border-radius:14px; }
+.pl-detail.sd-momcafe .pl-hit-kakao{ left:17.5%; top:79.54%; width:65%; height:4.34%; border-radius:14px; }
+.pl-detail.sd-momcafe .pl-hit-tel{ left:24%; top:85.08%; width:52%; height:3.1%; }
+.pl-detail.sd-danggeun .pl-hit-diag{ left:17.5%; top:81.88%; width:65%; height:3.35%; border-radius:14px; }
+.pl-detail.sd-danggeun .pl-hit-kakao{ left:17.5%; top:85.71%; width:65%; height:3.07%; border-radius:14px; }
+.pl-detail.sd-danggeun .pl-hit-tel{ left:24%; top:89.08%; width:52%; height:3.1%; }
+.pl-detail.sd-video .pl-hit-diag{ left:17.5%; top:60.17%; width:65%; height:7.37%; border-radius:14px; }
+.pl-detail.sd-video .pl-hit-kakao{ left:17.5%; top:68.61%; width:65%; height:6.75%; border-radius:14px; }
+.pl-detail.sd-video .pl-hit-tel{ left:24%; top:78.14%; width:52%; height:3.1%; }
+.pl-detail.sd-web .pl-hit-diag{ left:17.5%; top:72.06%; width:65%; height:5.16%; border-radius:14px; }
+.pl-detail.sd-web .pl-hit-kakao{ left:17.5%; top:78.02%; width:65%; height:4.67%; border-radius:14px; }
+.pl-detail.sd-web .pl-hit-tel{ left:24%; top:84.17%; width:52%; height:3.1%; }
+
+@media(max-width:640px){
+  .pl-detail{ border-radius:0; box-shadow:none; }
+  /* 손가락 터치 영역을 조금 넓힙니다 (시각 위치는 그대로) */
+  .pl-detail.sd-store .pl-hit-diag,
+  .pl-detail.sd-store .pl-hit-kakao{ left:15%; width:70%; }
+  .pl-detail.sd-store .pl-hit-tel{ left:18%; width:64%; }
+  .pl-detail.sd-review .pl-hit-diag,
+  .pl-detail.sd-review .pl-hit-kakao{ left:15%; width:70%; }
+  .pl-detail.sd-review .pl-hit-tel{ left:18%; width:64%; }
+  .pl-detail.sd-press .pl-hit-diag,
+  .pl-detail.sd-press .pl-hit-kakao{ left:15%; width:70%; }
+  .pl-detail.sd-press .pl-hit-tel{ left:18%; width:64%; }
+  .pl-detail.sd-blog .pl-hit-diag,
+  .pl-detail.sd-blog .pl-hit-kakao{ left:15%; width:70%; }
+  .pl-detail.sd-blog .pl-hit-tel{ left:18%; width:64%; }
+  .pl-detail.sd-momcafe .pl-hit-diag,
+  .pl-detail.sd-momcafe .pl-hit-kakao{ left:15%; width:70%; }
+  .pl-detail.sd-momcafe .pl-hit-tel{ left:18%; width:64%; }
+  .pl-detail.sd-danggeun .pl-hit-diag,
+  .pl-detail.sd-danggeun .pl-hit-kakao{ left:15%; width:70%; }
+  .pl-detail.sd-danggeun .pl-hit-tel{ left:18%; width:64%; }
+  .pl-detail.sd-video .pl-hit-diag,
+  .pl-detail.sd-video .pl-hit-kakao{ left:15%; width:70%; }
+  .pl-detail.sd-video .pl-hit-tel{ left:18%; width:64%; }
+  .pl-detail.sd-web .pl-hit-diag,
+  .pl-detail.sd-web .pl-hit-kakao{ left:15%; width:70%; }
+  .pl-detail.sd-web .pl-hit-tel{ left:18%; width:64%; }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .pl-hit{ transition:none; }
+}
