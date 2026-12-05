@@ -1022,6 +1022,21 @@ def validate() -> list[str]:
     sm = read(ROOT / "sitemap.xml") if (ROOT / "sitemap.xml").exists() else ""
     if "sent.html" in sm:
         problems.append("sitemap.xml 에 sent.html 포함")
+
+    # 페이지 메타·구조화 데이터가 SERVICES 표와 어긋나지 않는지 (상품 추가·수정 시 자동 점검)
+    locs = set(re.findall(r"<loc>([^<]+)</loc>", sm))
+    expected = {r[0] for r in sitemap_rows(load_posts())}
+    for missing in sorted(expected - locs):
+        problems.append(f"sitemap.xml 누락: {missing}")
+    for s in SERVICES:
+        text = read(ROOT / s["path"])
+        if f'property="og:image" content="{SITE}{s["image"]}"' not in text:
+            problems.append(f"{s['path']}: og:image 가 {s['image']} 가 아님")
+        if f'<link rel="canonical" href="{s["url"]}">' not in text:
+            problems.append(f"{s['path']}: canonical 불일치")
+        if s["name"] not in text:
+            problems.append(f"{s['path']}: 상품명 '{s['name']}' 누락")
+
     sent = read(ROOT / "sent.html")
     if not re.search(r'name="robots" content="noindex', sent):
         problems.append("sent.html: noindex 누락")
