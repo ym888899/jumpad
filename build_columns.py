@@ -158,11 +158,12 @@ def date_dot(date: str) -> str:
 
 
 def index_card(p: dict, idx: int) -> str:
+    alt = p.get("image_alt") or p["title"]
+    w = int(p.get("image_w") or IMAGE_W)
+    h = int(p.get("image_h") or IMAGE_H)
     return f"""        <a class="news-card reveal" href="{SITE}columns/{esc(p['slug'])}.html">
-          <span class="{thumb_class('news-thumb', p.get('thumb'))}">
-            <span class="news-cat">{esc(p['primary'])}</span>
-            <span class="news-hook">{hook_html(p['hook'])}</span>
-            <span class="news-num">{idx:02d}</span>
+          <span class="news-thumb">
+            <img class="news-thumb-img" src="{esc(post_image(p))}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">
           </span>
           <span class="news-body">
             <span class="news-title">{esc(p['title'])}</span>

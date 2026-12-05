@@ -19,7 +19,7 @@
       상호 점프애드 / 사업자명 (주)더제이엠그룹 / 대표 이정목
       사업자등록번호 352-87-00902
       통신판매업신고 제2026-서울서초-2319호
-      서울특별시 서초구 방배천로2안길 27, 3층(방배동, 현성)
+      서울특별시 서초구 방배천로2안길 27, 3층(방배동)
       전화 010-9856-7234 / 이메일 lym7234@jmgroup.kr
       카카오톡 오픈채팅 https://open.kakao.com/o/ssTyF4Ti
   · 정적 사이트이므로 문의 폼은 서버로 전송하지 않습니다.
@@ -102,7 +102,7 @@
       },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "방배천로2안길 27, 3층(방배동, 현성)",
+        "streetAddress": "방배천로2안길 27, 3층(방배동)",
         "addressLocality": "서울특별시 서초구",
         "addressRegion": "서울특별시",
         "postalCode": "06692",
@@ -760,44 +760,6 @@
       }
     },
     {
-      "@type": "FAQPage",
-      "@id": "https://jumpad.kr/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "광고 대행 비용은 어떻게 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "업종과 상권, 목표(노출·문의·매출)와 필요한 채널에 따라 달라집니다. 상담 후 진행 범위와 예산을 정리한 제안서를 드리며, 상담과 견적은 무료입니다. 광고비는 대행비와 별도로 집행됩니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "계약 기간이 정해져 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "계약 기간은 1~30일 내외로 유연하게 진행합니다. 상품과 캠페인에 따라 기간은 상담으로 조정하고, 언론홍보와 영상 제작은 건별로 진행합니다. 중도에 채널을 줄이거나 바꾸는 것도 상담으로 조정합니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "효과는 언제부터 볼 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "상품에 따라 7일 내외부터 초기 지표를 확인할 수 있으나, 업종·경쟁 상황에 따라 차이가 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직입니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "지방이나 소규모 매장도 진행할 수 있나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "모든 과정을 온라인으로 진행하므로 전국 어디서나 가능합니다. 상권 분석은 지역 데이터를 기준으로 진행하며, 매장 방문 촬영이 필요할 때는 별도로 협의합니다."
-          }
-        }
-      ]
-    },
-    {
       "@type": "VideoObject",
       "@id": "https://jumpad.kr/#intro-video",
       "name": "점프애드 15초 소개 영상",
@@ -1011,6 +973,19 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 }
 .mobile-nav a span{ font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--muted-2); }
 .mobile-nav .btn{ margin-top:16px; }
+.mobile-nav a.btn-primary{
+  justify-content:center; border-bottom:none;
+  color:#fff; font-weight:800; letter-spacing:-.01em;
+  background:linear-gradient(135deg, #2578F0 0%, #145AD4 55%, #0D47B5 100%);
+  box-shadow:0 12px 26px -10px rgba(29,111,232,.65), inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s;
+}
+.mobile-nav a.btn-primary:hover,
+.mobile-nav a.btn-primary:active{
+  transform:translateY(-1px);
+  filter:brightness(1.06);
+  box-shadow:0 16px 32px -10px rgba(29,111,232,.78), inset 0 1px 0 rgba(255,255,255,.35);
+}
 
 /* ===== 4. 히어로 ===== */
 .hero{
@@ -1429,6 +1404,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .kpi i{ display:block; margin-top:3px; font-style:normal; font-size:10px; font-weight:700; color:#4CC3FF; }
 .perf-body{ position:relative; display:grid; gap:18px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.1); }
 @media(min-width:900px){ .perf-body{ grid-template-columns:1.55fr .85fr; gap:24px; } }
+.perf-body.perf-body-single{ grid-template-columns:1fr; margin-top:0; padding-top:0; border-top:none; }
+.chan-grid{ display:grid; gap:12px 24px; margin-top:16px; }
+@media(min-width:900px){ .chan-grid{ grid-template-columns:repeat(3,1fr); } }
 .chart-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .chart-head strong{ font-size:11.5px; font-weight:800; color:rgba(255,255,255,.8); }
 .legend{ display:flex; gap:10px; font-size:10px; font-weight:700; color:rgba(255,255,255,.5); }
@@ -1511,16 +1489,17 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 }
 .news-card:hover, .news-card:focus-visible{ transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:#C9DCF8; }
 .news-thumb{
-  position:relative; aspect-ratio:16/10; padding:14px;
-  display:flex; flex-direction:column; justify-content:space-between;
-  background:linear-gradient(150deg,#12305A,#0B1F3A 60%,#0A2B4F);
+  position:relative; aspect-ratio:16/9; padding:0;
+  display:block;
+  background:#0B1F3A;
   color:#fff; overflow:hidden;
 }
-.news-thumb::after{
-  content:""; position:absolute; right:-30px; bottom:-46px; width:150px; height:150px;
-  border-radius:50%; border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 0 0 22px rgba(255,255,255,.05), 0 0 0 46px rgba(255,255,255,.035);
+.news-thumb-img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .35s var(--ease);
 }
+.news-card:hover .news-thumb-img{ transform:scale(1.03); }
+.news-thumb::after{ display:none; }
 .news-thumb.v2{ background:linear-gradient(150deg,#1650B8,#1D6FE8 60%,#2C7DF0); }
 .news-thumb.v3{ background:linear-gradient(150deg,#0F3D5C,#0E6E96 60%,#0E9DC4); }
 .news-thumb.v4{ background:linear-gradient(150deg,#1A2B4D,#2B3E63 60%,#3B5280); }
@@ -2230,15 +2209,10 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <article class="slide is-active" data-slide="0">
           <span class="hero-eyebrow"><i></i>온라인 마케팅 실행 파트너</span>
           <h1>브랜드의 체급을 키우는 <br><em>온라인 마케팅, 점프애드</em></h1>
-          <p>기획서로 끝나지 않고, 성과가 나올 때까지 직접 실행합니다. 업종과 상권을 먼저 읽고 우리 매장에 맞는 채널부터 손댑니다.</p>
+          <p>성과가 나올 때까지 직접 실행합니다. 업종과 상권을 먼저 읽고 우리 매장에 맞는 채널부터 손댑니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#diagnosis">30초 무료 진단<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
             <a class="btn btn-kakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg>카톡 상담</a>
-          </div>
-          <div class="hero-note">
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>상담·견적 무료</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>1~30일 내외 유연 진행</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>리포트 확인 후 결정</span>
           </div>
         </article>
 
@@ -2250,25 +2224,15 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <a class="btn btn-primary" href="#services">9개 서비스 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
             <a class="btn btn-ghost" href="#contact">무료 진단 신청</a>
           </div>
-          <div class="hero-note">
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>플레이스·쇼핑몰·리뷰</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>언론·블로그·바이럴</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>영상·숏폼 제작</span>
-          </div>
         </article>
 
         <article class="slide" data-slide="2">
           <span class="hero-eyebrow"><i></i>PROVEN RESULT</span>
           <h2>성과는 말이 아니라 <br><em>숫자로 증명합니다</em></h2>
-          <p>노출·반응·문의를 주간 리포트로 투명하게 공유하고, 매주 다음 액션을 함께 정합니다. 광고비가 아깝지 않은 대행사가 되겠습니다.</p>
+          <p>광고비가 아깝지 않도록 성과로 증명하겠습니다.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">성과 상담 받기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
             <a class="btn btn-ghost" href="#reviews">고객 후기 보기</a>
-          </div>
-          <div class="hero-note">
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>주간 성과 리포트</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>파트너 매체 157곳</span>
-            <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>담당자 1:1 응대</span>
           </div>
         </article>
       </div>
@@ -2295,7 +2259,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           v.src = wide ? 'assets/jumpad-intro.mp4' : 'assets/jumpad-intro-4x5.mp4';
         })();
         </script>
-        <span class="video-badge"><i></i>소개 영상 · 15초</span>
         <div class="video-ctrls">
           <button class="video-btn" id="videoPlay" type="button" aria-label="영상 일시정지" title="일시정지">
             <svg class="ico vi-pause" aria-hidden="true"><use href="#i-pause"/></svg>
@@ -2372,31 +2335,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         <h2 class="h2" id="diffTitle">대행사를 바꿔도<br>결과가 그대로였다면</h2>
       </div>
       <div class="reveal d1">
-        <p class="lead">점프애드는 보고서를 만드는 곳이 아니라, 채널을 직접 만지고 숫자를 바꾸는 곳입니다. 아홉 개 채널을 한 팀이 맡아 같은 목표를 향해 움직입니다.</p>
+        <p class="lead">채널을 직접 만지고 숫자를 바꾸는 곳입니다. 아홉 개 채널을 한 팀이 맡아 같은 목표를 향해 움직입니다.</p>
       </div>
-    </div>
-
-    <div class="diff-grid">
-      <article class="diff-item reveal">
-        <div class="diff-ico"><svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg></div>
-        <h3>기획이 아니라 실행</h3>
-        <p>전략 문서만 남기지 않습니다. 콘텐츠 제작, 세팅, 광고 운영까지 담당자가 직접 처리합니다.</p>
-      </article>
-      <article class="diff-item reveal d1">
-        <div class="diff-ico"><svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg></div>
-        <h3>업종을 읽는 데이터</h3>
-        <p>상권·경쟁사·키워드를 먼저 확인하고, 우리 업종에서 실제로 통한 방식만 제안합니다.</p>
-      </article>
-      <article class="diff-item reveal d2">
-        <div class="diff-ico"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></div>
-        <h3>하나의 창구, 9개 채널</h3>
-        <p>플레이스부터 영상까지. 담당자 한 명과 이야기하면 나머지는 팀이 맞춰서 진행합니다.</p>
-      </article>
-      <article class="diff-item reveal d3">
-        <div class="diff-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></div>
-        <h3>매주 보이는 성과</h3>
-        <p>노출·반응·문의를 주간 리포트로 공유하고, 다음 주에 할 일을 함께 정합니다.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -2407,14 +2347,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <div class="section-head reveal">
       <span class="eyebrow">SERVICE AREA</span>
       <h2 class="h2" id="svcTitle">필요한 채널만,<br>확실하게 실행합니다</h2>
-      <p class="lead">상품 카드를 누르면 상세페이지가 바로 열립니다. 구성과 가격을 확인하고, 전체 화면으로 크게 볼 수도 있습니다.</p>
-    </div>
-
-    <div class="svc-tabs" role="group" aria-label="서비스 카테고리">
-      <button class="svc-tab" type="button" data-tab="all" aria-pressed="true">전체</button>
-      <button class="svc-tab" type="button" data-tab="store" aria-pressed="false">매장·플레이스</button>
-      <button class="svc-tab" type="button" data-tab="commerce" aria-pressed="false">쇼핑몰</button>
-      <button class="svc-tab" type="button" data-tab="brand" aria-pressed="false">브랜딩·영상</button>
+      <p class="lead">상품 카드를 누르면 상세페이지가 바로 열립니다.</p>
     </div>
 
     <div class="svc-grid">
@@ -2518,107 +2451,67 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
     </div>
 
-    <div class="svc-chips" aria-label="주력 상품">
-      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>플레이스 최적화·저장수</span>
-      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>영수증·예약자 리뷰</span>
-      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>쇼핑몰 리뷰</span>
-      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>쿠팡·오늘의집·에이블리</span>
-      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>당근 리뷰·동네생활 글</span>
-      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>블로그 운영·스킨</span>
-      <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>웹사이트 제작</span>
-    </div>
   </div>
 </section>
 
-<!-- ===== 성과 지표 시각화 ===== -->
+<!-- ===== 채널별 운영 비중 ===== -->
 <section class="section perf" id="performance" aria-labelledby="perfTitle">
   <div class="wrap">
     <div class="perf-head">
       <div class="reveal">
-        <span class="eyebrow">PERFORMANCE VIEW</span>
+        <span class="eyebrow">CHANNEL MIX</span>
         <h2 class="h2" id="perfTitle">말로 하는 성과 대신<br>지표로 보여드립니다</h2>
       </div>
       <div class="reveal d1">
-        <p class="lead">매주 보내드리는 리포트의 실제 화면 구성입니다. 채널별 수치와 다음 액션을 한 장에서 확인하고, 다음 주에 할 일을 함께 정합니다.</p>
+        <p class="lead">점프애드가 실제로 운영 중인 9개 마케팅 채널별 운영 비중입니다.</p>
       </div>
     </div>
 
     <div class="perf-panel reveal">
-      <div class="perf-top">
-        <div class="perf-title">
-          <span class="perf-live"><i></i>WEEKLY REPORT</span>
-          <strong>주간 성과 리포트</strong>
-          <small>2026.11.04 – 12.01 · 플레이스 + 블로그 + 리뷰 운영</small>
-        </div>
-        <div class="perf-kpis">
-          <div class="kpi"><span>노출 지수</span><strong>+184<em>%</em></strong><i>▲ 12.4pt</i></div>
-          <div class="kpi"><span>저장·길찾기</span><strong>+312</strong><i>▲ 28%</i></div>
-          <div class="kpi"><span>문의</span><strong>+68<em>건</em></strong><i>▲ 41%</i></div>
-        </div>
-      </div>
-
-      <div class="perf-body">
-        <div class="chart">
-          <div class="chart-head">
-            <strong>주차별 노출·문의 추이</strong>
-            <div class="legend"><span><i class="lg-a"></i>노출 지수</span><span><i class="lg-b"></i>문의 지수</span></div>
-          </div>
-          <svg viewBox="0 0 740 234" role="img" aria-label="8주 동안 노출 지수는 26에서 94로, 문의 지수는 11에서 56으로 상승한 추이 그래프">
-            <defs>
-              <linearGradient id="perfFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#4CC3FF" stop-opacity=".38"/>
-                <stop offset="100%" stop-color="#4CC3FF" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line class="gl" x1="52" y1="40" x2="716" y2="40"/>
-            <line class="gl" x1="52" y1="120" x2="716" y2="120"/>
-            <line class="gl" x1="52" y1="200" x2="716" y2="200"/>
-            <text class="ax" x="20" y="44">100</text>
-            <text class="ax" x="30" y="124">50</text>
-            <text class="ax" x="36" y="204">0</text>
-            <path fill="url(#perfFill)" d="M 70.0,200 L 70.0,158.4 L 158.6,145.6 L 247.1,150.4 L 335.7,123.2 L 424.3,108.8 L 512.9,99.2 L 601.4,73.6 L 690.0,49.6 L 690.0,200 Z"/>
-            <polyline class="ln-a" points="70.0,158.4 158.6,145.6 247.1,150.4 335.7,123.2 424.3,108.8 512.9,99.2 601.4,73.6 690.0,49.6"/>
-            <polyline class="ln-b" points="70.0,182.4 158.6,176.0 247.1,177.6 335.7,163.2 424.3,153.6 512.9,144.0 601.4,129.6 690.0,110.4"/>
-            <circle class="dt-a" cx="70.0" cy="158.4" r="3.4"/><circle class="dt-a" cx="158.6" cy="145.6" r="3.4"/><circle class="dt-a" cx="247.1" cy="150.4" r="3.4"/><circle class="dt-a" cx="335.7" cy="123.2" r="3.4"/>
-            <circle class="dt-a" cx="424.3" cy="108.8" r="3.4"/><circle class="dt-a" cx="512.9" cy="99.2" r="3.4"/><circle class="dt-a" cx="601.4" cy="73.6" r="3.4"/><circle class="dt-a" cx="690.0" cy="49.6" r="4.6"/>
-            <circle class="dt-b" cx="335.7" cy="163.2" r="3"/><circle class="dt-b" cx="512.9" cy="144.0" r="3"/><circle class="dt-b" cx="690.0" cy="110.4" r="4.2"/>
-            <text class="tag-a" x="672" y="32" text-anchor="middle">94</text>
-            <text class="ax" x="70.0" y="222" text-anchor="middle">1주</text>
-            <text class="ax" x="158.6" y="222" text-anchor="middle">2주</text>
-            <text class="ax" x="247.1" y="222" text-anchor="middle">3주</text>
-            <text class="ax" x="335.7" y="222" text-anchor="middle">4주</text>
-            <text class="ax" x="424.3" y="222" text-anchor="middle">5주</text>
-            <text class="ax" x="512.9" y="222" text-anchor="middle">6주</text>
-            <text class="ax" x="601.4" y="222" text-anchor="middle">7주</text>
-            <text class="ax" x="690.0" y="222" text-anchor="middle">8주</text>
-          </svg>
-        </div>
-
+      <div class="perf-body perf-body-single">
         <div class="chan">
-          <strong>채널별 운영 비중</strong>
-          <div class="chan-row">
-            <div class="chan-top"><span>플레이스</span><b>42%</b></div>
-            <div class="chan-bar"><i style="width:42%"></i></div>
-          </div>
-          <div class="chan-row">
-            <div class="chan-top"><span>블로그</span><b>23%</b></div>
-            <div class="chan-bar"><i style="width:23%"></i></div>
-          </div>
-          <div class="chan-row">
-            <div class="chan-top"><span>리뷰</span><b>18%</b></div>
-            <div class="chan-bar"><i style="width:18%"></i></div>
-          </div>
-          <div class="chan-row">
-            <div class="chan-top"><span>당근·맘카페</span><b>11%</b></div>
-            <div class="chan-bar"><i class="gold" style="width:11%"></i></div>
-          </div>
-          <div class="chan-row">
-            <div class="chan-top"><span>영상·숏폼</span><b>6%</b></div>
-            <div class="chan-bar"><i class="gold" style="width:6%"></i></div>
+          <strong>9개 채널별 운영 비중 (높은 순)</strong>
+          <div class="chan-grid">
+            <div class="chan-row">
+              <div class="chan-top"><span>1. 플레이스</span><b>28%</b></div>
+              <div class="chan-bar"><i style="width:100%"></i></div>
+            </div>
+            <div class="chan-row">
+              <div class="chan-top"><span>2. 쇼핑몰</span><b>20%</b></div>
+              <div class="chan-bar"><i style="width:71%"></i></div>
+            </div>
+            <div class="chan-row">
+              <div class="chan-top"><span>3. 언론홍보</span><b>15%</b></div>
+              <div class="chan-bar"><i style="width:54%"></i></div>
+            </div>
+            <div class="chan-row">
+              <div class="chan-top"><span>4. 리뷰</span><b>12%</b></div>
+              <div class="chan-bar"><i style="width:43%"></i></div>
+            </div>
+            <div class="chan-row">
+              <div class="chan-top"><span>5. 블로그</span><b>9%</b></div>
+              <div class="chan-bar"><i style="width:32%"></i></div>
+            </div>
+            <div class="chan-row">
+              <div class="chan-top"><span>6. 카페</span><b>6%</b></div>
+              <div class="chan-bar"><i style="width:21%"></i></div>
+            </div>
+            <div class="chan-row">
+              <div class="chan-top"><span>7. 영상 숏폼 제작</span><b>5%</b></div>
+              <div class="chan-bar"><i class="gold" style="width:18%"></i></div>
+            </div>
+            <div class="chan-row">
+              <div class="chan-top"><span>8. 당근 마케팅</span><b>3%</b></div>
+              <div class="chan-bar"><i class="gold" style="width:11%"></i></div>
+            </div>
+            <div class="chan-row">
+              <div class="chan-top"><span>9. 웹사이트 제작</span><b>2%</b></div>
+              <div class="chan-bar"><i class="gold" style="width:7%"></i></div>
+            </div>
           </div>
         </div>
       </div>
-      <p class="perf-note">* 실제 운영 캠페인의 지표 비중을 재구성한 예시 화면입니다. 고객사 이름과 상세 수치는 비공개로 표시합니다. 업종 및 매장 상황에 따라 실제 지표는 달라질 수 있습니다.</p>
+      <p class="perf-note">* 9개 채널 전체 운영 비중 기준 예시이며, 업종 및 매장 상황에 따라 채널 조합은 달라질 수 있습니다.</p>
     </div>
   </div>
 </section>
@@ -2710,17 +2603,15 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">NEWSROOM</span>
-      <h2 class="h2" id="newsTitle">대표님의 판단에<br>도움이 되는 칼럼</h2>
-      <p class="lead">현장에서 직접 겪은 온라인 마케팅 이야기를 매일 한 편씩 정리합니다. 카드를 누르면 전체 글로 이동합니다.</p>
+      <h2 class="h2" id="newsTitle">칼럼</h2>
+      <p class="lead">카드를 누르면 전체 글로 이동합니다.</p>
     </div>
 
     <div class="news-grid">
       <!-- LATEST:START -->
         <a class="news-card reveal" href="https://jumpad.kr/columns/place-visit-conversion.html">
           <span class="news-thumb">
-            <span class="news-cat">플레이스</span>
-            <span class="news-hook">저장 · 길찾기<br>리뷰 · 답글</span>
-            <span class="news-num">01</span>
+            <img class="news-thumb-img" src="assets/columns/place-visit-conversion.webp" alt="플레이스 저장·길찾기·리뷰, 방문으로 이어지는 동선 설계 — 점프애드 칼럼 대표 이미지" width="1200" height="675" loading="lazy" decoding="async">
           </span>
           <span class="news-body">
             <span class="news-title">플레이스 저장·길찾기·리뷰, 방문으로 이어지는 동선 설계</span>
@@ -2728,10 +2619,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           </span>
         </a>
         <a class="news-card reveal" href="https://jumpad.kr/columns/store-review-launch.html">
-          <span class="news-thumb v2">
-            <span class="news-cat">쇼핑몰</span>
-            <span class="news-hook">첫 7일<br>리뷰 · 전환</span>
-            <span class="news-num">02</span>
+          <span class="news-thumb">
+            <img class="news-thumb-img" src="assets/columns/store-review-launch.webp" alt="스마트스토어·쿠팡·에이블리 신상품, 첫 30일 리뷰·전환 설계 — 점프애드 칼럼 대표 이미지" width="1200" height="675" loading="lazy" decoding="async">
           </span>
           <span class="news-body">
             <span class="news-title">스마트스토어·쿠팡·에이블리 신상품, 첫 30일 리뷰·전환 설계</span>
@@ -2739,10 +2628,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           </span>
         </a>
         <a class="news-card reveal" href="https://jumpad.kr/columns/search-community-trust.html">
-          <span class="news-thumb v4">
-            <span class="news-cat">언론홍보</span>
-            <span class="news-hook">기사 · 블로그<br>카페 · 당근</span>
-            <span class="news-num">03</span>
+          <span class="news-thumb">
+            <img class="news-thumb-img" src="assets/columns/search-community-trust.webp" alt="언론홍보·블로그·카페·당근, 검색 신뢰도와 동네 입소문을 함께 — 점프애드 칼럼 대표 이미지" width="1200" height="675" loading="lazy" decoding="async">
           </span>
           <span class="news-body">
             <span class="news-title">언론홍보·블로그·카페·당근, 검색 신뢰도와 동네 입소문을 함께</span>
@@ -2750,10 +2637,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
           </span>
         </a>
         <a class="news-card reveal" href="https://jumpad.kr/columns/video-landing-funnel.html">
-          <span class="news-thumb v5">
-            <span class="news-cat">영상 · 웹사이트</span>
-            <span class="news-hook">3초 · 15초<br>랜딩 · 문의</span>
-            <span class="news-num">04</span>
+          <span class="news-thumb">
+            <img class="news-thumb-img" src="assets/columns/video-landing-funnel.webp" alt="숏폼 영상과 랜딩 웹사이트, 유입에서 문의까지 끊기지 않게 — 점프애드 칼럼 대표 이미지" width="1200" height="675" loading="lazy" decoding="async">
           </span>
           <span class="news-body">
             <span class="news-title">숏폼 영상과 랜딩 웹사이트, 유입에서 문의까지 끊기지 않게</span>
@@ -2765,39 +2650,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
     <div class="news-more">
       <a class="news-all" href="https://jumpad.kr/columns.html">전체 칼럼 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-      <a href="#contact">칼럼 주제 제안하기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section class="section faq" aria-labelledby="faqTitle">
-  <div class="wrap">
-    <div class="faq-grid">
-    <div class="section-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2 class="h2" id="faqTitle">자주 묻는 질문</h2>
-      <p class="lead">계약 전에 자주 확인하시는 내용을 모았습니다. 여기에 없는 내용은 문의로 남겨 주세요.</p>
-      <a class="faq-mail" href="#contact">더 궁금한 점은 1:1 문의<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
-    </div>
-    <div class="faq-list">
-      <details class="faq-item reveal">
-        <summary>광고 대행 비용은 어떻게 되나요?</summary>
-        <div class="faq-a">업종과 상권, 목표(노출·문의·매출)와 필요한 채널에 따라 달라집니다. 상담 후 <b>진행 범위와 예산을 정리한 제안서</b>를 드리며, 상담과 견적은 무료입니다. 광고비는 대행비와 별도로 집행됩니다.</div>
-      </details>
-      <details class="faq-item reveal d1">
-        <summary>계약 기간이 정해져 있나요?</summary>
-        <div class="faq-a">계약 기간은 <b>1~30일 내외</b>로 유연하게 진행합니다. 상품과 캠페인에 따라 기간은 상담으로 조정하고, 언론홍보와 영상 제작은 건별로 진행합니다. 중도에 채널을 줄이거나 바꾸는 것도 상담으로 조정합니다.</div>
-      </details>
-      <details class="faq-item reveal d2">
-        <summary>효과는 언제부터 볼 수 있나요?</summary>
-        <div class="faq-a">상품에 따라 <b>7일 내외</b>부터 초기 지표를 확인할 수 있으나, 업종·경쟁 상황에 따라 차이가 있습니다. 세팅과 콘텐츠가 반영되는 시점부터 지표가 움직입니다.</div>
-      </details>
-      <details class="faq-item reveal d3">
-        <summary>지방이나 소규모 매장도 진행할 수 있나요?</summary>
-        <div class="faq-a">모든 과정을 온라인으로 진행하므로 <b>전국 어디서나 가능</b>합니다. 상권 분석은 지역 데이터를 기준으로 진행하며, 매장 방문 촬영이 필요할 때는 별도로 협의합니다.</div>
-      </details>
-    </div>
     </div>
   </div>
 </section>
@@ -2880,10 +2732,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <div class="contact-left reveal">
       <span class="eyebrow on-dark">CONTACT</span>
       <h2 class="h2 on-dark" id="ctTitle">광고, 처음이라도<br>괜찮습니다</h2>
-      <p class="lead">지금 상황만 알려주시면 어떤 채널을 먼저 손대야 하는지 정리해 드립니다. 상담은 무료이고, 진행 여부는 리포트를 보고 결정하시면 됩니다.</p>
+      <p class="lead">지금 상황만 알려주시면 어떤 채널을 먼저 손대야 하는지 정리해 드립니다.</p>
 
       <div class="contact-chips">
-        <span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>영업일 2시간 내 회신</span>
         <span><svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg>무료 진단</span>
         <span><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>비밀 유지</span>
       </div>
@@ -2895,7 +2746,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         </div>
         <div class="c-row">
           <span class="c-ico"><svg class="ico" aria-hidden="true"><use href="#i-kakao"/></svg></span>
-          <dl><dt>카카오톡</dt><dd><a href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener">1:1 오픈채팅 상담</a><small>카톡 ID poxo · 바로 연결</small></dd></dl>
+          <dl><dt>카카오톡</dt><dd><a href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener">1:1 오픈채팅 상담</a><small>카톡 ID poxo</small></dd></dl>
         </div>
         <div class="c-row">
           <span class="c-ico"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
@@ -2903,7 +2754,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
         </div>
         <div class="c-row">
           <span class="c-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
-          <dl><dt>오시는 길</dt><dd>서울특별시 서초구 방배천로2안길 27, 3층<small>방배동, 현성</small></dd></dl>
+          <dl><dt>오시는 길</dt><dd>서울특별시 서초구 방배천로2안길 27, 3층<small>방배동</small></dd></dl>
         </div>
         <div class="c-row">
           <span class="c-ico"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
@@ -2916,11 +2767,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
     <div class="form-card reveal d1" id="formCard">
       <div id="formWrap">
-        <div class="trust-badges">
-          <span><svg class="ico" aria-hidden="true"><use href="#i-check-c"/></svg>1~30일 내외 유연 진행</span>
-          <span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>영업일 2시간 내 회신</span>
-          <span><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>상담·견적 무료</span>
-        </div>
         <h3 class="form-title">빠른 광고 문의</h3>
         <p class="form-sub">30초면 충분합니다. 남기신 내용으로 먼저 진단한 뒤 연락드립니다.</p>
         <div class="form-diag" id="formDiag" aria-live="polite"></div>
@@ -3076,7 +2922,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
     <div class="f-biz">
       <span>상호 점프애드</span><span>사업자명 (주)더제이엠그룹</span><span>대표 이정목</span><span>사업자등록번호 352-87-00902</span><span>통신판매업신고 제2026-서울서초-2319호</span><br>
-      <span>서울특별시 서초구 방배천로2안길 27, 3층(방배동, 현성)</span><span><a href="tel:01098567234">010-9856-7234</a></span><span><a href="mailto:lym7234@jmgroup.kr">lym7234@jmgroup.kr</a></span><span><a href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener">카카오톡 1:1 상담</a></span>
+      <span>서울특별시 서초구 방배천로2안길 27, 3층(방배동)</span><span><a href="tel:01098567234">010-9856-7234</a></span><span><a href="mailto:lym7234@jmgroup.kr">lym7234@jmgroup.kr</a></span><span><a href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener">카카오톡 1:1 상담</a></span>
     </div>
     <p class="f-copy">© 2026 JUMPAD. All rights reserved.</p>
   </div>
