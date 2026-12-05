@@ -31,6 +31,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.woff2">
+<!-- 플레이스 상세 이미지 + 이미지 위 클릭 연동 스타일 -->
+<link rel="stylesheet" href="assets/services/place-detail.css">
 <meta name="format-detection" content="telephone=no">
 
 <!-- Open Graph / SNS 공유 -->
@@ -673,27 +675,47 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 @media(min-width:1024px){ .svc-grid{ grid-template-columns:repeat(4,1fr); gap:16px; } }
 .svc{
   position:relative; overflow:hidden; text-align:left; cursor:pointer;
-  display:flex; align-items:flex-start; gap:13px;
-  width:100%; padding:18px 16px 20px;
+  display:flex; flex-direction:column; align-items:stretch;
+  width:100%; padding:0;
   background:#fff; border:1px solid var(--line); border-radius:18px;
   transition:transform .22s var(--ease), box-shadow .22s, border-color .22s;
   -webkit-tap-highlight-color:transparent;
 }
 .svc::after{
-  content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+  content:""; position:absolute; left:0; right:0; bottom:0; height:3px; z-index:3;
   background:linear-gradient(90deg,var(--blue),var(--cyan));
   transform:scaleX(0); transform-origin:left; transition:transform .3s var(--ease);
 }
 .svc:hover, .svc:focus-visible{ transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:#C9DCF8; }
 .svc:hover::after, .svc:focus-visible::after{ transform:scaleX(1); }
+
+/* 카드 썸네일 칸 — 전 상품 공통 16:10 (1200×750) */
+.svc-thumb{
+  position:relative; display:block; width:100%; aspect-ratio:16 / 10;
+  background:#0F2B50; overflow:hidden;
+}
+.svc-thumb img{ width:100%; height:100%; object-fit:cover; transition:transform .45s var(--ease); }
+.svc:hover .svc-thumb img, .svc:focus-visible .svc-thumb img{ transform:scale(1.045); }
+.svc-thumb.is-empty{
+  display:grid; place-items:center;
+  background:linear-gradient(135deg,#F8FBFF 0%,#EEF4FE 55%,#E4EDFB 100%);
+}
+.svc-thumb.is-empty::after{
+  content:""; position:absolute; inset:9px; border:1px dashed #C6D8F1; border-radius:11px;
+}
+.svc-ph{ position:relative; z-index:1; display:grid; gap:2px; text-align:center; line-height:1.25; }
+.svc-ph b{ font-size:12px; font-weight:800; letter-spacing:-.01em; color:#7A90AF; }
+.svc-ph small{ font-size:9.5px; font-weight:700; letter-spacing:.08em; color:#A3B5CC; }
 .svc-ico{
-  flex:0 0 42px; width:42px; height:42px; border-radius:12px;
-  display:grid; place-items:center; background:var(--sky); color:var(--blue);
+  position:absolute; left:10px; top:10px; z-index:2;
+  width:34px; height:34px; border-radius:11px; display:grid; place-items:center;
+  background:rgba(255,255,255,.94); color:var(--blue);
+  box-shadow:0 6px 16px -8px rgba(11,31,58,.55);
   transition:background .22s, color .22s;
 }
-.svc-ico svg{ width:21px; height:21px; }
+.svc-ico svg{ width:18px; height:18px; }
 .svc:hover .svc-ico, .svc:focus-visible .svc-ico{ background:var(--blue); color:#fff; }
-.svc-body{ display:block; flex:1; min-width:0; }
+.svc-body{ display:block; flex:1 1 auto; padding:13px 15px 17px; }
 .svc-title{ display:block; font-size:15px; font-weight:800; color:var(--navy); letter-spacing:-.025em; line-height:1.35; }
 .svc-desc{ display:block; margin-top:5px; font-size:12.3px; line-height:1.6; color:var(--muted); }
 .svc-more{
@@ -703,8 +725,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .svc-more svg{ width:12px; height:12px; transition:transform .2s; }
 .svc:hover .svc-more svg{ transform:translateX(3px); }
 @media(min-width:1024px){
-  .svc{ flex-direction:column; padding:20px 18px 22px; min-height:196px; }
-  .svc-ico{ margin-bottom:2px; }
+  .svc-body{ padding:14px 17px 18px; }
 }
 
 /* ===== 8. 성과 지표 시각화 ===== */
@@ -1172,6 +1193,14 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   background:#F3F7FD; border:1px solid #E1EAF7; border-radius:8px; padding:6px 10px;
 }
 .m-note{ margin-top:22px; padding:13px 15px; background:var(--soft); border-radius:12px; font-size:11.5px; line-height:1.7; color:var(--muted); }
+.m-page{
+  display:inline-flex; align-items:center; gap:5px; margin-top:16px;
+  font-size:12px; font-weight:800; color:var(--blue);
+}
+.m-page .ico{ width:13px; height:13px; transition:transform .2s; }
+.m-page:hover .ico{ transform:translateX(3px); }
+.modal-body .pl-detail{ margin-top:16px; border-radius:12px; box-shadow:none; border:1px solid var(--line); }
+@media(max-width:640px){ .modal-body .pl-detail{ border-radius:10px; } }
 .m-cta{ display:flex; flex-direction:column; gap:8px; margin-top:22px; }
 @media(min-width:520px){ .m-cta{ flex-direction:row; } .m-cta .btn{ flex:1; } }
 .m-cta .btn{ min-height:50px; }
@@ -1696,7 +1725,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <div class="section-head reveal">
       <span class="eyebrow">SERVICE AREA</span>
       <h2 class="h2" id="svcTitle">필요한 채널만,<br>확실하게 실행합니다</h2>
-      <p class="lead">카테고리로 골라 보시고, 카드를 누르면 서비스별 진행 방식과 상세 내용을 확인하실 수 있습니다.</p>
+      <p class="lead">상품 카드를 누르면 진행 방식과 상세 내용을 확인할 수 있습니다. 플레이스는 상세페이지까지 바로 열립니다.</p>
     </div>
 
     <div class="svc-tabs" role="group" aria-label="서비스 카테고리">
@@ -1708,16 +1737,25 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 
     <div class="svc-grid">
       <button class="svc reveal" type="button" data-svc="place" data-cats="store">
-        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+        <span class="svc-thumb">
+          <img src="assets/services/place-thumb.webp" alt="네이버 플레이스 마케팅 — 검색하면 보이고, 보이면 찾아오는 매장" width="1200" height="750" loading="lazy" decoding="async">
+          <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+        </span>
         <span class="svc-body">
-          <span class="svc-title">플레이스 관리</span>
+          <span class="svc-title">플레이스</span>
           <span class="svc-desc">플레이스 최적화·저장수 관리, 영수증·예약자 리뷰로 방문을 만듭니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
 
       <button class="svc reveal d1" type="button" data-svc="store" data-cats="commerce">
-        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg></span>
+        <!-- ▼ 쇼핑몰 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
+             <img src="assets/services/store-thumb.webp" alt="쇼핑몰" width="1200" height="750" loading="lazy" decoding="async">
+             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
+        <span class="svc-thumb is-empty">
+          <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg></span>
+          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        </span>
         <span class="svc-body">
           <span class="svc-title">쇼핑몰</span>
           <span class="svc-desc">스마트스토어·쿠팡·오늘의집·에이블리에 맞춰 상품 페이지와 리뷰를 채널별로 운영합니다.</span>
@@ -1726,7 +1764,13 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal d2" type="button" data-svc="review" data-cats="store commerce">
-        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
+        <!-- ▼ 리뷰 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
+             <img src="assets/services/review-thumb.webp" alt="리뷰" width="1200" height="750" loading="lazy" decoding="async">
+             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
+        <span class="svc-thumb is-empty">
+          <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg></span>
+          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        </span>
         <span class="svc-body">
           <span class="svc-title">리뷰</span>
           <span class="svc-desc">영수증·예약자 리뷰, 쿠팡·오늘의집·에이블리 체험단을 안전하게 운영합니다.</span>
@@ -1735,52 +1779,88 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       </button>
 
       <button class="svc reveal" type="button" data-svc="press" data-cats="brand">
-        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-news"/></svg></span>
+        <!-- ▼ 언론홍보 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
+             <img src="assets/services/press-thumb.webp" alt="언론홍보" width="1200" height="750" loading="lazy" decoding="async">
+             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
+        <span class="svc-thumb is-empty">
+          <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-news"/></svg></span>
+          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        </span>
         <span class="svc-body">
-          <span class="svc-title">언론홍보 보도대행</span>
-          <span class="svc-desc">B2B 보도자료 기획·작성부터 매체 배포, 기사 확인까지.</span>
+          <span class="svc-title">언론홍보</span>
+          <span class="svc-desc">보도자료 기획·작성부터 매체 배포, 기사 확인까지 대행합니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
 
       <button class="svc reveal d1" type="button" data-svc="blog" data-cats="brand commerce">
-        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
+        <!-- ▼ 블로그 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
+             <img src="assets/services/blog-thumb.webp" alt="블로그" width="1200" height="750" loading="lazy" decoding="async">
+             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
+        <span class="svc-thumb is-empty">
+          <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        </span>
         <span class="svc-body">
-          <span class="svc-title">블로그 운영</span>
-          <span class="svc-desc">블로그 운영·스킨·콘텐츠로 브랜드 자산을 쌓습니다.</span>
+          <span class="svc-title">블로그</span>
+          <span class="svc-desc">키워드 설계부터 원고 작성·발행·노출 추적으로 블로그를 브랜드 채널로 만듭니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
 
       <button class="svc reveal d2" type="button" data-svc="momcafe" data-cats="store">
-        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <!-- ▼ 카페 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
+             <img src="assets/services/momcafe-thumb.webp" alt="카페" width="1200" height="750" loading="lazy" decoding="async">
+             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
+        <span class="svc-thumb is-empty">
+          <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        </span>
         <span class="svc-body">
-          <span class="svc-title">맘카페·지역 바이럴</span>
-          <span class="svc-desc">지역 맘카페 규정을 지키며 자연스러운 입소문을 만듭니다.</span>
+          <span class="svc-title">카페</span>
+          <span class="svc-desc">지역 맘카페·커뮤니티 규정을 지키며 자연스러운 입소문을 만듭니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
 
       <button class="svc reveal d3" type="button" data-svc="danggeun" data-cats="store">
-        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+        <!-- ▼ 당근 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
+             <img src="assets/services/danggeun-thumb.webp" alt="당근" width="1200" height="750" loading="lazy" decoding="async">
+             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
+        <span class="svc-thumb is-empty">
+          <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        </span>
         <span class="svc-body">
-          <span class="svc-title">당근 마케팅</span>
+          <span class="svc-title">당근</span>
           <span class="svc-desc">당근 로컬 리뷰 관리와 동네생활 글 발행까지, 동네 이웃에게 먼저 보입니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
 
       <button class="svc reveal d3" type="button" data-svc="video" data-cats="brand">
-        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg></span>
+        <!-- ▼ 영상 제작 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
+             <img src="assets/services/video-thumb.webp" alt="영상 제작" width="1200" height="750" loading="lazy" decoding="async">
+             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
+        <span class="svc-thumb is-empty">
+          <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg></span>
+          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        </span>
         <span class="svc-body">
-          <span class="svc-title">홍보영상·숏폼 제작</span>
-          <span class="svc-desc">기획부터 촬영·편집까지, 채널에 맞는 영상을 만듭니다.</span>
+          <span class="svc-title">영상 제작</span>
+          <span class="svc-desc">기획부터 촬영·편집까지, 릴스·쇼츠·홍보영상 등 채널에 맞는 영상을 만듭니다.</span>
           <span class="svc-more">자세히 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
         </span>
       </button>
 
       <button class="svc reveal" type="button" data-svc="web" data-cats="brand commerce">
-        <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+        <!-- ▼ 웹사이트 제작 썸네일 넣는 곳: 아래 svc-ph 블록을 지우고
+             <img src="assets/services/web-thumb.webp" alt="웹사이트 제작" width="1200" height="750" loading="lazy" decoding="async">
+             를 넣은 뒤 svc-thumb 의 is-empty 클래스를 빼면 바로 표시됩니다. -->
+        <span class="svc-thumb is-empty">
+          <span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+          <span class="svc-ph"><b>준비 중</b><small>1200 × 750</small></span>
+        </span>
         <span class="svc-body">
           <span class="svc-title">웹사이트 제작</span>
           <span class="svc-desc">랜딩페이지·브랜드 사이트·스토어 페이지를 전환 중심으로 제작합니다.</span>
@@ -2093,9 +2173,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <button class="diag-opt" type="button" data-v="review" aria-pressed="false">리뷰</button>
             <button class="diag-opt" type="button" data-v="press" aria-pressed="false">언론홍보</button>
             <button class="diag-opt" type="button" data-v="blog" aria-pressed="false">블로그</button>
-            <button class="diag-opt" type="button" data-v="momcafe" aria-pressed="false">맘카페 바이럴</button>
-            <button class="diag-opt" type="button" data-v="danggeun" aria-pressed="false">당근 마케팅</button>
-            <button class="diag-opt" type="button" data-v="video" aria-pressed="false">영상·숏폼</button>
+            <button class="diag-opt" type="button" data-v="momcafe" aria-pressed="false">카페</button>
+            <button class="diag-opt" type="button" data-v="danggeun" aria-pressed="false">당근</button>
+            <button class="diag-opt" type="button" data-v="video" aria-pressed="false">영상 제작</button>
             <button class="diag-opt" type="button" data-v="web" aria-pressed="false">웹사이트 제작</button>
           </div>
           <p class="diag-hint" id="diagSvcHint">선택한 상품 <b>0</b>개</p>
@@ -2236,14 +2316,14 @@ ul,ol{ margin:0; padding:0; list-style:none; }
             <div class="select-wrap">
               <select id="fService" name="service">
                 <option value="" selected>선택해 주세요</option>
-                <option value="place">플레이스 관리</option>
+                <option value="place">플레이스</option>
                 <option value="store">쇼핑몰</option>
                 <option value="review">리뷰</option>
-                <option value="press">언론홍보 보도대행</option>
+                <option value="press">언론홍보</option>
                 <option value="blog">블로그</option>
-                <option value="momcafe">맘카페·지역 바이럴</option>
-                <option value="danggeun">당근 마케팅 (리뷰·동네생활 글)</option>
-                <option value="video">홍보영상·숏폼 제작</option>
+                <option value="momcafe">카페</option>
+                <option value="danggeun">당근</option>
+                <option value="video">영상 제작</option>
                 <option value="web">웹사이트 제작</option>
                 <option value="other">여러 개 / 아직 모르겠음</option>
               </select>
@@ -2325,12 +2405,15 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       <div class="f-cols">
         <div class="f-col">
           <h4>SERVICE</h4>
-          <a href="#services">플레이스</a>
+          <a href="services/place.html">플레이스</a>
           <a href="#services">쇼핑몰</a>
           <a href="#services">리뷰</a>
-          <a href="#services">당근 마케팅</a>
           <a href="#services">언론홍보</a>
-          <a href="#services">영상·숏폼</a>
+          <a href="#services">블로그</a>
+          <a href="#services">카페</a>
+          <a href="#services">당근</a>
+          <a href="#services">영상 제작</a>
+          <a href="#services">웹사이트 제작</a>
         </div>
         <div class="f-col">
           <h4>COMPANY</h4>
@@ -2721,9 +2804,9 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     review: { label: '리뷰', line: '영수증·예약자 리뷰와 채널별 체험단 운영' },
     press: { label: '언론홍보', line: '보도자료 기획·배포와 기사화 확인' },
     blog: { label: '블로그', line: '블로그 기자단·스킨 운영과 콘텐츠 발행' },
-    momcafe: { label: '맘카페 바이럴', line: '지역 맘카페 규정을 지키는 입소문 콘텐츠' },
-    danggeun: { label: '당근 마케팅', line: '당근 로컬 리뷰 관리와 동네생활 글 발행' },
-    video: { label: '영상·숏폼', line: '홍보영상·릴스·쇼츠 기획부터 편집까지' },
+    momcafe: { label: '카페', line: '지역 맘카페 규정을 지키는 입소문 콘텐츠' },
+    danggeun: { label: '당근', line: '당근 로컬 리뷰 관리와 동네생활 글 발행' },
+    video: { label: '영상 제작', line: '홍보영상·릴스·쇼츠 기획부터 편집까지' },
     web: { label: '웹사이트 제작', line: '전환 중심 랜딩·브랜드 사이트 제작' }
   };
   var DIAG_BUDGET = {
@@ -2908,7 +2991,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   var SERVICES = {
     place: {
       kicker: 'SERVICE 01',
-      title: '플레이스 관리',
+      title: '플레이스',
       lead: '플레이스는 지역 고객이 우리 매장을 만나는 첫 화면입니다. 업종·상권·경쟁사 키워드를 분석해 대표 키워드 최적화와 실제 방문 행동(저장·길찾기·전화)을 함께 설계합니다.',
       list: [
         '대표·세부 키워드 진단과 최적화 전략 수립',
@@ -2953,7 +3036,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     },
     press: {
       kicker: 'SERVICE 04',
-      title: '언론홍보 보도대행',
+      title: '언론홍보',
       lead: '보도자료 기획·작성부터 매체 배포, 기사 확인까지 대행합니다. 신제품·수상·투자·공익활동처럼 알릴 거리가 있다면 기사화 가능성이 높은 각도로 정리해 전달합니다.',
       list: [
         '보도자료 기획·작성·검수',
@@ -2967,7 +3050,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     },
     blog: {
       kicker: 'SERVICE 05',
-      title: '블로그 운영',
+      title: '블로그',
       lead: '네이버 블로그·티스토리를 브랜드 채널로 운영합니다. 블로그 기자단과 스킨 제작, 키워드 설계부터 원고 작성·발행·노출 추적까지 한 팀이 맡습니다.',
       list: [
         '키워드 발굴과 콘텐츠 캘린더',
@@ -2981,7 +3064,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     },
     momcafe: {
       kicker: 'SERVICE 06',
-      title: '맘카페·지역 바이럴',
+      title: '카페',
       lead: '맘카페와 지역 커뮤니티는 광고보다 후기가 힘을 발휘하는 채널입니다. 카페 규정을 먼저 확인하고, 자연스럽게 화제가 되는 콘텐츠를 설계합니다.',
       list: [
         '카페 규정 검토 후 안전한 진행',
@@ -2995,7 +3078,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     },
     danggeun: {
       kicker: 'SERVICE 07',
-      title: '당근 마케팅',
+      title: '당근',
       lead: '당근에서는 동네 이웃이 우리 가게를 먼저 봅니다. 당근 로컬 리뷰 관리와 동네생활 글 발행을 함께 운영해, 같은 동네 손님이 자연스럽게 찾아오는 흐름을 만듭니다.',
       list: [
         '당근 로컬 리뷰 수집·관리와 답글 운영',
@@ -3009,7 +3092,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     },
     video: {
       kicker: 'SERVICE 08',
-      title: '홍보영상·숏폼 제작',
+      title: '영상 제작',
       lead: '브랜드 영상부터 릴스·쇼츠·틱톡 숏폼까지 기획·촬영·편집을 한 번에 진행합니다. 광고 소재와 채널 운영을 함께 고려해 만듭니다.',
       list: [
         '기획·스토리보드·촬영·편집',
@@ -3097,6 +3180,7 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   }
 
   function svcModal(key){
+    if(key === 'place'){ placeModal(); return; }
     var d = SERVICES[key];
     if(!d) return;
     var html = '<div class="m-eyebrow">' + d.kicker + '</div>'
@@ -3116,6 +3200,66 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       + '</div>';
     openModal(html, '점프애드 서비스');
   }
+
+  /* ---------- 플레이스 상세페이지(이미지 + 이미지 속 버튼 연동) ---------- */
+  var PLACE_DETAIL_IMGS = [
+    { src: 'assets/services/place-detail-01.webp', w: 1000, h: 1616, alt: '플레이스 마케팅 상세 1 — 검색하면 보이고, 보이면 찾아오는 매장' },
+    { src: 'assets/services/place-detail-02.webp', w: 1000, h: 2751, alt: '플레이스 마케팅 상세 2 — 플레이스를 움직이는 4가지 상품(트래픽·블로그·영수증 리뷰·예약자 리뷰)' },
+    { src: 'assets/services/place-detail-03.webp', w: 1000, h: 2927, alt: '플레이스 마케팅 상세 3 — 영수증·예약자 리뷰 비교, 성과 예시, 무료 진단 안내' }
+  ];
+
+  function placeDetailHTML(){
+    var shots = PLACE_DETAIL_IMGS.map(function(im, i){
+      var html = '<figure class="pl-shot">'
+        + '<img src="' + im.src + '" alt="' + esc(im.alt) + '" width="' + im.w + '" height="' + im.h + '" loading="lazy" decoding="async">';
+      if(i === PLACE_DETAIL_IMGS.length - 1){
+        html += '<a class="pl-hit pl-hit-diag" href="#diagnosis" data-pl-diag aria-label="30초 무료 진단 받기"><span>30초 무료 진단 받기</span></a>'
+          + '<a class="pl-hit pl-hit-kakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener" aria-label="카카오톡 상담 · ID poxo"><span>카카오톡 상담 · ID poxo</span></a>'
+          + '<a class="pl-hit pl-hit-tel" href="tel:01098567234" aria-label="전화 상담 010-9856-7234"><span>010-9856-7234</span></a>';
+      }
+      return html + '</figure>';
+    }).join('');
+    return '<div class="pl-detail">' + shots + '</div>';
+  }
+
+  function placeModal(){
+    var d = SERVICES.place;
+    var html = '<div class="m-eyebrow">' + d.kicker + ' · 플레이스 상세페이지</div>'
+      + '<h2 class="m-title" id="modalTitle">' + d.title + '</h2>'
+      + '<p class="m-lead">' + d.lead + '</p>'
+      + '<div class="m-meta">' + d.meta.map(function(m){ return '<span>' + m + '</span>'; }).join('') + '</div>'
+      + '<a class="m-page" href="services/place.html">상세페이지 전체 화면으로 보기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>'
+      + placeDetailHTML()
+      + '<p class="m-note">' + d.note + '</p>'
+      + '<div class="m-cta">'
+      + '<button class="btn btn-primary" type="button" data-pl-diag>30초 무료 진단 받기</button>'
+      + '<a class="btn btn-kakao" href="https://open.kakao.com/o/ssTyF4Ti" target="_blank" rel="noopener">카톡 상담</a>'
+      + '</div>';
+    openModal(html, '점프애드 서비스');
+  }
+
+  /* 진단기에서 상품을 선택 상태로 만들고 그 위치로 이동 */
+  function pickDiagSvc(key){
+    var btn = $('.diag-opt[data-v="' + key + '"]');
+    if(btn && btn.getAttribute('aria-pressed') !== 'true'){ btn.click(); }
+  }
+  function gotoDiagnosis(key){
+    if(modal && modal.classList.contains('open')) closeModal(false);
+    pickDiagSvc(key || 'place');
+    var sec = $('#diagnosis');
+    if(!sec) return;
+    sec.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function(){
+      var btn = $('.diag-opt[data-v="' + (key || 'place') + '"]');
+      if(btn) btn.focus({ preventScroll: true });
+    }, reduced ? 0 : 620);
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-pl-diag]') : null;
+    if(!t) return;
+    e.preventDefault();
+    gotoDiagnosis('place');
+  });
 
   function inquire(key){
     closeModal(false);
@@ -3504,6 +3648,12 @@ ul,ol{ margin:0; padding:0; list-style:none; }
       fService.value = svcParam;
       fService.classList.add('filled');
     }
+  }catch(e){ /* 구형 브라우저는 무시 */ }
+
+  /* ---------- ?svc=place 로 들어오면 진단기 플레이스를 미리 선택 ---------- */
+  try{
+    var svcKey = new URLSearchParams(window.location.search).get('svc');
+    if(svcKey && SERVICES[svcKey]){ pickDiagSvc(svcKey); }
   }catch(e){ /* 구형 브라우저는 무시 */ }
 
   /* ---------- FAQ: 한 번에 하나만 열기(선택) ---------- */

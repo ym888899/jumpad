@@ -37,6 +37,11 @@ POSTS_END = "<!-- POSTS:END -->"
 LATEST_START = "<!-- LATEST:START -->"
 LATEST_END = "<!-- LATEST:END -->"
 
+# 칼럼과 별개로 사이트맵에 계속 남겨야 하는 자체 페이지 (경로, lastmod, changefreq, priority)
+STATIC_PAGES = [
+    ("services/place.html", "2026-12-05", "monthly", "0.9"),
+]
+
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
@@ -175,6 +180,9 @@ def build_sitemap(posts: list[dict], updated: str, check: bool) -> None:
         (SITE, updated, "weekly", "1.0"),
         (SITE + "columns.html", updated, "daily", "0.9"),
     ]
+    # 상품 상세 등 칼럼이 아닌 자체 페이지 — 칼럼 빌드로 지워지지 않게 여기서 함께 만든다.
+    for path, last, freq, prio in STATIC_PAGES:
+        rows.append((SITE + path, last, freq, prio))
     for p in posts:
         rows.append((f"{SITE}columns/{p['slug']}.html", p["date"], "monthly", "0.8"))
     items = "\n".join(
