@@ -822,10 +822,22 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
 User-agent: Google-Extended
 Allow: /
 
 User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
 Allow: /
 
 Sitemap: {SITE}sitemap.xml
@@ -931,18 +943,18 @@ def build_llms(w: Writer, posts: list[dict]) -> None:
         f"- 칼럼 목록: {SITE}columns.html",
         f"- 칼럼 RSS: {SITE}rss.xml",
         f"- 사이트맵: {SITE}sitemap.xml",
+        f"- 전체 상세 컨텍스트(AI용): {SITE}llms-full.txt",
         "",
         "## 칼럼 (최신순)",
     ]
     for p in posts:
         lines.append(f"- [{p['title']}]({SITE}columns/{p['slug']}.html) — {p['date']} · {p['summary']}")
-    lines += [
-        "",
-        "## 자주 묻는 질문",
-    ]
-    for q in parse_home_faq():
-        lines.append(f"- Q. {q['name']}  ")
-        lines.append(f"  A. {q['acceptedAnswer']['text']}")
+    faq_items = parse_home_faq()
+    if faq_items:
+        lines += ["", "## 자주 묻는 질문"]
+        for q in faq_items:
+            lines.append(f"- Q. {q['name']}  ")
+            lines.append(f"  A. {q['acceptedAnswer']['text']}")
     lines += [
         "",
         "## 참고",
@@ -955,6 +967,47 @@ def build_llms(w: Writer, posts: list[dict]) -> None:
         "",
     ]
     w.text(ROOT / "llms.txt", "\n".join(lines), "llms.txt")
+
+    # AI 검색·생성형 엔진(ChatGPT, Claude, Gemini, Perplexity)용 상세 컨텍스트 llms-full.txt
+    full_lines = list(lines[:-2]) + [
+        "",
+        "---",
+        "",
+        "## 서비스별 상세 안내 (AI 검색 인용용 요약)",
+    ]
+    for s in SERVICES:
+        price = s["price"]["note"] + f" ({int(s['price']['min']):,}원~)" if s.get("price") else "상담 후 맞춤 견적"
+        svc_html = read(ROOT / "services" / f"{s['slug']}.html")
+        # 주요 본문 문단·리스트 추출
+        paras = re.findall(r"<(?:p|li|h2|h3)[^>]*>(.*?)</(?:p|li|h2|h3)>", svc_html, re.S)
+        cleaned = []
+        for x in paras:
+            t = html.unescape(re.sub(r"<[^>]+>", " ", x))
+            t = re.sub(r"\s+", " ", t).strip()
+            if len(t) > 12 and t not in cleaned:
+                cleaned.append(t)
+        full_lines.append("")
+        full_lines.append(f"### {s['name']} ({s['url']})")
+        full_lines.append(f"- 핵심 설명: {s['description']}")
+        full_lines.append(f"- 비용 기준: {price}")
+        if cleaned:
+            full_lines.append("- 주요 내용: " + " / ".join(cleaned[:12]))
+    full_lines += ["", "---", "", "## 최신 칼럼 전문 요약"]
+    for p in posts:
+        col_html = read(ROOT / "columns" / f"{p['slug']}.html")
+        m_art = re.search(r'<div class="article">(.*?)</div>\s*<div class="col-cta', col_html, re.S)
+        body_txt = ""
+        if m_art:
+            body_txt = html.unescape(re.sub(r"<[^>]+>", " ", m_art.group(1)))
+            body_txt = re.sub(r"\s+", " ", body_txt).strip()[:1200]
+        full_lines.append("")
+        full_lines.append(f"### {p['title']} ({SITE}columns/{p['slug']}.html)")
+        full_lines.append(f"- 발행일: {p['date']} | 카테고리: {p['primary']}")
+        full_lines.append(f"- 요약: {p['summary']}")
+        if body_txt:
+            full_lines.append(f"- 본문 발췌: {body_txt}")
+    full_lines += ["", f"최종 갱신: {LAST_CONTENT_UPDATE}", ""]
+    w.text(ROOT / "llms-full.txt", "\n".join(full_lines), "llms-full.txt")
 
 
 # ---------------------------------------------------------------------------
