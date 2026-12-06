@@ -1856,10 +1856,6 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   content:""; position:absolute; right:-46px; top:-58px; width:186px; height:186px; pointer-events:none;
   border-radius:50%; background:radial-gradient(circle at 32% 32%, rgba(255,255,255,.30), rgba(255,255,255,0) 68%);
 }
-.rvpop-mark{
-  position:absolute; right:14px; bottom:-16px; width:98px; height:93px;
-  color:rgba(255,255,255,.13); fill:currentColor; pointer-events:none;
-}
 .rvpop-x{
   position:absolute; right:12px; top:12px; z-index:2;
   width:34px; height:34px; border-radius:50%; border:0; cursor:pointer;
@@ -2863,9 +2859,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 <!-- ===== 리뷰 삭제 팝업 배너 ===== -->
 <div class="rvpop" id="rvpop" aria-hidden="true">
   <div class="rvpop-backdrop" data-rv-close></div>
-  <div class="rvpop-card" role="dialog" aria-modal="true" aria-labelledby="rvpopTitle" aria-describedby="rvpopNote">
+  <div class="rvpop-card" role="dialog" aria-modal="true" aria-labelledby="rvpopTitle" aria-describedby="rvpopNote" tabindex="-1">
     <div class="rvpop-hero">
-      <svg class="rvpop-mark" viewBox="0 0 568 538" aria-hidden="true"><use href="#i-jump"/></svg>
       <button class="rvpop-x" type="button" data-rv-close aria-label="팝업 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
       <span class="rvpop-kicker">플레이스 리뷰 관리</span>
       <h2 class="rvpop-title" id="rvpopTitle">플레이스 악성 리뷰 삭제</h2>
@@ -4262,8 +4257,12 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     pop.classList.add('open');
     pop.setAttribute('aria-hidden', 'false');
     document.body.classList.add('locked');
-    var x = pop.querySelector('.rvpop-x');
-    if(x){ try { x.focus({ preventScroll: true }); } catch(e){ x.focus(); } }
+    setTimeout(function(){
+      if(!pop.classList.contains('open')) return;
+      var x = pop.querySelector('.rvpop-x') || pop.querySelector('.rvpop-card');
+      if(!x) return;
+      try { x.focus({ preventScroll: true }); } catch(e){ x.focus(); }
+    }, 90);
   }
   function close(){
     if(!pop.classList.contains('open')) return;
