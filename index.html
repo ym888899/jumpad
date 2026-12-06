@@ -1820,6 +1820,121 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 .policy li{ position:relative; padding-left:14px; font-size:12.5px; line-height:1.75; color:var(--muted); }
 .policy li::before{ content:"·"; position:absolute; left:2px; color:var(--blue); font-weight:800; }
 
+/* ===== 13-1. 리뷰 삭제 팝업 배너 ===== */
+.rvpop{
+  position:fixed; inset:0; z-index:210;
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+  visibility:hidden; opacity:0;
+  transition:opacity .26s var(--ease), visibility .26s;
+}
+.rvpop.open{ visibility:visible; opacity:1; }
+.rvpop-backdrop{
+  position:absolute; inset:0; background:rgba(5,14,26,.56);
+  -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+}
+.rvpop-card{
+  position:relative; display:flex; flex-direction:column;
+  width:100%; max-width:432px;
+  max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px);
+  background:#fff; border-radius:22px; overflow:hidden;
+  word-break:keep-all; overflow-wrap:anywhere;
+  transform:translateY(16px) scale(.97);
+  transition:transform .36s var(--ease);
+  box-shadow:0 44px 90px -36px rgba(4,16,34,.6), 0 8px 24px -14px rgba(4,16,34,.28);
+}
+.rvpop.open .rvpop-card{ transform:none; }
+@media(prefers-reduced-motion:reduce){ .rvpop-card{ transition:none; } }
+
+.rvpop-hero{
+  position:relative; overflow:hidden; flex:0 0 auto;
+  padding:26px 24px 22px;
+  background:linear-gradient(135deg,#3183F5 0%,#1D6FE8 52%,#1558BE 100%);
+  color:#fff;
+}
+.rvpop-hero::before{
+  content:""; position:absolute; right:-46px; top:-58px; width:186px; height:186px; pointer-events:none;
+  border-radius:50%; background:radial-gradient(circle at 32% 32%, rgba(255,255,255,.30), rgba(255,255,255,0) 68%);
+}
+.rvpop-mark{
+  position:absolute; right:14px; bottom:-16px; width:98px; height:93px;
+  color:rgba(255,255,255,.13); fill:currentColor; pointer-events:none;
+}
+.rvpop-x{
+  position:absolute; right:12px; top:12px; z-index:2;
+  width:34px; height:34px; border-radius:50%; border:0; cursor:pointer;
+  background:rgba(255,255,255,.16); color:#fff; display:grid; place-items:center;
+  transition:background .18s;
+}
+.rvpop-x:hover{ background:rgba(255,255,255,.32); }
+.rvpop-x svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; }
+.rvpop-kicker{
+  position:relative; display:inline-flex; align-items:center; gap:5px;
+  padding:5px 10px; border-radius:999px;
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+  font-size:10px; font-weight:800; letter-spacing:.14em; color:#fff;
+}
+.rvpop-title{
+  position:relative; margin-top:14px;
+  font-size:22px; font-weight:800; letter-spacing:-.035em; line-height:1.3; color:#fff;
+}
+.rvpop-sub{
+  position:relative; margin-top:7px;
+  font-size:12.5px; line-height:1.65; color:rgba(255,255,255,.84);
+}
+.rvpop-price{
+  position:relative; display:flex; align-items:baseline; gap:6px;
+  margin-top:18px; padding:13px 16px 14px; border-radius:14px; background:#fff;
+  box-shadow:0 14px 28px -18px rgba(4,16,34,.72);
+}
+.rvpop-price-label{ font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--blue); }
+.rvpop-price strong{ font-size:29px; font-weight:900; line-height:1; letter-spacing:-.04em; color:var(--navy); }
+.rvpop-price em{ font-style:normal; font-size:14px; font-weight:800; color:var(--navy); }
+
+.rvpop-body{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:18px 24px 20px;
+}
+.rvpop-note{
+  display:flex; gap:9px; padding:13px 14px; border-radius:12px;
+  background:var(--soft); border:1px solid #E7EEF9;
+  font-size:12.2px; line-height:1.68; font-weight:600; color:#41536B;
+}
+.rvpop-note svg{ width:16px; height:16px; flex:0 0 auto; margin-top:1px; fill:none; stroke:var(--blue); stroke-width:1.8; }
+.rvpop-note b{ font-weight:800; color:var(--navy); }
+.rvpop-cta{ display:flex; flex-direction:column; gap:8px; margin-top:14px; }
+.rvpop-cta .btn{ width:100%; min-height:48px; font-size:14px; }
+.rvpop-cta .btn-outline{ min-height:44px; font-size:13.5px; color:#4B5D75; }
+.rvpop-foot{
+  flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 24px 14px; border-top:1px solid #EFF3F9; background:#fff;
+}
+.rvpop-day{
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none;
+  font-size:12.5px; font-weight:600; color:var(--muted);
+}
+.rvpop-day input{ position:absolute; width:1px; height:1px; margin:0; opacity:0; pointer-events:none; }
+.rvpop-box{
+  width:18px; height:18px; flex:0 0 auto; border-radius:5px;
+  border:1.5px solid #C9D7E9; background:#fff; display:grid; place-items:center;
+  transition:background .16s, border-color .16s;
+}
+.rvpop-box svg{ width:11px; height:11px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .16s; }
+.rvpop-day input:checked + .rvpop-box{ background:linear-gradient(135deg,#3183F5,#1558BE); border-color:#1D6FE8; }
+.rvpop-day input:checked + .rvpop-box svg{ opacity:1; }
+.rvpop-day input:focus-visible + .rvpop-box{ outline:2px solid var(--blue); outline-offset:2px; }
+@media(max-width:480px){
+  .rvpop{ padding:14px; }
+  .rvpop-card{ border-radius:20px; max-height:calc(100dvh - 28px); }
+  .rvpop-hero{ padding:22px 20px 20px; }
+  .rvpop-title{ font-size:20px; }
+  .rvpop-sub{ font-size:12px; }
+  .rvpop-price{ margin-top:16px; padding:12px 14px 13px; }
+  .rvpop-price strong{ font-size:26px; }
+  .rvpop-body{ padding:16px 20px 18px; }
+  .rvpop-foot{ padding:12px 20px 14px; }
+}
+
 /* ===== 14. 토스트 & 리빌 ===== */
 .toast{
   position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
@@ -2744,6 +2859,40 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg><span>무료 진단</span>
   </a>
 </nav>
+
+<!-- ===== 리뷰 삭제 팝업 배너 ===== -->
+<div class="rvpop" id="rvpop" aria-hidden="true">
+  <div class="rvpop-backdrop" data-rv-close></div>
+  <div class="rvpop-card" role="dialog" aria-modal="true" aria-labelledby="rvpopTitle" aria-describedby="rvpopNote">
+    <div class="rvpop-hero">
+      <svg class="rvpop-mark" viewBox="0 0 568 538" aria-hidden="true"><use href="#i-jump"/></svg>
+      <button class="rvpop-x" type="button" data-rv-close aria-label="팝업 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <span class="rvpop-kicker">플레이스 리뷰 관리</span>
+      <h2 class="rvpop-title" id="rvpopTitle">플레이스 악성 리뷰 삭제</h2>
+      <p class="rvpop-sub">악성 리뷰로 매출이 흔들릴 때, 검토부터 대응까지 함께합니다.</p>
+      <div class="rvpop-price">
+        <span class="rvpop-price-label">건당</span><strong>30,000</strong><em>원</em>
+      </div>
+    </div>
+    <div class="rvpop-body">
+      <p class="rvpop-note" id="rvpopNote">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span>100% 삭제할 수 있는 것은 아니며, 미삭제 건에 대해서는 <b>환불 진행</b></span>
+      </p>
+      <div class="rvpop-cta">
+        <button class="btn btn-primary" type="button" data-rv-inquire>상담 문의하기<svg class="ico" aria-hidden="true"><use href="#i-arrow-r"/></svg></button>
+        <button class="btn btn-outline" type="button" data-rv-close>닫기</button>
+      </div>
+    </div>
+    <div class="rvpop-foot">
+      <label class="rvpop-day" for="rvpopToday">
+        <input type="checkbox" id="rvpopToday">
+        <span class="rvpop-box" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+        <span>오늘 하루 보지 않기</span>
+      </label>
+    </div>
+  </div>
+</div>
 
 <!-- ===== 모달 ===== -->
 <div class="modal" id="modal" aria-hidden="true">
@@ -4081,6 +4230,89 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   });
 
 })();
-</script> 
+</script>
+
+<!-- ===== 리뷰 삭제 팝업 배너 ===== -->
+<script>
+(function(){
+  'use strict';
+  var pop = document.getElementById('rvpop');
+  if(!pop) return;
+  var KEY = 'jumpad.reviewPop.hideUntil';
+  var todayEl = document.getElementById('rvpopToday');
+  var lastFocus = null;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function stored(){
+    try { return window.localStorage.getItem(KEY) || ''; } catch(e){ return ''; }
+  }
+  function store(v){
+    try {
+      if(v){ window.localStorage.setItem(KEY, v); }
+      else { window.localStorage.removeItem(KEY); }
+    } catch(e){ /* 저장소를 막은 브라우저에서는 매번 노출 */ }
+  }
+
+  function open(){
+    lastFocus = document.activeElement;
+    pop.classList.add('open');
+    pop.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('locked');
+    var x = pop.querySelector('.rvpop-x');
+    if(x){ try { x.focus({ preventScroll: true }); } catch(e){ x.focus(); } }
+  }
+  function close(){
+    if(!pop.classList.contains('open')) return;
+    store(todayEl && todayEl.checked ? todayStr() : '');
+    pop.classList.remove('open');
+    pop.setAttribute('aria-hidden', 'true');
+    var modal = document.getElementById('modal');
+    if(!modal || !modal.classList.contains('open')) document.body.classList.remove('locked');
+    if(lastFocus && lastFocus.focus){
+      try { lastFocus.focus({ preventScroll: true }); } catch(e){ lastFocus.focus(); }
+    }
+  }
+  function inquire(){
+    close();
+    var sel = document.getElementById('fService');
+    if(sel && sel.querySelector('option[value="place"]')){
+      sel.value = 'place';
+      sel.classList.add('filled');
+    }
+    var contact = document.getElementById('contact');
+    if(contact) contact.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    var card = document.getElementById('formCard');
+    if(card){ card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); }
+    setTimeout(function(){
+      var n = document.getElementById('fName');
+      if(n) n.focus({ preventScroll: true });
+    }, reduced ? 60 : 680);
+  }
+
+  pop.addEventListener('click', function(e){
+    if(e.target.closest('[data-rv-close]')){ e.preventDefault(); close(); return; }
+    if(e.target.closest('[data-rv-inquire]')){ e.preventDefault(); inquire(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(!pop.classList.contains('open')) return;
+    if(e.key === 'Escape'){ close(); return; }
+    if(e.key === 'Tab'){
+      var focusables = Array.prototype.slice.call(pop.querySelectorAll('button, input')).filter(function(el){
+        return el.offsetParent !== null && !el.disabled;
+      });
+      if(!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  if(stored() !== todayStr()) setTimeout(open, reduced ? 60 : 420);
+})();
+</script>
 </body>
 </html>
