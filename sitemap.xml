@@ -262,6 +262,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://jumpad.kr/columns/press-release-angle.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/press-release-angle.webp</image:loc>
+      <image:title>보도자료, 기사가 되는 각도와 구조 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://jumpad.kr/columns/place-visit-conversion.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>

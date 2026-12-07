@@ -1,7 +1,36 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "site": "https://jumpad.kr/",
   "posts": [
+    {
+      "slug": "press-release-angle",
+      "title": "보도자료, 기사가 되는 각도와 구조",
+      "primary": "언론홍보",
+      "cats": [
+        "언론홍보"
+      ],
+      "tags": [
+        "보도자료 작성법",
+        "보도자료 배포",
+        "기사화",
+        "언론홍보",
+        "표시광고법",
+        "보도자료 구조"
+      ],
+      "date": "2026-12-07",
+      "read": "9분",
+      "hook": [
+        "각도 · 구조",
+        "배포 · 링크"
+      ],
+      "summary": "같은 소식도 각도에 따라 기사가 되거나 광고처럼 읽힙니다. 기사가 되는 다섯 각도와 한 장짜리 구조, 배포 전후 점검.",
+      "thumb": 3,
+      "service": "press",
+      "image": "assets/columns/press-release-angle.webp",
+      "image_w": 1200,
+      "image_h": 675,
+      "image_alt": "보도자료, 기사가 되는 각도와 구조 — 점프애드 칼럼 대표 이미지"
+    },
     {
       "slug": "place-visit-conversion",
       "title": "플레이스 저장·길찾기·리뷰, 방문으로 이어지는 동선 설계",

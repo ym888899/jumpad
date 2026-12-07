@@ -6,8 +6,16 @@
     <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0900</lastBuildDate>
     <generator>build_seo.py</generator>
+    <item>
+      <title>보도자료, 기사가 되는 각도와 구조</title>
+      <link>https://jumpad.kr/columns/press-release-angle.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/press-release-angle.html</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0900</pubDate>
+      <category>언론홍보</category>
+      <description>같은 소식도 각도에 따라 기사가 되거나 광고처럼 읽힙니다. 기사가 되는 다섯 각도와 한 장짜리 구조, 배포 전후 점검.</description>
+    </item>
     <item>
       <title>플레이스 저장·길찾기·리뷰, 방문으로 이어지는 동선 설계</title>
       <link>https://jumpad.kr/columns/place-visit-conversion.html</link>
