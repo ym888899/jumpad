@@ -881,7 +881,8 @@ Sitemap: {SITE}rss.xml
 
 # ── 사이트 소유 확인 ───────────────────────────────────────
 # Daum 웹마스터도구 인증 코드 (임의로 삭제하지 마세요)
-#DaumWebMasterTool:d9947913704110fedc7005b6811cc01dd6d00f373134a1e8539e557727e6da2f:1kNYC9tT1d+z9+cZN4i42A==
+# https://jumpad.kr 등록분
+#DaumWebMasterTool:aabda816e4c193f92d657e83cbbac61f3c57ebffe9975dc376cb92ffe00b83ae:1kNYC9tT1d+z9+cZN4i42A==
 """
     w.text(ROOT / "robots.txt", robots, "robots.txt")
 
