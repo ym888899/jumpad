@@ -878,6 +878,10 @@ Allow: /
 Sitemap: {SITE}sitemap.xml
 Sitemap: {SITE}image-sitemap.xml
 Sitemap: {SITE}rss.xml
+
+# ── 사이트 소유 확인 ───────────────────────────────────────
+# Daum 웹마스터도구 인증 코드 (임의로 삭제하지 마세요)
+#DaumWebMasterTool:d9947913704110fedc7005b6811cc01dd6d00f373134a1e8539e557727e6da2f:1kNYC9tT1d+z9+cZN4i42A==
 """
     w.text(ROOT / "robots.txt", robots, "robots.txt")
 
