@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>viewport check</title>
+<style>
+  body{ margin:0; background:#c9d4e2; font-family:-apple-system,'Malgun Gothic',sans-serif; }
+  .row{ padding:10px 10px 0; }
+  .cap{ display:inline-block; margin-bottom:6px; padding:4px 10px; border-radius:6px; background:#0b1f3a; color:#fff; font-size:12px; font-weight:700; }
+  .band{ position:relative; overflow:hidden; background:#fff; border:1px solid #94a9c2; }
+  .band iframe{ display:block; border:0; background:#fff; }
+  .mob{ display:flex; align-items:flex-start; gap:12px; }
+  .mob .band{ width:390px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <span class="cap">PC 1440 · 상단 (0–900)</span>
+  <div class="band" style="width:1440px;height:900px">
+    <iframe src="order-n5-9x4k.html?cb=f1" width="1440" height="2600" title="pc-top"></iframe>
+  </div>
+</div>
+
+<div class="row">
+  <span class="cap">PC 1440 · 접수 정보 (900–1800)</span>
+  <div class="band" style="width:1440px;height:900px">
+    <iframe src="order-n5-9x4k.html?cb=f2" width="1440" height="2600" style="margin-top:-900px" title="pc-form"></iframe>
+  </div>
+</div>
+
+<div class="row mob">
+  <div>
+    <span class="cap">모바일 390 · N5 맛집</span>
+    <div class="band" style="height:844px">
+      <iframe src="order-n5-9x4k.html?cb=m1" width="390" height="844" title="m-default"></iframe>
+    </div>
+  </div>
+  <div>
+    <span class="cap">모바일 390 · 레몬 슬롯</span>
+    <div class="band" style="height:844px">
+      <iframe src="order-n5-9x4k.html?cb=m2" width="390" height="844" title="m-lemon"></iframe>
+    </div>
+  </div>
+  <div>
+    <span class="cap">모바일 390 · N5 저장</span>
+    <div class="band" style="height:844px">
+      <iframe src="order-n5-9x4k.html?cb=m3" width="390" height="844" title="m-save"></iframe>
+    </div>
+  </div>
+  <div>
+    <span class="cap">모바일 390 · 접수 정보</span>
+    <div class="band" style="height:844px">
+      <iframe src="order-n5-9x4k.html?cb=m4" width="390" height="3000" style="margin-top:-844px" title="m-form"></iframe>
+    </div>
+  </div>
+</div>
+</body>
+</html>
