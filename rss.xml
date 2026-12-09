@@ -6,8 +6,16 @@
     <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0900</lastBuildDate>
     <generator>build_seo.py</generator>
+    <item>
+      <title>블로그 스킨·키워드·기자단, 검색 자산이 되는 3층 구조</title>
+      <link>https://jumpad.kr/columns/blog-skin-keyword-group.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/blog-skin-keyword-group.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0900</pubDate>
+      <category>블로그</category>
+      <description>블로그는 광고가 끝나도 검색에 남는 자산입니다. 스킨·키워드·기자단 세 층을 어떤 순서로 쌓고, 30일 동안 무엇을 확인해야 하는지 정리했습니다.</description>
+    </item>
     <item>
       <title>보도자료, 기사가 되는 각도와 구조</title>
       <link>https://jumpad.kr/columns/press-release-angle.html</link>

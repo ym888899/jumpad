@@ -1,7 +1,36 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "site": "https://jumpad.kr/",
   "posts": [
+    {
+      "slug": "blog-skin-keyword-group",
+      "title": "블로그 스킨·키워드·기자단, 검색 자산이 되는 3층 구조",
+      "primary": "블로그",
+      "cats": [
+        "블로그"
+      ],
+      "tags": [
+        "블로그 마케팅",
+        "네이버 블로그 상위노출",
+        "블로그 기자단",
+        "블로그 스킨",
+        "키워드 콘텐츠",
+        "블로그 저품질"
+      ],
+      "date": "2026-12-09",
+      "read": "9분",
+      "hook": [
+        "스킨 · 키워드",
+        "기자단 · 30일"
+      ],
+      "summary": "블로그는 광고가 끝나도 검색에 남는 자산입니다. 스킨·키워드·기자단 세 층을 어떤 순서로 쌓고, 30일 동안 무엇을 확인해야 하는지 정리했습니다.",
+      "thumb": 2,
+      "service": "blog",
+      "image": "assets/columns/blog-skin-keyword-group.webp",
+      "image_w": 1200,
+      "image_h": 675,
+      "image_alt": "블로그 스킨·키워드·기자단, 검색 자산이 되는 3층 구조 — 점프애드 칼럼 대표 이미지"
+    },
     {
       "slug": "press-release-angle",
       "title": "보도자료, 기사가 되는 각도와 구조",

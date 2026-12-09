@@ -37,6 +37,7 @@
 - 전체 상세 컨텍스트(AI용): https://jumpad.kr/llms-full.txt
 
 ## 칼럼 (최신순)
+- [블로그 스킨·키워드·기자단, 검색 자산이 되는 3층 구조](https://jumpad.kr/columns/blog-skin-keyword-group.html) — 2026-12-09 · 블로그는 광고가 끝나도 검색에 남는 자산입니다. 스킨·키워드·기자단 세 층을 어떤 순서로 쌓고, 30일 동안 무엇을 확인해야 하는지 정리했습니다.
 - [보도자료, 기사가 되는 각도와 구조](https://jumpad.kr/columns/press-release-angle.html) — 2026-12-07 · 같은 소식도 각도에 따라 기사가 되거나 광고처럼 읽힙니다. 기사가 되는 다섯 각도와 한 장짜리 구조, 배포 전후 점검.
 - [플레이스 저장·길찾기·리뷰, 방문으로 이어지는 동선 설계](https://jumpad.kr/columns/place-visit-conversion.html) — 2026-12-05 · 조회수보다 저장, 저장보다 길찾기. 노출에서 방문·리뷰까지 네 단계로 나눠 점검하는 플레이스 운영법.
 - [스마트스토어·쿠팡·에이블리 신상품, 첫 30일 리뷰·전환 설계](https://jumpad.kr/columns/store-review-launch.html) — 2026-12-05 · 오픈 전 준비부터 첫 7일 초기 리뷰, 8~30일 전환 구조까지. 채널별 차이와 정책상 지켜야 할 선.
