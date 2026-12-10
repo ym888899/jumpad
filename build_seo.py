@@ -182,7 +182,7 @@ for _s in SERVICES:
 INDEX = {
     "path": "index.html",
     "url": SITE,
-    "title": "플레이스 · 스마트스토어 · 리뷰 · 언론보도대행사 · 바이럴 마케팅 | 점프애드",
+    "title": "점프애드 | 플레이스·스마트스토어·언론보도 마케팅 대행사",
     "description": ORG["description"],
     "image": "og-image.png",
     "priority": "1.0",
