@@ -43,7 +43,7 @@ POSTS_JSON = ROOT / "columns" / "posts.json"
 
 SITE = "https://jumpad.kr/"
 SITE_NAME = "점프애드"
-LAST_CONTENT_UPDATE = "2026-12-05"  # 주요 SEO 개편 반영일 (사이트맵 lastmod)
+LAST_CONTENT_UPDATE = "2026-12-10"  # 주요 SEO 개편 반영일 (사이트맵 lastmod)
 INDEXNOW_KEY = "9f4c1a72b8e35d604c7a91e2d5b3f806"
 
 ORG = {
@@ -59,7 +59,7 @@ ORG = {
     "locality": "서울특별시 서초구",
     "region": "서울특별시",
     "description": (
-        "플레이스 · 스마트스토어 · 쿠팡 · 에이블리 · 리뷰 · 트래픽 · 언론보도대행사 · 언론홍보 · "
+        "플레이스 · 스마트스토어 · 쿠팡 · 에이블리 · 리뷰 · 가구매 · 트래픽 · 언론보도대행사 · 언론홍보 · "
         "블로그 · 기자단 · 맘카페 바이럴 마케팅 · 당근 홍보 · 숏폼 영상 제작 · 웹사이트 제작 | 점프애드, jumpad"
     ),
     "slogan": "누적 송출 15만 건, 함께한 고객사 1만 8천 곳, 파트너 매체 157곳",
@@ -182,7 +182,7 @@ for _s in SERVICES:
 INDEX = {
     "path": "index.html",
     "url": SITE,
-    "title": "점프애드 | 플레이스·스마트스토어·언론보도 마케팅 대행사",
+    "title": "점프애드 | 플레이스·스마트스토어·리뷰·가구매·언론보도 마케팅",
     "description": ORG["description"],
     "image": "og-image.png",
     "priority": "1.0",
@@ -994,7 +994,7 @@ def build_llms(w: Writer, posts: list[dict]) -> None:
         "",
         f"> 점프애드는 {ORG['legalName']}이 운영하는 온라인 마케팅 대행사입니다. "
         "네이버 플레이스, 스마트스토어·쿠팡·에이블리·오늘의집 쇼핑몰, 리뷰, 언론홍보, 블로그, "
-        "맘카페 바이럴, 당근, 숏폼 영상 제작, 웹사이트 제작까지 9개 채널을 한 팀이 운영합니다.",
+        "카페 바이럴, 당근, 숏폼 영상 제작, 웹사이트 제작까지 9개 채널을 한 팀이 운영합니다.",
         "",
         "## 회사 정보",
         f"- 상호: {ORG['name']} / 사업자명: {ORG['legalName']} / 영문: {ORG['alternateName']}",

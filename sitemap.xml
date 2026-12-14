@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jumpad.kr/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -53,19 +53,19 @@
   </url>
   <url>
     <loc>https://jumpad.kr/columns.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jumpad.kr/privacy.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://jumpad.kr/services/place.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -87,7 +87,7 @@
   </url>
   <url>
     <loc>https://jumpad.kr/services/store.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -109,7 +109,7 @@
   </url>
   <url>
     <loc>https://jumpad.kr/services/review.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -131,7 +131,7 @@
   </url>
   <url>
     <loc>https://jumpad.kr/services/press.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -153,7 +153,7 @@
   </url>
   <url>
     <loc>https://jumpad.kr/services/blog.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -175,7 +175,7 @@
   </url>
   <url>
     <loc>https://jumpad.kr/services/cafe.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -197,7 +197,7 @@
   </url>
   <url>
     <loc>https://jumpad.kr/services/danggeun.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -219,7 +219,7 @@
   </url>
   <url>
     <loc>https://jumpad.kr/services/video.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -241,7 +241,7 @@
   </url>
   <url>
     <loc>https://jumpad.kr/services/web.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -259,6 +259,56 @@
     <image:image>
       <image:loc>https://jumpad.kr/assets/services/web-detail-03.webp</image:loc>
       <image:title>웹사이트 제작 상세 이미지 3</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://jumpad.kr/columns/store-ranking-setup.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/store-ranking-setup.webp</image:loc>
+      <image:title>스마트스토어·쿠팡 상위노출, 상품명·속성·리뷰의 순서 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://jumpad.kr/columns/website-build-structure.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/website-build-structure.webp</image:loc>
+      <image:title>홈페이지 제작, 디자인보다 먼저 정하는 구조 다섯 가지 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://jumpad.kr/columns/cafe-viral-board-rules.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/cafe-viral-board-rules.webp</image:loc>
+      <image:title>맘카페·지역 카페 바이럴, 회원 수보다 먼저 볼 세 가지 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://jumpad.kr/columns/review-reputation-playbook.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/review-reputation-playbook.webp</image:loc>
+      <image:title>영수증 리뷰부터 체험단까지, 리뷰를 자산으로 쌓는 순서 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://jumpad.kr/columns/danggeun-bizprofile-neighbor.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/danggeun-bizprofile-neighbor.webp</image:loc>
+      <image:title>당근 비즈프로필·소식·단골, 동네 이웃을 손님으로 바꾸는 법 — 점프애드 칼럼 대표 이미지</image:title>
     </image:image>
   </url>
   <url>
