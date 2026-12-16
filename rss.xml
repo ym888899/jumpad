@@ -6,8 +6,16 @@
     <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0900</lastBuildDate>
     <generator>build_seo.py</generator>
+    <item>
+      <title>문의는 오는데 계약이 안 된다면, 상담 첫 응대의 순서</title>
+      <link>https://jumpad.kr/columns/inquiry-response-rules.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/inquiry-response-rules.html</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
+      <category>상담 전환</category>
+      <description>문의가 와도 계약까지 가지 않는다면 첫 응답·견적·재연락에서 손님이 멈춥니다. 첫 응답 다섯 요소, 채널별 답장 문구, 세 가지 견적안, 재연락 주기와 개인정보·광고 표시 기준을 정리했습니다.</description>
+    </item>
     <item>
       <title>스마트스토어·쿠팡 상위노출, 상품명·속성·리뷰의 순서</title>
       <link>https://jumpad.kr/columns/store-ranking-setup.html</link>
