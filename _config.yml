@@ -1,0 +1,12 @@
+# GitHub Pages(Jekyll) 빌드 설정 — jumpad.kr
+#
+# 사이트 운영에 필요 없는 내부 문서·빌드 스크립트는 배포 결과물에서 뺀다.
+# 이 목록에서 빠지면 그대로 공개된다(예: https://jumpad.kr/columns/posts.json → 200).
+exclude:
+  - README.md
+  - build_columns.py
+  - build_seo.py
+  - columns/README.md
+  - columns/posts.json
+  - columns/_template.html
+  - __pycache__

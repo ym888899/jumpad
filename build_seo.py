@@ -45,6 +45,7 @@ SITE = "https://jumpad.kr/"
 SITE_NAME = "점프애드"
 LAST_CONTENT_UPDATE = "2026-12-10"  # 주요 SEO 개편 반영일 (사이트맵 lastmod)
 INDEXNOW_KEY = "9f4c1a72b8e35d604c7a91e2d5b3f806"
+DESC_MAX_CHARS = 80  # 네이버 서치어드바이저 기준: description·og:description 80자 이내
 
 ORG = {
     "name": "점프애드",
@@ -58,9 +59,11 @@ ORG = {
     "geo": {"lat": 37.4782744, "lng": 126.9837537},
     "locality": "서울특별시 서초구",
     "region": "서울특별시",
+    # 메타 description·og:description 은 네이버 서치어드바이저 기준 80자 이내여야 한다.
+    # (index.html 의 <meta name="description"> 와 같은 문장을 쓴다)
     "description": (
-        "플레이스 · 스마트스토어 · 쿠팡 · 에이블리 · 리뷰 · 가구매 · 트래픽 · 언론보도대행사 · 언론홍보 · "
-        "블로그 · 기자단 · 맘카페 바이럴 마케팅 · 당근 홍보 · 숏폼 영상 제작 · 웹사이트 제작 | 점프애드, jumpad"
+        "플레이스·스마트스토어·리뷰·가구매·언론홍보·블로그·카페·당근·영상·웹사이트 마케팅을 한 팀이 운영합니다. "
+        "30초 무료 진단으로 상담하세요."
     ),
     "slogan": "누적 송출 15만 건, 함께한 고객사 1만 8천 곳, 파트너 매체 157곳",
     "foundingDate": "2017-10-10",
@@ -1141,6 +1144,19 @@ def validate() -> list[str]:
         text = read(page)
         rel = page.relative_to(ROOT)
         parse_jsonld(page)
+        # 네이버 서치어드바이저 "description 80자 초과" 경고 방지 — 검색 결과에 쓰이는 설명은 80자 이내
+        for label, pat in (
+            ("meta description", r'<meta name="description" content="([^"]*)"'),
+            ("og:description", r'<meta property="og:description" content="([^"]*)"'),
+            ("twitter:description", r'<meta name="twitter:description" content="([^"]*)"'),
+        ):
+            found = re.search(pat, text, re.I)
+            if not found:
+                continue
+            value = html.unescape(found.group(1)).strip()
+            if len(value) > DESC_MAX_CHARS:
+                problems.append(
+                    f"{rel}: {label} {len(value)}자 — {DESC_MAX_CHARS}자 초과 (앞부분: {value[:30]}…)")
         for tag, pat in (
             ("<title>", r"<title>[^<]+</title>"),
             ("meta description", r'<meta name="description" content="[^"]+"'),
@@ -1369,8 +1385,7 @@ def main() -> None:
         print("\n문제:")
         for p in problems:
             print("  ✗", p)
-        if not args.check:
-            sys.exit(1)
+        sys.exit(1)
     else:
         print("\n검증 통과: HTML 메타·JSON-LD·사이트맵·RSS·아이콘 모두 정상")
 

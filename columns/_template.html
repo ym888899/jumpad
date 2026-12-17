@@ -12,6 +12,8 @@
      · 따라서 아래 HERO-IMG:START ~ HERO-IMG:END 주석 마커는 지우지 마세요.
   5) git add -A && git commit -m "칼럼: <제목>" && git push
   · 본문은 1,500자 이상, H2 4개 이상, 실제 사례·체크리스트를 넣으면 노출에 유리합니다.
+  · description·og:description·twitter:description 은 세 곳 모두 같은 문장, 80자 이내로 씁니다.
+    (네이버 서치어드바이저가 80자 초과를 경고합니다. 넘으면 build_columns.py --check 가 실패합니다.)
   · canonical / og:url 의 slug, 날짜(article:published_time)를 반드시 함께 바꾸세요.
   · 해당 상품 상세페이지(/services/<slug>.html)로 내부 링크를 1개 이상 넣습니다.
 ===================================================================== -->
@@ -27,7 +29,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="[교체] 80~155자 요약. 목록과 공유 미리보기에 노출됩니다.">
+<meta name="description" content="[교체] 50~80자 요약. 목록과 공유 미리보기에 노출됩니다. 80자를 넘으면 build_columns.py 가 멈춥니다.">
 <meta name="keywords" content="[교체] 핵심 키워드 5개, 점프애드">
 <link rel="canonical" href="https://jumpad.kr/columns/[교체-slug].html">
 <meta name="robots" content="index,follow,max-image-preview:large">

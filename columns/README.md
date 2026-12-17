@@ -25,6 +25,8 @@ assets/columns/<slug>.webp   # 칼럼 대표 이미지 (1200×675 · 80KB 이하
    - `<!-- HERO-IMG:START -->` ~ `<!-- HERO-IMG:END -->` 마커는 지우지 마세요. 본문 최상단 대표 이미지가 들어가는 자리입니다.
 2. 파일 안의 `[교체]` 표시를 모두 바꿉니다.
    - `<title>`, `meta description`, `canonical`, `og:*`, JSON-LD의 제목·날짜·slug
+   - **`meta description` · `og:description` · `twitter:description` 은 세 곳 모두 같은 문장, 80자 이내**
+     (네이버 서치어드바이저가 80자 초과를 경고합니다. 넘으면 `build_columns.py --check`가 실패합니다.)
    - 본문은 **1,500자 이상**, H2 4개 이상, 실제 사례·체크리스트 포함
    - 해당 상품 상세페이지(`../services/<slug>.html`) 내부 링크 1개 이상
 3. 대표 이미지를 `assets/columns/<slug>.webp`로 만듭니다.
@@ -84,3 +86,13 @@ GitHub Pages가 1~2분 안에 자동 반영합니다.
 - `_template.html`은 목록에 노출되지 않습니다(파일명이 `_`로 시작, posts.json에 없음).
 - 날짜(`date`)는 `YYYY-MM-DD` 형식이어야 정렬이 맞습니다.
 - 글을 지울 때는 HTML 파일 삭제 + posts.json 항목 삭제 후 `build_columns.py`를 다시 실행하세요.
+
+## 공개되지 않는 내부 파일 (건드리지 마세요)
+
+`build_columns.py` · `build_seo.py` · `columns/posts.json` · `columns/README.md` · `columns/_template.html`은
+사이트 소스에만 있고 **jumpad.kr 에서는 404** 입니다. 저장소 루트의 `_config.yml` `exclude:` 목록이
+GitHub Pages(Jekyll) 빌드에서 이 파일들을 빼기 때문입니다.
+
+- 이 목록에서 빼면 `https://jumpad.kr/columns/posts.json` 처럼 내부 파일이 그대로 공개됩니다. 추가하지 마세요.
+- 내부 파일을 새로 만들 때는 이름을 `_`로 시작하게 하거나(`_note.md` 등) `_config.yml` `exclude:`에 넣으세요.
+- `python3 build_seo.py --check` 는 404 여부까지는 확인하지 않습니다. 배포 후 한 번씩 직접 확인하세요.
