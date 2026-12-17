@@ -6,8 +6,16 @@
     <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0900</lastBuildDate>
     <generator>build_seo.py</generator>
+    <item>
+      <title>월 마케팅비 30·100·300만원, 먼저 쓸 곳과 미룰 곳</title>
+      <link>https://jumpad.kr/columns/marketing-budget-order.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/marketing-budget-order.html</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+      <category>예산·전략</category>
+      <description>마케팅비가 적을수록 어디에 먼저 쓰는지가 결과를 바꿉니다. 0원으로 먼저 할 일, 30만원·100만원·300만원 단계별 구성 예시, 채널별 단가와 싼 견적의 함정, 예산이 새는 세 가지, 3개월 캘린더를 정리했습니다.</description>
+    </item>
     <item>
       <title>문의는 오는데 계약이 안 된다면, 상담 첫 응대의 순서</title>
       <link>https://jumpad.kr/columns/inquiry-response-rules.html</link>
