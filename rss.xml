@@ -6,8 +6,16 @@
     <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0900</lastBuildDate>
     <generator>build_seo.py</generator>
+    <item>
+      <title>챗GPT·제미나이 추천에 가게가 나오는 법, AI 검색 노출 점검 순서</title>
+      <link>https://jumpad.kr/columns/ai-search-visibility.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/ai-search-visibility.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+      <category>AI 검색</category>
+      <description>AI 검색은 정확한 가게 정보와 질문에 답하는 글에서 출처를 고릅니다. 정보 통일부터 크롤러·콘텐츠·측정까지 순서로 정리했습니다.</description>
+    </item>
     <item>
       <title>월 마케팅비 30·100·300만원, 먼저 쓸 곳과 미룰 곳</title>
       <link>https://jumpad.kr/columns/marketing-budget-order.html</link>

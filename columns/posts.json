@@ -1,7 +1,39 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "site": "https://jumpad.kr/",
   "posts": [
+    {
+      "slug": "ai-search-visibility",
+      "title": "챗GPT·제미나이 추천에 가게가 나오는 법, AI 검색 노출 점검 순서",
+      "primary": "AI 검색",
+      "cats": [
+        "AI 검색",
+        "웹사이트"
+      ],
+      "tags": [
+        "AI 검색 노출",
+        "생성엔진최적화",
+        "GEO",
+        "챗GPT 검색",
+        "네이버 AI 브리핑",
+        "AI 검색 최적화",
+        "구조화 데이터",
+        "robots.txt"
+      ],
+      "date": "2026-12-18",
+      "read": "10분",
+      "hook": [
+        "정보 통일 · 크롤러",
+        "질문에 답하는 글"
+      ],
+      "summary": "AI 검색은 정확한 가게 정보와 질문에 답하는 글에서 출처를 고릅니다. 정보 통일부터 크롤러·콘텐츠·측정까지 순서로 정리했습니다.",
+      "thumb": 3,
+      "service": "web",
+      "image": "assets/columns/ai-search-visibility.webp",
+      "image_w": 1200,
+      "image_h": 675,
+      "image_alt": "챗GPT·제미나이 추천에 가게가 나오는 법 — 점프애드 칼럼 대표 이미지"
+    },
     {
       "slug": "marketing-budget-order",
       "title": "월 마케팅비 30·100·300만원, 먼저 쓸 곳과 미룰 곳",
