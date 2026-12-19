@@ -6,8 +6,16 @@
     <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0900</lastBuildDate>
     <generator>build_seo.py</generator>
+    <item>
+      <title>광고비 썼는데 어디서 온 손님인지 모르겠다면, 유입 경로·문의 출처 기록 순서</title>
+      <link>https://jumpad.kr/columns/lead-source-tracking.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/lead-source-tracking.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
+      <category>측정·분석</category>
+      <description>손님은 어디서 왔는지 말해 주지 않습니다. 문의 출처를 적는 다섯 칸, 채널을 가르는 UTM·번호·채팅, GA4와 네이버 통계 보는 곳, 숫자를 읽는 순서와 이번 주 세팅 체크리스트를 정리했습니다.</description>
+    </item>
     <item>
       <title>챗GPT·제미나이 추천에 가게가 나오는 법, AI 검색 노출 점검 순서</title>
       <link>https://jumpad.kr/columns/ai-search-visibility.html</link>

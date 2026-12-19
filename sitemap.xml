@@ -262,6 +262,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://jumpad.kr/columns/lead-source-tracking.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/lead-source-tracking.webp</image:loc>
+      <image:title>광고비 썼는데 어디서 온 손님인지 모르겠다면 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://jumpad.kr/columns/ai-search-visibility.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
