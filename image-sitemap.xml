@@ -192,6 +192,13 @@
     </image:image>
   </url>
   <url>
+    <loc>https://jumpad.kr/columns/offline-qr-print-guide.html</loc>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/offline-qr-print-guide.webp</image:loc>
+      <image:title>전단·명함·테이블 안내판, 오프라인 홍보물에 QR 코드를 넣는 순서 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://jumpad.kr/columns/store-photo-shooting-guide.html</loc>
     <image:image>
       <image:loc>https://jumpad.kr/assets/columns/store-photo-shooting-guide.webp</image:loc>
