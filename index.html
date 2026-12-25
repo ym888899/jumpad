@@ -1978,6 +1978,126 @@ ul,ol{ margin:0; padding:0; list-style:none; }
   .rvpop-foot{ padding:12px 20px 14px; }
 }
 
+/* ===== 13-2. 연말 고객사 감사 팝업 (YE_POPUP) ===== */
+/* YE_POPUP:START — 2026 연말 감사 팝업 스타일. 끄기/삭제 방법은 본문 하단 YE_POPUP 스크립트 주석 참고 */
+.yepop{
+  position:fixed; inset:0; z-index:215;
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+  visibility:hidden; opacity:0;
+  transition:opacity .26s var(--ease), visibility .26s;
+}
+.yepop.open{ visibility:visible; opacity:1; }
+.yepop-backdrop{
+  position:absolute; inset:0; background:rgba(5,14,26,.58);
+  -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+}
+.yepop-card{
+  position:relative; display:flex; flex-direction:column;
+  width:100%; max-width:440px;
+  max-height:calc(100vh - 40px); max-height:calc(100dvh - 40px);
+  background:#fff; border-radius:24px; overflow:hidden;
+  word-break:keep-all; overflow-wrap:anywhere;
+  transform:translateY(16px) scale(.97);
+  transition:transform .36s var(--ease);
+  box-shadow:0 44px 90px -36px rgba(4,16,34,.6), 0 8px 24px -14px rgba(4,16,34,.28);
+}
+.yepop.open .yepop-card{ transform:none; }
+.yepop-card:focus{ outline:none; }
+@media(prefers-reduced-motion:reduce){ .yepop-card{ transition:none; } }
+
+.yepop-hero{
+  position:relative; overflow:hidden; flex:0 0 auto;
+  padding:24px 26px 24px;
+  background:
+    radial-gradient(130% 120% at 100% 0%, rgba(76,195,255,.26) 0%, rgba(76,195,255,0) 52%),
+    linear-gradient(152deg,#0A1C36 0%,#0F2D54 54%,#174C99 100%);
+  color:#fff;
+}
+.yepop-hero::after{
+  content:""; position:absolute; left:26px; right:26px; bottom:0; height:1px; pointer-events:none;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.18), rgba(255,255,255,0));
+}
+.yepop-year{
+  position:absolute; right:14px; bottom:-18px; z-index:0; pointer-events:none; user-select:none;
+  font-size:104px; font-weight:900; letter-spacing:-.06em; line-height:1;
+  color:rgba(255,255,255,.055);
+}
+.yepop-x{
+  position:absolute; right:14px; top:14px; z-index:3;
+  width:34px; height:34px; border-radius:50%; border:0; cursor:pointer;
+  background:rgba(255,255,255,.14); color:#fff; display:grid; place-items:center;
+  transition:background .18s;
+}
+.yepop-x:hover{ background:rgba(255,255,255,.28); }
+.yepop-x svg{ width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; }
+.yepop-brand{ position:relative; z-index:1; display:flex; align-items:center; gap:8px; padding-right:44px; }
+.yepop-mark{ width:22px; height:21px; display:block; }
+.yepop-mark svg{ width:100%; height:100%; display:block; }
+.yepop-brand-txt{ display:flex; align-items:baseline; gap:6px; }
+.yepop-brand-txt strong{ font-size:13px; font-weight:800; letter-spacing:-.02em; color:#fff; }
+.yepop-brand-txt em{ font-style:normal; font-size:8px; font-weight:800; letter-spacing:.22em; color:rgba(255,255,255,.6); }
+.yepop-badge{
+  position:relative; z-index:1; display:inline-flex; align-items:center; gap:6px;
+  margin-top:20px; padding:5px 11px; border-radius:999px;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+  font-size:10.5px; font-weight:800; letter-spacing:.1em; color:#DCEBFF;
+}
+.yepop-badge i{ width:5px; height:5px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px rgba(255,176,32,.18); }
+.yepop-title{
+  position:relative; z-index:1; margin-top:12px;
+  font-size:22px; font-weight:800; letter-spacing:-.035em; line-height:1.42; color:#fff;
+  text-wrap:balance;
+}
+.yepop-title em{ font-style:normal; color:#8FD0FF; }
+
+.yepop-body{
+  flex:1 1 auto; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:20px 26px 22px;
+}
+.yepop-msg{ font-size:14px; line-height:1.82; letter-spacing:-.01em; color:#44566E; }
+.yepop-signoff{
+  display:flex; align-items:center; justify-content:space-between; gap:8px 14px; flex-wrap:wrap;
+  margin-top:16px; padding:14px 16px; border-radius:14px;
+  background:linear-gradient(135deg,#F4F8FE 0%,#EAF2FE 100%);
+  border:1px solid #DDE9FA;
+}
+.yepop-wish{ font-size:15px; font-weight:800; letter-spacing:-.025em; color:var(--navy); }
+.yepop-name{ font-size:13px; font-weight:700; letter-spacing:.02em; color:var(--blue-d); white-space:nowrap; }
+.yepop-foot{
+  flex:0 0 auto; display:flex; gap:8px;
+  padding:14px 26px 16px; border-top:1px solid #EFF3F9; background:#fff;
+}
+.yepop-btn{
+  flex:1 1 0; min-height:46px; padding:0 12px; border-radius:12px; cursor:pointer;
+  font-family:inherit; font-size:13.5px; font-weight:700; letter-spacing:-.01em; line-height:1.2;
+  transition:transform .18s var(--ease), box-shadow .18s, background .18s, border-color .18s, color .18s;
+}
+.yepop-btn-mute{ background:#fff; color:#4B5D75; border:1px solid var(--line); }
+.yepop-btn-mute:hover{ border-color:#BFD5F5; color:var(--blue); background:#F8FBFF; }
+.yepop-btn-primary{
+  border:0; color:#fff;
+  background:linear-gradient(135deg,#3183F5 0%,#1D6FE8 55%,#1558BE 100%);
+  box-shadow:0 12px 24px -14px rgba(29,111,232,.85);
+}
+.yepop-btn-primary:hover{ transform:translateY(-1px); box-shadow:0 16px 28px -14px rgba(29,111,232,.95); }
+@media(max-width:480px){
+  .yepop{ padding:14px; }
+  .yepop-card{ border-radius:20px; max-height:calc(100dvh - 28px); }
+  .yepop-hero{ padding:20px 20px 20px; }
+  .yepop-title{ font-size:19px; }
+  .yepop-year{ font-size:88px; }
+  .yepop-body{ padding:16px 20px 18px; }
+  .yepop-msg{ font-size:13.5px; line-height:1.78; }
+  .yepop-signoff{ margin-top:14px; padding:12px 14px; }
+  .yepop-wish{ font-size:14px; }
+  .yepop-foot{ padding:12px 20px 14px; }
+  .yepop-btn{ min-height:44px; font-size:13px; }
+}
+@media(max-width:360px){ .yepop-btn{ padding:0 6px; font-size:12.5px; } }
+@media print{ .yepop{ display:none !important; } }
+/* YE_POPUP:END */
+
 /* ===== 14. 토스트 & 리빌 ===== */
 .toast{
   position:fixed; left:50%; bottom:calc(26px + env(safe-area-inset-bottom));
@@ -2938,6 +3058,37 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     <svg class="ico" aria-hidden="true"><use href="#i-trend"/></svg><span>무료 진단</span>
   </a>
 </nav>
+
+<!-- YE_POPUP:START — 2026 연말 고객사 감사 팝업 (메인 페이지 전용). 끄기/삭제 방법은 하단 YE_POPUP 스크립트 주석 참고 -->
+<div class="yepop" id="yepop" aria-hidden="true">
+  <div class="yepop-backdrop" data-ye-close></div>
+  <div class="yepop-card" role="dialog" aria-modal="true" aria-labelledby="yepopTitle" aria-describedby="yepopDesc" tabindex="-1">
+    <div class="yepop-hero">
+      <span class="yepop-year" aria-hidden="true">2026</span>
+      <button class="yepop-x" type="button" data-ye-close aria-label="팝업 닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="yepop-brand">
+        <span class="yepop-mark" aria-hidden="true">
+          <svg viewBox="0 0 568 538"><path fill="#fff" d="M70 368H156V538H0V448Z"/><path fill="#fff" d="M261 248H342V538H186V328Z"/><path fill="#4CC3FF" d="M568 0V228H521V538H372V236L440 159H344Z"/></svg>
+        </span>
+        <span class="yepop-brand-txt"><strong>점프애드</strong><em>JUMPAD</em></span>
+      </div>
+      <span class="yepop-badge"><i aria-hidden="true"></i>2026 연말 감사 인사</span>
+      <h2 class="yepop-title" id="yepopTitle">2026년, 점프애드와 함께해주신 고객사분들께 <em>감사드립니다.</em></h2>
+    </div>
+    <div class="yepop-body">
+      <p class="yepop-msg" id="yepopDesc">한 해 동안 보내주신 관심과 신뢰 덕분에 2026년을 의미 있게 마무리합니다. 함께 고민하고 성과를 만들어 온 시간이 큰 힘이 되었습니다. 다가오는 2027년에도 더 나은 결과로 보답하겠습니다.</p>
+      <div class="yepop-signoff">
+        <p class="yepop-wish">2027년도 잘 부탁드립니다.</p>
+        <p class="yepop-name">이영민 올림</p>
+      </div>
+    </div>
+    <div class="yepop-foot">
+      <button class="yepop-btn yepop-btn-mute" type="button" data-ye-today>오늘 하루 보지 않기</button>
+      <button class="yepop-btn yepop-btn-primary" type="button" data-ye-close>닫기</button>
+    </div>
+  </div>
+</div>
+<!-- YE_POPUP:END -->
 
 <!-- ===== 리뷰 삭제 팝업 배너 ===== -->
 <div class="rvpop" id="rvpop" aria-hidden="true">
@@ -4310,6 +4461,108 @@ ul,ol{ margin:0; padding:0; list-style:none; }
 })();
 </script>
 
+<!-- ===== 연말 고객사 감사 팝업 (YE_POPUP) ===== -->
+<!-- YE_POPUP:START — 2026 연말 감사 팝업 동작. 끄기/삭제 방법은 아래 주석 참고 -->
+<script>
+(function(){
+  'use strict';
+  /* ─────────────────────────────────────────────────────────────
+     2026 연말 고객사 감사 팝업 — 해제(끄기) 방법
+     · 잠시 끄기 : 아래 YE_POPUP_ENABLED 를 false 로 변경 (마크업·스타일은 그대로 둠)
+     · 완전히 삭제 : index.html 안의 YE_POPUP:START ~ YE_POPUP:END 블록 3곳을 지움
+        ① 스타일(13-2) ② 팝업 마크업 ③ 이 스크립트
+     · '오늘 하루 보지 않기' 값은 localStorage 키 jumpad.yearendPop.hideUntil 에 YYYY-MM-DD 로 저장
+     · 메인 페이지(index.html)에만 넣었으므로 서브페이지에는 표시되지 않음
+     ───────────────────────────────────────────────────────────── */
+  var YE_POPUP_ENABLED = true;
+  var KEY = 'jumpad.yearendPop.hideUntil';
+  var pop = document.getElementById('yepop');
+  if(!pop) return;
+  if(!YE_POPUP_ENABLED){ window.jumpadYearendPending = false; return; }
+
+  var lastFocus = null;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function stored(){
+    try { return window.localStorage.getItem(KEY) || ''; } catch(e){ return ''; }
+  }
+  function store(v){
+    try {
+      if(v){ window.localStorage.setItem(KEY, v); }
+      else { window.localStorage.removeItem(KEY); }
+    } catch(e){ /* 저장소를 막은 브라우저에서는 매번 노출 */ }
+  }
+
+  function open(){
+    lastFocus = document.activeElement;
+    pop.classList.add('open');
+    pop.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('locked');
+    setTimeout(function(){
+      if(!pop.classList.contains('open')) return;
+      var target = pop.querySelector('.yepop-card') || pop.querySelector('.yepop-x');
+      if(!target) return;
+      try { target.focus({ preventScroll: true }); } catch(e){ target.focus(); }
+    }, 90);
+  }
+  function notifyClosed(){
+    window.jumpadYearendPending = false;
+    if(typeof window.jumpadYearendDone === 'function'){
+      var next = window.jumpadYearendDone;
+      window.jumpadYearendDone = null;
+      next();
+    }
+  }
+  function close(hideToday){
+    if(hideToday) store(todayStr());
+    if(pop.classList.contains('open')){
+      pop.classList.remove('open');
+      pop.setAttribute('aria-hidden', 'true');
+      var modal = document.getElementById('modal');
+      var review = document.getElementById('rvpop');
+      if((!modal || !modal.classList.contains('open')) && (!review || !review.classList.contains('open'))){
+        document.body.classList.remove('locked');
+      }
+      if(lastFocus && lastFocus.focus){
+        try { lastFocus.focus({ preventScroll: true }); } catch(e){ lastFocus.focus(); }
+      }
+    }
+    notifyClosed();
+  }
+
+  pop.addEventListener('click', function(e){
+    if(e.target.closest('[data-ye-today]')){ e.preventDefault(); close(true); return; }
+    if(e.target.closest('[data-ye-close]')){ e.preventDefault(); close(false); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(!pop.classList.contains('open')) return;
+    if(e.key === 'Escape'){ close(false); return; }
+    if(e.key === 'Tab'){
+      var focusables = Array.prototype.slice.call(pop.querySelectorAll('button, [href], input')).filter(function(el){
+        return el.offsetParent !== null && !el.disabled;
+      });
+      if(!focusables.length) return;
+      var first = focusables[0], last = focusables[focusables.length - 1];
+      if(focusables.indexOf(document.activeElement) === -1){ e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      else if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  if(stored() !== todayStr()){
+    window.jumpadYearendPending = true;
+    setTimeout(open, reduced ? 60 : 380);
+  } else {
+    window.jumpadYearendPending = false;
+  }
+})();
+</script>
+<!-- YE_POPUP:END -->
+
 <!-- ===== 리뷰 삭제 팝업 배너 ===== -->
 <script>
 (function(){
@@ -4353,7 +4606,8 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     pop.classList.remove('open');
     pop.setAttribute('aria-hidden', 'true');
     var modal = document.getElementById('modal');
-    if(!modal || !modal.classList.contains('open')) document.body.classList.remove('locked');
+    var ye = document.getElementById('yepop');
+    if((!modal || !modal.classList.contains('open')) && (!ye || !ye.classList.contains('open'))) document.body.classList.remove('locked');
     if(lastFocus && lastFocus.focus){
       try { lastFocus.focus({ preventScroll: true }); } catch(e){ lastFocus.focus(); }
     }
@@ -4393,7 +4647,12 @@ ul,ol{ margin:0; padding:0; list-style:none; }
     }
   });
 
-  if(stored() !== todayStr()) setTimeout(open, reduced ? 60 : 420);
+  function scheduleOpen(){ setTimeout(open, reduced ? 60 : 420); }
+  if(stored() !== todayStr()){
+    /* 연말 감사 팝업이 먼저 뜨면, 그 팝업을 닫은 뒤에 이어서 노출한다. */
+    if(window.jumpadYearendPending){ window.jumpadYearendDone = scheduleOpen; }
+    else { scheduleOpen(); }
+  }
 })();
 </script>
 </body>
