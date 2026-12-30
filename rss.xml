@@ -6,8 +6,16 @@
     <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0900</lastBuildDate>
     <generator>build_seo.py</generator>
+    <item>
+      <title>개인정보 처리방침·이용약관·통신판매업 신고, 온라인 판매 전에 채우는 순서</title>
+      <link>https://jumpad.kr/columns/privacy-policy-terms-guide.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/privacy-policy-terms-guide.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0900</pubDate>
+      <category>개인정보·약관</category>
+      <description>개인정보 처리방침 필수 항목부터 동의·위탁·쿠키, 이용약관과 청약철회, 통신판매업 신고·사업자 정보 표시까지 온라인 판매 전 점검 순서를 정리했습니다.</description>
+    </item>
     <item>
       <title>가게 이름·로고, 상표 출원과 도메인·SNS 아이디 선점 순서</title>
       <link>https://jumpad.kr/columns/trademark-brand-name-guide.html</link>
