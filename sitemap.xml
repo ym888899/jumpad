@@ -262,6 +262,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://jumpad.kr/columns/acquisition-cost-breakeven.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jumpad.kr/assets/columns/acquisition-cost-breakeven.webp</image:loc>
+      <image:title>광고비, 얼마까지 써도 되나 — 허용 고객 획득비용·손익분기 계산 순서 — 점프애드 칼럼 대표 이미지</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://jumpad.kr/columns/privacy-policy-terms-guide.html</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>

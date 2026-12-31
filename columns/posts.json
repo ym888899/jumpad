@@ -1,7 +1,42 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "site": "https://jumpad.kr/",
   "posts": [
+    {
+      "slug": "acquisition-cost-breakeven",
+      "title": "광고비, 얼마까지 써도 되나 — 허용 고객 획득비용·손익분기 계산 순서",
+      "primary": "예산·전략",
+      "cats": [
+        "예산·전략"
+      ],
+      "tags": [
+        "허용 광고비",
+        "고객 획득 비용",
+        "CAC 계산",
+        "LTV",
+        "공헌이익",
+        "ROAS 계산",
+        "손익분기 ROAS",
+        "문의 단가",
+        "CPL",
+        "CPA",
+        "마케팅 비용 계산",
+        "재방문 가치"
+      ],
+      "date": "2026-12-31",
+      "read": "12분",
+      "hook": [
+        "광고비, 얼마까지 써도 되나",
+        "허용 획득비용·손익분기 계산"
+      ],
+      "summary": "객단가와 변동비로 공헌이익을 구하고, 재방문을 보수적으로 반영해 허용 고객 획득비용·문의 단가·목표 ROAS·손익분기를 계산하는 6단계와 예시 3가지, 자주 틀리는 계산 실수를 정리했습니다.",
+      "thumb": 4,
+      "service": "all",
+      "image": "assets/columns/acquisition-cost-breakeven.webp",
+      "image_w": 1200,
+      "image_h": 675,
+      "image_alt": "광고비, 얼마까지 써도 되나 — 허용 고객 획득비용·손익분기 계산 순서 — 점프애드 칼럼 대표 이미지"
+    },
     {
       "slug": "privacy-policy-terms-guide",
       "title": "개인정보 처리방침·이용약관·통신판매업 신고, 온라인 판매 전에 채우는 순서",

@@ -6,8 +6,16 @@
     <atom:link href="https://jumpad.kr/rss.xml" rel="self" type="application/rss+xml"/>
     <description>플레이스, 쇼핑몰(스마트스토어·쿠팡·오늘의집·에이블리) 리뷰, 언론홍보, 맘카페 바이럴까지. 현장에서 직접 확인한 온라인 마케팅 실무를 점프애드가 매일 한 편씩 정리합니다.</description>
     <language>ko</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0900</lastBuildDate>
     <generator>build_seo.py</generator>
+    <item>
+      <title>광고비, 얼마까지 써도 되나 — 허용 고객 획득비용·손익분기 계산 순서</title>
+      <link>https://jumpad.kr/columns/acquisition-cost-breakeven.html</link>
+      <guid isPermaLink="true">https://jumpad.kr/columns/acquisition-cost-breakeven.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+      <category>예산·전략</category>
+      <description>객단가와 변동비로 공헌이익을 구하고, 재방문을 보수적으로 반영해 허용 고객 획득비용·문의 단가·목표 ROAS·손익분기를 계산하는 6단계와 예시 3가지, 자주 틀리는 계산 실수를 정리했습니다.</description>
+    </item>
     <item>
       <title>개인정보 처리방침·이용약관·통신판매업 신고, 온라인 판매 전에 채우는 순서</title>
       <link>https://jumpad.kr/columns/privacy-policy-terms-guide.html</link>
